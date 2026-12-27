@@ -753,8 +753,18 @@
   }
   .jc-hero .jc-shape:nth-child(1) {
     left: auto;
-    right: 5%;
-    top: 60%;
+    right: 2%;
+    top: 74%;
+    scale: 0.45;
+    opacity: 0.55;
+  }
+  .jc-step:active,
+  .jc-feature:active,
+  .jc-track:active,
+  .jc-hero-ctas .jc-black:active,
+  .jc-watch:active {
+    transform: translateY(-4px) scale(1.02);
+    transition: transform 160ms ease;
   }
   .jc-hero .jc-shape:nth-child(2) {
     right: -12%;
@@ -807,7 +817,7 @@
     font-size: 0.52rem;
     flex: none;
   }
-  .jc-mini-tab {
+  .jc .jc-mini-tab {
     width: 100%;
     font-size: 0.62rem;
     padding: 7px 6px;
@@ -816,7 +826,7 @@
     overflow-wrap: normal;
     word-break: normal;
   }
-  .jc-mini-tab svg {
+  .jc .jc-mini-tab svg {
     width: 11px;
     height: 11px;
   }
@@ -1247,7 +1257,7 @@
   .jc-preview {
     grid-template-columns: 98px minmax(0, 1fr);
   }
-  .jc-mini-tab {
+  .jc .jc-mini-tab {
     font-size: 0.58rem;
   }
   .jc-mini-main {
@@ -1430,7 +1440,7 @@
   .jc-mini-brand {
     font-size: 0.62rem;
   }
-  .jc-mini-tab {
+  .jc .jc-mini-tab {
     font-size: 0.54rem;
     padding: 6px 5px;
   }

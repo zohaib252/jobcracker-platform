@@ -1270,23 +1270,16 @@ overallScore and practiceReadinessScore: practice preparation estimates only, ne
         return send_ai_error(classify_ai_error(err), "interview/evaluate")
 
 
-# ---- frontend (built dist/) ----
+# ---- frontend (vanilla HTML/CSS/JS in frontend/) ----
 ROOT = Path(__file__).resolve().parent.parent
-DIST = ROOT / "dist"
-if (DIST / "index.html").exists():
-    app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets") \
-        if (DIST / "assets").exists() else None
+FRONTEND = ROOT / "frontend"
 
-    @app.get("/{full_path:path}")
-    async def spa(full_path: str):
-        candidate = DIST / full_path
-        if full_path and candidate.is_file() and DIST in candidate.resolve().parents:
-            return FileResponse(candidate)
-        return FileResponse(DIST / "index.html")
+if (FRONTEND / "index.html").exists():
+    app.mount("/", StaticFiles(directory=FRONTEND, html=True), name="frontend")
 else:
     @app.get("/")
     async def root_hint():
         return {
             "ok": True,
-            "message": "Pathway API is running. Build the frontend with `npm run build`, then restart.",
+            "message": "JobCracker API is running. frontend/index.html not found.",
         }
