@@ -1,0 +1,729 @@
+/* JobCracker — Mobile & Tablet Responsiveness (responsive.css)
+   ONE separate file. Load AFTER every panel stylesheet.
+   Only media queries up to 1100px. Desktop never touched. */
+
+/* 1. Up to 1100px — small laptop / tablet landscape */
+@media (max-width: 1100px) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+  img,
+  canvas,
+  svg,
+  video,
+  iframe,
+  embed {
+    max-width: 100%;
+  }
+  body.jc-dash-page .jc-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  body.jc-dash-page .jc-split-grid {
+    grid-template-columns: 1fr;
+  }
+  body.jc-cv-page .jc-create-grid,
+  body.jc-cv-page .jc-upload-grid {
+    grid-template-columns: 1fr;
+  }
+  body.jc-jobs-page .jc-filter-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  body.jc-interview-page .jc-stage,
+  body.jc-interview-page .jc-interview-shell.is-panel-open .jc-stage {
+    width: min(466px, 44vw);
+  }
+  body.jc-interview-page .jc-room {
+    min-width: 0;
+  }
+  body.jc-profile-page .jc-profile-grid {
+    grid-template-columns: 1fr;
+  }
+  .jc-hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .jc-features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 2. Up to 900px — tablet portrait and phones */
+@media (max-width: 900px) {
+  /* Shared shell: release one-screen locks, sidebar hides */
+  html:has(body[class*="jc-"]),
+  body[class*="jc-"] {
+    height: auto !important;
+    overflow-x: hidden !important;
+    overflow-y: visible !important;
+  }
+  body[class*="jc-"] .jc-shell,
+  body[class*="jc-"] .jc-main {
+    height: auto !important;
+    min-height: 0;
+    overflow: visible !important;
+  }
+  body[class*="jc-"] .jc-sidebar {
+    display: none;
+  }
+  body[class*="jc-"] .jc-main {
+    width: 100%;
+    min-width: 0;
+  }
+  body[class*="jc-"] .jc-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 10px 18px 104px;
+    box-sizing: border-box;
+  }
+  body[class*="jc-"] .jc-topbar {
+    padding: 16px 18px 6px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  body[class*="jc-"] .jc-demo-banner {
+    margin-inline: 18px;
+    flex-wrap: wrap;
+  }
+  body[class*="jc-"] .jc-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+  body[class*="jc-"] .jc-bottom-link {
+    min-height: 48px;
+    min-width: 0;
+  }
+  body[class*="jc-"] h1 {
+    font-size: clamp(24px, 6vw, 32px);
+    line-height: 1.15;
+    overflow-wrap: break-word;
+  }
+  body[class*="jc-"] h2 {
+    font-size: clamp(20px, 5.2vw, 27px);
+    line-height: 1.2;
+    overflow-wrap: break-word;
+  }
+  body[class*="jc-"] input,
+  body[class*="jc-"] select,
+  body[class*="jc-"] textarea {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    font-size: 16px;
+    min-height: 48px;
+  }
+  body[class*="jc-"] button,
+  body[class*="jc-"] .jc-btn,
+  body[class*="jc-"] a[class*="-btn"] {
+    min-height: 44px;
+  }
+  body[class*="jc-"] table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  body[class*="jc-"] .jc-panel-nav {
+    width: 100%;
+    box-sizing: border-box;
+    gap: 10px;
+  }
+  body[class*="jc-"] .jc-prev-btn,
+  body[class*="jc-"] .jc-next-btn {
+    padding: 10px 20px;
+    min-height: 52px;
+    justify-content: center;
+  }
+
+  /* Dashboard */
+  body.jc-dash-page .jc-next-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px;
+  }
+  body.jc-dash-page .jc-ring,
+  body.jc-dash-page .jc-ring svg {
+    width: 104px;
+    height: 104px;
+  }
+  body.jc-dash-page .jc-journey {
+    padding: 16px 10px;
+  }
+  body.jc-dash-page .jc-journey-track strong {
+    font-size: 11.5px;
+    overflow-wrap: anywhere;
+  }
+  body.jc-dash-page .jc-cv-row {
+    grid-template-columns: 92px 1fr 40px;
+    gap: 9px;
+  }
+  body.jc-dash-page .jc-job-row {
+    flex-wrap: wrap;
+  }
+
+  /* Target Role */
+  body.jc-role-page .jc-sectors {
+    grid-template-columns: 1fr 1fr;
+  }
+  body.jc-role-page .jc-searchbox {
+    flex-wrap: wrap;
+  }
+  body.jc-role-page .jc-dropdown {
+    left: 0;
+    right: 0;
+    width: auto;
+    max-width: 100%;
+  }
+  body.jc-role-page .jc-roadmap-modal {
+    width: calc(100vw - 24px);
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+    box-sizing: border-box;
+    overflow-y: auto;
+  }
+  body.jc-role-page .jc-diagram {
+    overflow-x: hidden;
+  }
+  body.jc-role-page .jc-diagram-row {
+    min-width: 0;
+    width: 100%;
+  }
+  body.jc-role-page .jc-diagram-node {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  body.jc-role-page .jc-roadmap-foot {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* My CV */
+  body.jc-cv-page .jc-choice-grid {
+    grid-template-columns: 1fr;
+  }
+  body.jc-cv-page .jc-editor-col,
+  body.jc-cv-page .jc-upload-col,
+  body.jc-cv-page .jc-preview-col {
+    min-width: 0;
+    overflow: visible;
+  }
+  body.jc-cv-page .jc-preview-stage,
+  body.jc-cv-page .jc-doc-stage {
+    width: 100%;
+    min-height: 420px;
+    overflow: hidden;
+  }
+  body.jc-cv-page .jc-a4,
+  body.jc-cv-page .jc-doc-page,
+  body.jc-cv-page .jc-pdf-page {
+    max-width: 100%;
+  }
+  body.jc-cv-page .jc-template-row {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+  }
+  body.jc-cv-page .jc-entry-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  body.jc-cv-page .jc-save-row,
+  body.jc-cv-page .jc-add-row,
+  body.jc-cv-page .jc-check-row {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* Find Jobs */
+  body.jc-jobs-page .jc-target-strip {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  body.jc-jobs-page .jc-role-search-row {
+    flex-wrap: wrap;
+  }
+  body.jc-jobs-page .jc-role-dropdown {
+    left: 0;
+    right: 0;
+    width: auto;
+    max-width: 100%;
+  }
+  body.jc-jobs-page .jc-job-card {
+    min-width: 0;
+  }
+  body.jc-jobs-page .jc-job-bottom,
+  body.jc-jobs-page .jc-job-actions,
+  body.jc-jobs-page .jc-results-head,
+  body.jc-jobs-page .jc-sources-line {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  body.jc-jobs-page .jc-external-chip,
+  body.jc-jobs-page .jc-source-chip {
+    min-height: 40px;
+  }
+
+  /* Mock Interview */
+  body.jc-interview-page .jc-interview-shell {
+    flex-direction: column;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  body.jc-interview-page .jc-settings {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    height: auto;
+    overflow: visible;
+  }
+  body.jc-interview-page .jc-stage,
+  body.jc-interview-page .jc-interview-shell.is-panel-open .jc-stage {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    min-height: 380px;
+  }
+  body.jc-interview-page .jc-avatar-wrap {
+    flex: none;
+    width: 100%;
+    height: 300px;
+    min-height: 300px;
+  }
+  body.jc-interview-page .jc-avatar-canvas,
+  body.jc-interview-page .jc-avatar-fallback {
+    max-width: min(320px, 82vw);
+    max-height: 340px;
+  }
+  body.jc-interview-page .jc-room {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 18px 16px 110px;
+  }
+  body.jc-interview-page .jc-transcript {
+    max-height: 220px;
+  }
+  body.jc-interview-page .jc-controls {
+    flex-wrap: wrap;
+  }
+  body.jc-interview-page .jc-control-btn {
+    flex: 1 1 30%;
+    min-height: 48px;
+  }
+  body.jc-interview-page .jc-submit-btn,
+  body.jc-interview-page .jc-end-btn {
+    flex: 1 1 100%;
+    min-height: 50px;
+  }
+  body.jc-interview-page .jc-stage-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  /* Reports */
+  body.jc-reports-page .jc-reports-head,
+  body.jc-reports-page .jc-detail-top {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  body.jc-reports-page .jc-report-box {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  body.jc-reports-page .jc-report-main {
+    flex: 1 1 200px;
+    min-width: 0;
+  }
+  body.jc-reports-page .jc-open-btn {
+    flex: 1 1 100%;
+  }
+  body.jc-reports-page .jc-detail-card {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  body.jc-reports-page .jc-detail-main {
+    flex: 1 1 240px;
+    min-width: 0;
+  }
+  body.jc-reports-page .jc-detail-stats {
+    flex-wrap: wrap;
+    gap: 14px 22px;
+  }
+  body.jc-reports-page .jc-detail-actions {
+    flex: 1 1 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  body.jc-reports-page .jc-answer-pair {
+    grid-template-columns: 1fr;
+  }
+  body.jc-reports-page .jc-question-toggle {
+    flex-wrap: wrap;
+    min-height: 52px;
+  }
+  body.jc-reports-page .jc-q-text {
+    flex: 1 1 160px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* Profile */
+  body.jc-profile-page .jc-profile-head {
+    flex-direction: column;
+    gap: 12px;
+  }
+  body.jc-profile-page .jc-duo-grid {
+    grid-template-columns: 1fr;
+  }
+  body.jc-profile-page .jc-form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  body.jc-profile-page .jc-identity-card {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Salary */
+  body .jc-card.jc-panel {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Landing */
+  .jc-wrap {
+    width: calc(100% - 36px);
+  }
+  .jc-nav-inner {
+    gap: 12px;
+  }
+  .jc-links {
+    display: none;
+  }
+  .jc-features {
+    grid-template-columns: 1fr 1fr;
+  }
+  .jc-mini-panel {
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .jc-modal {
+    width: calc(100vw - 32px);
+    max-width: 440px;
+    box-sizing: border-box;
+    padding: 24px 20px;
+  }
+  .jc-footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+}
+
+/* 3. Up to 720px — large phones */
+@media (max-width: 720px) {
+  body[class*="jc-"] .jc-content {
+    padding: 8px 14px 100px;
+  }
+  body[class*="jc-"] .jc-topbar {
+    padding: 14px 14px 4px;
+  }
+  body[class*="jc-"] .jc-demo-banner {
+    margin-inline: 14px;
+  }
+  body.jc-dash-page .jc-next-hero {
+    padding: 18px;
+  }
+  body.jc-dash-page .jc-next-hero h2 {
+    font-size: 24px;
+  }
+  body.jc-dash-page .jc-kpi-card {
+    padding: 15px 16px;
+  }
+  body.jc-dash-page .jc-panel {
+    padding: 16px;
+  }
+  body.jc-role-page .jc-role-card {
+    padding: 18px 16px;
+  }
+  body.jc-role-page .jc-role-actions {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  body.jc-cv-page .jc-choice-card,
+  body.jc-cv-page .jc-editor-card,
+  body.jc-cv-page .jc-templates-card {
+    padding: 18px 16px;
+  }
+  body.jc-cv-page .jc-preview-stage,
+  body.jc-cv-page .jc-doc-stage {
+    min-height: 360px;
+  }
+  body.jc-jobs-page .jc-filter-card,
+  body.jc-jobs-page .jc-job-card {
+    padding: 16px;
+  }
+  body.jc-jobs-page .jc-match-ring {
+    flex: none;
+  }
+  body.jc-reports-page .jc-report-box,
+  body.jc-reports-page .jc-detail-card {
+    padding: 18px 16px;
+  }
+  body.jc-reports-page .jc-score-ring {
+    width: 84px;
+    height: 84px;
+    flex: none;
+  }
+  body.jc-profile-page .jc-profile-card {
+    padding: 18px 16px;
+  }
+  .jc-hero-ctas,
+  .jc-about-ctas {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .jc-cta-card {
+    padding: 26px 20px;
+  }
+  .jc-mini-stats {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+/* 4. Up to 560px — phones */
+@media (max-width: 560px) {
+  body.jc-dash-page .jc-journey-track strong {
+    font-size: 10.5px;
+  }
+  body.jc-dash-page .jc-journey-track small {
+    font-size: 10px;
+  }
+  body.jc-dash-page .jc-cv-row {
+    grid-template-columns: 78px 1fr 38px;
+    font-size: 12.5px;
+  }
+  body.jc-role-page .jc-sectors {
+    grid-template-columns: 1fr;
+  }
+  body.jc-role-page .jc-search-go {
+    flex: 1 1 100%;
+    min-height: 50px;
+  }
+  body.jc-role-page .jc-roadmap-btn {
+    width: 100%;
+    min-height: 52px;
+  }
+  body.jc-cv-page .jc-entry-grid {
+    grid-template-columns: 1fr;
+  }
+  body.jc-cv-page .jc-score-row {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  body.jc-jobs-page .jc-filter-row {
+    grid-template-columns: 1fr;
+  }
+  body.jc-jobs-page .jc-save-btn,
+  body.jc-jobs-page .jc-apply-btn {
+    flex: 1 1 40%;
+    min-height: 48px;
+  }
+  body.jc-jobs-page .jc-sector-toggle {
+    width: 100%;
+  }
+  body.jc-jobs-page .jc-sector-toggle button {
+    flex: 1;
+    min-height: 46px;
+  }
+  body.jc-interview-page .jc-option-grid-2,
+  body.jc-interview-page .jc-option-grid-3 {
+    gap: 8px;
+  }
+  body.jc-interview-page .jc-option {
+    min-height: 50px;
+    padding-inline: 6px;
+    font-size: 13.5px;
+  }
+  body.jc-interview-page .jc-stage {
+    min-height: 340px;
+    padding: 18px 14px 16px;
+  }
+  body.jc-interview-page .jc-question {
+    font-size: 20px;
+  }
+  body.jc-reports-page .jc-detail-actions .jc-download-btn,
+  body.jc-reports-page .jc-detail-actions .jc-delete-btn {
+    flex: 1 1 100%;
+    min-height: 50px;
+  }
+  body.jc-profile-page .jc-form-grid {
+    grid-template-columns: 1fr;
+  }
+  body.jc-profile-page .jc-save-btn {
+    width: 100%;
+    min-height: 52px;
+  }
+  body[class*="jc-"] .jc-prev-btn,
+  body[class*="jc-"] .jc-next-btn {
+    flex: 1 1 0;
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+  body[class*="jc-"] .jc-step-dots {
+    gap: 5px;
+  }
+  .jc-features {
+    grid-template-columns: 1fr;
+  }
+  .jc-nav .jc-actions .jc-black,
+  .jc-nav .jc-actions .jc-white-btn {
+    padding-inline: 14px;
+    font-size: 13px;
+  }
+  .jc-tracks {
+    gap: 7px;
+  }
+  .jc-track {
+    min-height: 40px;
+  }
+}
+
+/* 5. Up to 420px — small phones */
+@media (max-width: 420px) {
+  body[class*="jc-"] .jc-content {
+    padding-inline: 12px;
+  }
+  body[class*="jc-"] .jc-topbar {
+    padding-inline: 12px;
+  }
+  body[class*="jc-"] .jc-demo-banner {
+    margin-inline: 12px;
+    font-size: 12.5px;
+  }
+  body[class*="jc-"] .jc-topbar-actions {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  body[class*="jc-"] .jc-tool-btn,
+  body[class*="jc-"] .jc-tool-pill,
+  body[class*="jc-"] .jc-tool-dark {
+    padding: 9px 13px;
+    font-size: 13px;
+  }
+  body.jc-dash-page .jc-kpi-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  body.jc-dash-page .jc-kpi-value {
+    font-size: 21px;
+    white-space: normal;
+  }
+  body.jc-dash-page .jc-ring,
+  body.jc-dash-page .jc-ring svg {
+    width: 92px;
+    height: 92px;
+  }
+  body.jc-cv-page .jc-preview-stage,
+  body.jc-cv-page .jc-doc-stage {
+    min-height: 320px;
+  }
+  body.jc-cv-page .jc-zoom-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  body.jc-interview-page .jc-settings {
+    padding: 18px 16px;
+  }
+  body.jc-interview-page .jc-room {
+    padding-inline: 12px;
+  }
+  body.jc-interview-page .jc-card {
+    padding: 16px 14px;
+  }
+  body.jc-reports-page .jc-score-ring {
+    width: 74px;
+    height: 74px;
+  }
+  body.jc-reports-page .jc-detail-title {
+    font-size: 21px;
+  }
+  body.jc-profile-page .jc-mini-stats {
+    gap: 8px;
+  }
+  body.jc-profile-page .jc-mini-stat strong {
+    font-size: 16px;
+  }
+  body[class*="jc-"] .jc-step-dots {
+    display: none;
+  }
+  body[class*="jc-"] .jc-panel-nav {
+    gap: 12px;
+  }
+  .jc-wrap {
+    width: calc(100% - 28px);
+  }
+  .jc-logo strong {
+    font-size: 14px;
+    letter-spacing: 0.08em;
+  }
+  .jc-hero-ctas a,
+  .jc-hero-ctas button {
+    flex: 1 1 100%;
+    justify-content: center;
+    min-height: 52px;
+  }
+}
+
+/* 6. Up to 360px — very small phones */
+@media (max-width: 360px) {
+  body[class*="jc-"] h1 {
+    font-size: 23px;
+  }
+  body[class*="jc-"] h2 {
+    font-size: 19px;
+  }
+  body[class*="jc-"] .jc-bottom-link {
+    font-size: 10px;
+  }
+  body.jc-dash-page .jc-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  body.jc-dash-page .jc-journey {
+    padding-inline: 4px;
+  }
+  body.jc-dash-page .jc-journey-dot {
+    width: 26px;
+    height: 26px;
+    font-size: 11px;
+  }
+  body.jc-interview-page .jc-option {
+    font-size: 12.5px;
+    min-height: 48px;
+  }
+  body.jc-interview-page .jc-control-btn {
+    flex: 1 1 45%;
+  }
+  body.jc-profile-page .jc-mini-stat small {
+    font-size: 8px;
+    letter-spacing: 0.06em;
+  }
+  .jc-nav-inner {
+    gap: 8px;
+  }
+  .jc-nav .jc-actions .jc-black,
+  .jc-nav .jc-actions .jc-white-btn {
+    padding-inline: 10px;
+    font-size: 12px;
+  }
+}
