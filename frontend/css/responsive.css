@@ -8,6 +8,9 @@
   body {
     overflow-x: hidden;
   }
+  body[class*="jc-"] [hidden] {
+    display: none !important;
+  }
   img,
   canvas,
   svg,
@@ -17,7 +20,17 @@
     max-width: 100%;
   }
   body.jc-dash-page .jc-kpi-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.jc-dash-page .jc-kpi-card {
+    min-width: 0;
+  }
+  body.jc-dash-page .jc-kpi-value {
+    font-size: clamp(20px, 3.4vw, 26px);
+    line-height: 1.2;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
   }
   body.jc-dash-page .jc-split-grid {
     grid-template-columns: 1fr;
@@ -49,7 +62,6 @@
 
 /* 2. Up to 900px — tablet portrait and phones */
 @media (max-width: 900px) {
-  /* Shared shell: release one-screen locks, sidebar hides */
   html:has(body[class*="jc-"]),
   body[class*="jc-"] {
     height: auto !important;
@@ -80,6 +92,7 @@
     padding: 16px 18px 6px;
     flex-wrap: wrap;
     gap: 10px;
+    position: static;
   }
   body[class*="jc-"] .jc-demo-banner {
     margin-inline: 18px;
@@ -98,6 +111,66 @@
   body[class*="jc-"] .jc-bottom-link {
     min-height: 48px;
     min-width: 0;
+  }
+  body[class*="jc-"] .jc-breadcrumb {
+    flex: 1 1 160px;
+    min-width: 0;
+  }
+  body[class*="jc-"] .jc-topbar-actions {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 100%;
+    min-width: 0;
+  }
+  body[class*="jc-"] .jc-topbar-actions > * {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+  body[class*="jc-"] .reveal,
+  body[class*="jc-"] .reveal-left,
+  body[class*="jc-"] .reveal-right,
+  body[class*="jc-"] .reveal-scale,
+  .reveal,
+  .reveal-left,
+  .reveal-right,
+  .reveal-scale {
+    opacity: 1;
+    transform: none;
+  }
+  body[class*="jc-"] .jc-content > *,
+  body[class*="jc-"] .jc-card,
+  body[class*="jc-"] .jc-panel {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  body[class*="jc-"] h1,
+  body[class*="jc-"] h2,
+  body[class*="jc-"] h3,
+  body[class*="jc-"] h4,
+  body[class*="jc-"] p,
+  body[class*="jc-"] li,
+  body[class*="jc-"] strong,
+  body[class*="jc-"] span,
+  body[class*="jc-"] a,
+  body[class*="jc-"] button {
+    overflow-wrap: break-word;
+    word-break: normal;
+    hyphens: none;
+  }
+  .toast-container {
+    left: 12px;
+    right: 12px;
+    max-width: calc(100vw - 24px);
+    box-sizing: border-box;
+  }
+  .toast {
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+    word-break: normal;
   }
   body[class*="jc-"] h1 {
     font-size: clamp(24px, 6vw, 32px);
@@ -142,11 +215,29 @@
   }
 
   /* Dashboard */
+  body.jc-dash-page .jc-content > * {
+    flex: none;
+  }
   body.jc-dash-page .jc-next-hero {
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
     padding: 22px;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    box-sizing: border-box;
+  }
+  body.jc-dash-page .jc-next-hero > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  body.jc-dash-page .jc-next-hero h2,
+  body.jc-dash-page .jc-next-hero p {
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
   }
   body.jc-dash-page .jc-ring,
   body.jc-dash-page .jc-ring svg {
@@ -156,16 +247,32 @@
   body.jc-dash-page .jc-journey {
     padding: 16px 10px;
   }
+  body.jc-dash-page .jc-journey-track li {
+    min-width: 0;
+  }
   body.jc-dash-page .jc-journey-track strong {
     font-size: 11.5px;
-    overflow-wrap: anywhere;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
   }
   body.jc-dash-page .jc-cv-row {
     grid-template-columns: 92px 1fr 40px;
     gap: 9px;
   }
   body.jc-dash-page .jc-job-row {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+  }
+  body.jc-dash-page .jc-job-row > div:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  body.jc-dash-page .jc-job-row strong,
+  body.jc-dash-page .jc-job-row small {
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
   }
 
   /* Target Role */
@@ -239,11 +346,120 @@
     flex-wrap: wrap;
     gap: 10px;
   }
+  body.jc-cv-page .jc-topbar-actions {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+  }
+  body.jc-cv-page .jc-topbar-actions .jc-tool-btn {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-inline: 12px;
+  }
+  body.jc-cv-page .jc-templates-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  body.jc-cv-page .jc-templates-card h3 {
+    white-space: normal;
+  }
+  body.jc-cv-page .jc-template-row {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    overflow-x: visible;
+  }
+  body.jc-cv-page .jc-preview-head {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  body.jc-cv-page .jc-preview-head strong {
+    flex: 1 1 130px;
+    min-width: 0;
+  }
+  body.jc-cv-page .jc-zoom-pill {
+    flex: 1 1 180px;
+    max-width: 100%;
+    box-sizing: border-box;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.35;
+  }
+  body.jc-cv-page .jc-zoom-viewport {
+    inset: 92px 4px 4px;
+  }
+  body.jc-cv-page .jc-zoom-controls {
+    right: 8px;
+    bottom: 8px;
+    max-width: calc(100% - 16px);
+    box-sizing: border-box;
+  }
+  body.jc-cv-page .jc-file-card strong {
+    overflow-wrap: break-word;
+    word-break: normal;
+    hyphens: none;
+    min-width: 0;
+  }
+  body.jc-cv-page .jc-zoom-controls .jc-full-preview-btn {
+    padding-inline: 10px;
+    white-space: nowrap;
+  }
 
   /* Find Jobs */
   body.jc-jobs-page .jc-target-strip {
     flex-wrap: wrap;
+    align-items: flex-start;
     gap: 12px;
+    box-sizing: border-box;
+  }
+  body.jc-jobs-page .jc-target-text {
+    flex: 1 1 180px;
+    min-width: 0;
+  }
+  body.jc-jobs-page .jc-target-text strong {
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+  body.jc-jobs-page .jc-sector-toggle {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    box-sizing: border-box;
+  }
+  body.jc-jobs-page .jc-sector-toggle button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 8px;
+    white-space: normal;
+  }
+  body.jc-jobs-page .jc-change-role,
+  body.jc-jobs-page .jc-reset-role {
+    margin-left: 0;
+    flex: 1 1 auto;
+    max-width: 100%;
+    text-align: center;
+  }
+  body.jc-jobs-page .jc-saved-list .jc-job-actions {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  body.jc-jobs-page .jc-stage-select {
+    flex: 1 1 130px;
+    min-width: 0;
+    min-height: 46px;
+  }
+  body.jc-jobs-page .jc-remove-btn {
+    flex: 1 1 100px;
+    min-height: 46px;
+  }
+  body.jc-jobs-page .jc-job-main,
+  body.jc-jobs-page .jc-job-card h4,
+  body.jc-jobs-page .jc-job-meta {
+    min-width: 0;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
   }
   body.jc-jobs-page .jc-role-search-row {
     flex-wrap: wrap;
@@ -311,6 +527,14 @@
   body.jc-interview-page .jc-transcript {
     max-height: 220px;
   }
+  body.jc-interview-page .jc-question,
+  body.jc-interview-page .jc-transcript,
+  body.jc-interview-page .jc-answer-text {
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+    min-width: 0;
+  }
   body.jc-interview-page .jc-controls {
     flex-wrap: wrap;
   }
@@ -370,11 +594,23 @@
   body.jc-reports-page .jc-question-toggle {
     flex-wrap: wrap;
     min-height: 52px;
+    align-items: flex-start;
+    text-align: left;
   }
   body.jc-reports-page .jc-q-text {
     flex: 1 1 160px;
     min-width: 0;
-    overflow-wrap: anywhere;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+  body.jc-reports-page .jc-answer-pair p,
+  body.jc-reports-page .jc-detail-main h2,
+  body.jc-reports-page .jc-detail-main p,
+  body.jc-reports-page .jc-report-main h3 {
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
   }
 
   /* Profile */
@@ -392,11 +628,57 @@
     width: 100%;
     box-sizing: border-box;
   }
+  body.jc-profile-page .jc-identity-card h2 {
+    font-size: clamp(22px, 6vw, 28px);
+    line-height: 1.2;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+  body.jc-profile-page .jc-mini-stat {
+    min-width: 0;
+  }
 
   /* Salary */
-  body .jc-card.jc-panel {
+  body:has(> .jc-shell) .jc-sidebar {
+    display: none;
+  }
+  body:has(> .jc-shell) .jc-main {
+    width: 100%;
+    min-width: 0;
+  }
+  body:has(> .jc-shell) .jc-topbar {
+    position: static;
+    padding: 16px 18px 6px;
+    flex-wrap: wrap;
+    gap: 10px;
+    box-sizing: border-box;
+  }
+  body:has(> .jc-shell) .jc-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 10px 18px 104px;
+    box-sizing: border-box;
+  }
+  body:has(> .jc-shell) .jc-card.jc-panel {
     max-width: 100%;
     box-sizing: border-box;
+  }
+  body:has(> .jc-shell) input,
+  body:has(> .jc-shell) select,
+  body:has(> .jc-shell) textarea {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    font-size: 16px;
+    min-height: 48px;
+  }
+  body:has(> .jc-shell) .jc-btn {
+    max-width: 100%;
+    min-height: 48px;
+    white-space: normal;
+    text-align: center;
   }
 
   /* Landing */
@@ -405,6 +687,19 @@
   }
   .jc-nav-inner {
     gap: 12px;
+    min-width: 0;
+  }
+  .jc-hero h1 {
+    font-size: clamp(34px, 10vw, 48px);
+    line-height: 1.08;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+  .jc-nav .jc-actions {
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
   }
   .jc-links {
     display: none;
@@ -501,7 +796,111 @@
   }
 }
 
-/* 4. Up to 560px — phones */
+/* 4. Up to 640px — dashboard cards stack, words never split */
+@media (max-width: 640px) {
+  body.jc-dash-page .jc-kpi-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  body.jc-dash-page .jc-kpi-card {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  body.jc-dash-page .jc-kpi-value {
+    font-size: clamp(26px, 7vw, 34px);
+    line-height: 1.18;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+  body.jc-dash-page .jc-kpi-sub,
+  body.jc-dash-page .jc-kpi-label {
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  body.jc-dash-page .jc-journey {
+    padding-inline: 8px;
+  }
+  body.jc-dash-page .jc-journey-track strong {
+    font-size: 10.5px;
+    line-height: 1.25;
+  }
+  body.jc-dash-page .jc-journey-track small {
+    font-size: 10px;
+  }
+  body[class*="jc-"] .jc-topbar-actions {
+    justify-content: flex-start;
+  }
+  body:has(> .jc-shell) .jc-panel > div {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  body:has(> .jc-shell) .jc-btn {
+    width: 100%;
+  }
+  .jc-logo strong {
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+  .jc-nav .jc-actions .jc-black,
+  .jc-nav .jc-actions .jc-white-btn {
+    padding-inline: 12px;
+    font-size: 12.5px;
+    white-space: normal;
+    text-align: center;
+  }
+  .jc-nav-inner {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .jc-logo {
+    flex: none;
+    gap: 7px;
+  }
+  .jc-logo svg {
+    width: 24px;
+    height: 24px;
+  }
+  .jc-logo strong {
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+  }
+  .jc-nav .jc-actions {
+    flex: none;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .jc-nav .jc-actions .jc-black,
+  .jc-nav .jc-actions .jc-white-btn {
+    padding: 9px 11px;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+  .jc-menu {
+    flex: none;
+    width: 38px;
+    height: 38px;
+  }
+  body.jc-cv-page .jc-topbar-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+  }
+  body.jc-cv-page .jc-topbar-actions .jc-tool-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  body.jc-reports-page .jc-detail-stats {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px 20px;
+    width: 100%;
+  }
+}
+
+/* 5. Up to 560px — phones */
 @media (max-width: 560px) {
   body.jc-dash-page .jc-journey-track strong {
     font-size: 10.5px;
@@ -599,7 +998,7 @@
   }
 }
 
-/* 5. Up to 420px — small phones */
+/* 6. Up to 420px — small phones */
 @media (max-width: 420px) {
   body[class*="jc-"] .jc-content {
     padding-inline: 12px;
@@ -620,14 +1019,6 @@
   body[class*="jc-"] .jc-tool-dark {
     padding: 9px 13px;
     font-size: 13px;
-  }
-  body.jc-dash-page .jc-kpi-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  body.jc-dash-page .jc-kpi-value {
-    font-size: 21px;
-    white-space: normal;
   }
   body.jc-dash-page .jc-ring,
   body.jc-dash-page .jc-ring svg {
@@ -685,7 +1076,7 @@
   }
 }
 
-/* 6. Up to 360px — very small phones */
+/* 7. Up to 360px — very small phones */
 @media (max-width: 360px) {
   body[class*="jc-"] h1 {
     font-size: 23px;
@@ -695,9 +1086,6 @@
   }
   body[class*="jc-"] .jc-bottom-link {
     font-size: 10px;
-  }
-  body.jc-dash-page .jc-kpi-grid {
-    grid-template-columns: 1fr;
   }
   body.jc-dash-page .jc-journey {
     padding-inline: 4px;
