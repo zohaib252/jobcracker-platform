@@ -1,0 +1,599 @@
+/* ==========================================================================
+   JobCracker — Shared Responsive App Shell Styles (v2.1.0-preview-jobcracker)
+   Desktop: Collapsible Midnight Navy Sidebar + Glass Top Bar
+   Mobile / Tablet: Compact Header + Fixed Bottom Navigation Bar
+   Fluid scaling from 320px phones to Mac / Wide Desktops (1440px–1920px+)
+   ========================================================================== */
+
+/* 1. Outer Flex Shell */
+.jc-shell {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+/* 2. Desktop Collapsible Midnight Navy Sidebar */
+.jc-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  width: 268px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #151a36 0%, #11152b 100%);
+  color: rgba(235, 238, 255, 0.84);
+  display: flex;
+  flex-direction: column;
+  padding: 18px 14px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  transition:
+    width 0.24s var(--ease-out),
+    transform 0.24s var(--ease-out);
+  z-index: 60;
+  overflow-y: auto;
+}
+
+.jc-sidebar.is-collapsed {
+  width: 82px;
+}
+
+.jc-sidebar.is-collapsed .jc-hide-collapsed {
+  display: none;
+}
+
+.jc-sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding-inline: 4px;
+}
+
+.jc-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+}
+
+.jc-brand-meta strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  line-height: 1.15;
+}
+
+.jc-brand-meta small {
+  display: block;
+  font-size: 0.7rem;
+  color: rgba(201, 194, 250, 0.78);
+}
+
+.jc-collapse-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e6e9ff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  transition: background-color var(--duration-fast);
+}
+
+.jc-collapse-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Navigation Groups */
+.jc-nav-group {
+  margin-bottom: 16px;
+}
+
+.jc-nav-group-label {
+  padding: 0 10px;
+  margin-bottom: 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(180, 188, 224, 0.52);
+}
+
+.jc-side-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: 12px;
+  margin-bottom: 3px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: rgba(226, 231, 252, 0.8);
+  transition:
+    background-color var(--duration-fast),
+    color var(--duration-fast);
+}
+
+.jc-side-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.jc-side-link.is-active {
+  background: linear-gradient(
+    90deg,
+    rgba(98, 86, 232, 0.96),
+    rgba(126, 115, 238, 0.88)
+  );
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(98, 86, 232, 0.42);
+}
+
+/* Warm Amber active bar indicator */
+.jc-side-link.is-active::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 10px;
+  bottom: 10px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--jc-amber);
+}
+
+.jc-side-icon {
+  width: 22px;
+  text-align: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.jc-side-badge {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(242, 169, 59, 0.22);
+  color: #ffd385;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* Sidebar bottom target role & profile card */
+.jc-side-spacer {
+  flex: 1;
+}
+
+.jc-side-role-card {
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 12px;
+}
+
+.jc-side-role-card small {
+  display: block;
+  font-size: 0.68rem;
+  color: rgba(201, 194, 250, 0.72);
+  margin-bottom: 3px;
+}
+
+.jc-side-role-card strong {
+  display: block;
+  font-size: 0.85rem;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jc-side-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.jc-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--jc-indigo-500), var(--jc-amber));
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.86rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.jc-side-user-meta {
+  min-width: 0;
+}
+
+.jc-side-user-meta strong {
+  display: block;
+  font-size: 0.83rem;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jc-side-user-meta small {
+  display: block;
+  font-size: 0.7rem;
+  color: rgba(201, 194, 250, 0.7);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 3. Main Content Column */
+.jc-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Sticky Top Bar */
+.jc-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  min-height: 68px;
+  padding: 12px clamp(16px, 3vw, 32px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.jc-breadcrumb {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.jc-breadcrumb small {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.jc-breadcrumb h1 {
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jc-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.jc-tool-btn {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 11px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast),
+    color var(--duration-fast),
+    transform var(--duration-fast);
+}
+
+.jc-tool-btn:hover {
+  border-color: var(--jc-indigo-500);
+  color: var(--jc-indigo-600);
+  transform: translateY(-1px);
+}
+
+/* Fictional Demo Mode Warning Banner */
+.jc-demo-banner {
+  padding: 10px clamp(16px, 3vw, 32px);
+  background: linear-gradient(90deg, #fef6e7 0%, #fff3d6 100%);
+  color: #7c4d05;
+  border-bottom: 1px solid #f4d38f;
+  font-size: 0.83rem;
+  font-weight: 600;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+html.dark .jc-demo-banner {
+  background: rgba(242, 169, 59, 0.14);
+  color: #ffd588;
+  border-bottom-color: rgba(242, 169, 59, 0.28);
+}
+
+/* Fluid Page Body Container */
+.jc-content {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding: clamp(16px, 2.8vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* 4. Reusable Dashboard Layout Blocks */
+.jc-welcome-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(22px, 3.2vw, 36px);
+  border-radius: 22px;
+  color: #ffffff;
+  background: linear-gradient(130deg, #11152b 0%, #241f60 62%, #3a319c 100%);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.jc-welcome-hero::after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  right: -80px;
+  top: -120px;
+  border-radius: 50%;
+  background: rgba(242, 169, 59, 0.2);
+  filter: blur(55px);
+  pointer-events: none;
+}
+
+.jc-welcome-hero h2 {
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  margin-bottom: 6px;
+}
+
+.jc-welcome-hero p {
+  font-size: 0.94rem;
+  color: rgba(230, 234, 255, 0.84);
+  max-width: 560px;
+}
+
+.jc-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 16px;
+}
+
+.jc-kpi-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.jc-kpi-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.jc-kpi-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.jc-kpi-sub {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.jc-split-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 18px;
+}
+
+.jc-panel {
+  padding: clamp(18px, 2.2vw, 24px);
+}
+
+.jc-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.jc-panel-head h3 {
+  font-size: 1.05rem;
+}
+
+.jc-action-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.jc-action-tile {
+  padding: 16px;
+  border-radius: 15px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition:
+    transform var(--duration-fast),
+    border-color var(--duration-fast),
+    background-color var(--duration-fast);
+}
+
+.jc-action-tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--jc-indigo-500);
+  background: var(--bg-surface);
+}
+
+.jc-action-tile strong {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+}
+
+.jc-action-tile span {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.jc-progress-bar {
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--jc-lavender);
+  overflow: hidden;
+}
+
+html.dark .jc-progress-bar {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.jc-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--jc-indigo-600), var(--jc-teal));
+  transition: width 0.55s var(--ease-out);
+}
+
+.jc-activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.jc-activity-item {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-page);
+  border: 1px solid var(--border-color);
+  font-size: 0.85rem;
+}
+
+.jc-activity-item time {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.jc-empty-state {
+  padding: 28px 18px;
+  text-align: center;
+  border-radius: 14px;
+  border: 1px dashed var(--border-strong);
+  background: var(--bg-page);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+/* 5. Mobile Bottom Navigation Bar (hidden on desktop) */
+.jc-bottom-nav {
+  display: none;
+}
+
+/* 6. Responsive Breakpoints (Tablet, Mobile & Wide Mac Displays) */
+@media (max-width: 1040px) {
+  .jc-split-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .jc-sidebar {
+    display: none;
+  }
+  .jc-content {
+    padding-bottom: 92px; /* space for fixed bottom nav */
+  }
+  .jc-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: rgba(17, 21, 43, 0.96);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .jc-bottom-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 46px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: rgba(214, 219, 244, 0.72);
+    border-radius: 10px;
+  }
+  .jc-bottom-link.is-active {
+    color: #ffffff;
+    background: rgba(98, 86, 232, 0.36);
+  }
+  .jc-bottom-link span:first-child {
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .jc-tool-label {
+    display: none;
+  }
+  .jc-welcome-hero {
+    border-radius: 18px;
+  }
+}

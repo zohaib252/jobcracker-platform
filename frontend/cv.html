@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>My CV — JobCracker</title>
+
+    <!-- Fonts: Sora for headings, Inter for body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!--
+      Stylesheets:
+      theme.css     = shared colours and base styles for the whole app
+      app-shell.css = shared sidebar / topbar layout used by every panel
+      cv.css        = My CV only design (this page only)
+    -->
+    <link rel="stylesheet" href="/css/theme.css" />
+    <link rel="stylesheet" href="/css/app-shell.css" />
+    <link rel="stylesheet" href="/css/cv.css" />
+  </head>
+
+  <body class="jc-cv-page">
+    <div class="jc-shell">
+      <!-- ================================================================
+           SIDEBAR
+           Velvet indigo panel in the landing-page theme.
+           Groups follow the real working order of the app:
+           Main Menu -> Career Journey (steps 1-5) -> Discover -> Account.
+           ================================================================ -->
+      <aside class="jc-sidebar" id="sidebar" aria-label="Workspace navigation">
+        <!-- Brand row: cube logo + wordmark + collapse button -->
+        <div class="jc-sidebar-head">
+          <a href="/dashboard.html" class="jc-sidebar-brand">
+            <span class="jc-cube-logo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 2.5 21 7v10l-9 4.5L3 17V7l9-4.5Z"
+                  fill="rgba(255,255,255,.22)"
+                  stroke="#fff"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M3 7l9 4.5L21 7M12 11.5v10"
+                  stroke="#fff"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <span class="jc-brand-meta jc-hide-collapsed">
+              <strong>JOBCRACKER</strong>
+            </span>
+          </a>
+          <button
+            class="jc-collapse-btn"
+            id="collapseBtn"
+            type="button"
+            aria-label="Collapse sidebar"
+            title="Collapse sidebar"
+          >
+            ⇄
+          </button>
+        </div>
+
+        <!-- Main Menu: the dashboard home -->
+        <div class="jc-nav-group">
+          <div class="jc-nav-group-label jc-hide-collapsed">Main Menu</div>
+          <a href="/dashboard.html" class="jc-side-link">
+            <span class="jc-side-icon" aria-hidden="true"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="4" y="4" width="7" height="7" rx="1.5" />
+                <rect x="13" y="4" width="7" height="7" rx="1.5" />
+                <rect x="4" y="13" width="7" height="7" rx="1.5" />
+                <rect x="13" y="13" width="7" height="7" rx="1.5" /></svg
+            ></span>
+            <span class="jc-hide-collapsed">Dashboard</span>
+          </a>
+        </div>
+
+        <!--
+          Career Journey: the 5 working steps in order.
+          cv.js marks each step done / current from real saved state
+          and fills the small status text on the right (DONE, 49%, ...).
+        -->
+        <div class="jc-nav-group">
+          <div class="jc-nav-group-label jc-hide-collapsed">Career Journey</div>
+
+          <a href="/target-role.html" class="jc-side-link" id="sideStepRole">
+            <span class="jc-step-num">1</span>
+            <span class="jc-hide-collapsed">Target Role</span>
+            <span
+              class="jc-step-state jc-hide-collapsed"
+              id="sideRoleState"
+            ></span>
+          </a>
+
+          <a href="/cv.html" class="jc-side-link is-active" id="sideStepCv">
+            <span class="jc-step-num">2</span>
+            <span class="jc-hide-collapsed">My CV</span>
+            <span
+              class="jc-step-state jc-hide-collapsed"
+              id="sideCvState"
+            ></span>
+          </a>
+          <!-- Thin CV progress bar under step 2, filled by cv.js -->
+          <div class="jc-side-progress jc-hide-collapsed" aria-hidden="true">
+            <div class="jc-side-progress-fill" id="sideCvBar"></div>
+          </div>
+
+          <a href="/jobs.html" class="jc-side-link" id="sideStepJobs">
+            <span class="jc-step-num">3</span>
+            <span class="jc-hide-collapsed">Find Jobs</span>
+          </a>
+
+          <a href="/interview.html" class="jc-side-link" id="sideStepInterview">
+            <span class="jc-step-num">4</span>
+            <span class="jc-hide-collapsed">Mock Interview</span>
+          </a>
+
+          <a href="/reports.html" class="jc-side-link" id="sideStepReports">
+            <span class="jc-step-num">5</span>
+            <span class="jc-hide-collapsed">Reports</span>
+          </a>
+        </div>
+
+        <!-- Discover: saved jobs tracker and salary data -->
+        <div class="jc-nav-group">
+          <div class="jc-nav-group-label jc-hide-collapsed">Discover</div>
+          <a href="/jobs.html" class="jc-side-link">
+            <span class="jc-side-icon" aria-hidden="true"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 4h12v16l-6-4-6 4V4Z" /></svg
+            ></span>
+            <span class="jc-hide-collapsed">Saved Jobs</span>
+            <span class="jc-side-badge jc-hide-collapsed" id="sideSavedCount"
+              >0</span
+            >
+          </a>
+        </div>
+
+        <!-- Account: profile and settings -->
+        <div class="jc-nav-group">
+          <div class="jc-nav-group-label jc-hide-collapsed">Account</div>
+          <a href="/profile.html" class="jc-side-link">
+            <span class="jc-side-icon" aria-hidden="true"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="8" r="3.5" />
+                <path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5" /></svg
+            ></span>
+            <span class="jc-hide-collapsed">Profile &amp; Settings</span>
+          </a>
+        </div>
+
+        <div class="jc-side-spacer"></div>
+
+        <!--
+          Recent Activity (collapsible): collapsed shows only the
+          latest entry as a clean one-line preview. Clicking the
+          header expands the full list inside the sidebar.
+        -->
+        <div class="jc-side-activity jc-hide-collapsed" id="sideActivity">
+          <button
+            class="jc-activity-toggle"
+            id="activityToggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="activityList"
+          >
+            <span class="jc-activity-title">
+              <span class="jc-activity-pulse" aria-hidden="true"></span>
+              Recent Activity
+            </span>
+            <span class="jc-activity-meta">
+              <span class="jc-activity-count" id="activityCount">0</span>
+              <span class="jc-activity-chevron" aria-hidden="true">⌄</span>
+            </span>
+          </button>
+          <div class="jc-activity-list" id="activityList">
+            <div class="jc-side-activity-empty">No activity recorded yet.</div>
+          </div>
+        </div>
+
+        <!-- Signed-in user card at the bottom of the sidebar -->
+        <div class="jc-side-user">
+          <span class="jc-avatar" id="sideAvatar">JC</span>
+          <div class="jc-side-user-meta jc-hide-collapsed">
+            <strong id="sideUserName">Loading…</strong>
+            <small id="sideUserMeta">—</small>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ================================================================
+           MAIN COLUMN (white area)
+           Three views in one page, shown one at a time by cv.js:
+           1) Choice  - only two big options, Create CV or Upload CV
+           2) Create  - narrow editor left, templates + A4 preview right
+           3) Upload  - upload + analyzer left, full A4 document right
+           Previous / Next stays visible under every view.
+           ================================================================ -->
+      <div class="jc-main">
+        <!-- Top bar: page title left, Print / Profile / Logout right -->
+        <header class="jc-topbar">
+          <div class="jc-breadcrumb">
+            <small>JobCracker › Career Journey · Step 2 of 5</small>
+            <h1>My CV</h1>
+          </div>
+          <div class="jc-topbar-actions">
+            <button
+              class="jc-tool-btn"
+              id="cvThemeBtn"
+              type="button"
+              aria-label="Toggle theme"
+            >
+              <span id="cvThemeIcon">🌙</span>
+            </button>
+            <button
+              class="jc-tool-btn jc-tool-pill"
+              id="printCvBtn"
+              type="button"
+            >
+              <span class="jc-tool-label">Download / Print CV</span>
+            </button>
+            <a href="/profile.html" class="jc-tool-btn jc-tool-pill">
+              <span class="jc-tool-label">Profile</span>
+            </a>
+            <button
+              class="jc-tool-btn jc-tool-dark"
+              id="logoutBtn"
+              type="button"
+            >
+              <span class="jc-tool-label">Logout</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Demo banner: only visible in fictional demo mode -->
+        <div class="jc-demo-banner" id="demoBanner" hidden>
+          <span>
+            Demo Mode Active — fictional local data (Ayesha Khan). Sign up for a
+            real saved workspace.
+          </span>
+          <button
+            class="jc-btn jc-btn-sm jc-btn-secondary"
+            id="exitDemoBtn"
+            type="button"
+          >
+            Exit Demo
+          </button>
+        </div>
+
+        <main class="jc-content">
+          <!-- ============================================================
+               VIEW 1: CHOICE
+               First screen shows ONLY two big options on the whole
+               screen. The AI Analyzer is not here — it lives inside
+               Upload CV only.
+               ============================================================ -->
+          <section class="jc-cv-view" id="choiceView">
+            <div class="jc-cv-hero reveal">
+              <p class="jc-eyebrow">Step 2 · Your CV</p>
+              <h2>How do you want to<br />build your <em>CV?</em></h2>
+              <p>
+                Pick one option. You can come back and switch any time — your
+                saved CV data stays safe.
+              </p>
+            </div>
+
+            <div class="jc-choice-grid">
+              <!-- Option A: build a new CV step by step -->
+              <button
+                class="jc-choice-card reveal"
+                id="openCreateBtn"
+                type="button"
+              >
+                <span class="jc-choice-icon" aria-hidden="true">✍️</span>
+                <span class="jc-choice-tag">Recommended</span>
+                <h3>Create CV</h3>
+                <p>
+                  Build a professional CV section by section, with a live
+                  preview that updates as you type.
+                </p>
+                <ul class="jc-choice-points">
+                  <li>Live A4 preview with templates</li>
+                  <li>Suggestions for your target job title</li>
+                  <li>Click any section to edit it</li>
+                </ul>
+                <span class="jc-choice-cta">Start Creating →</span>
+              </button>
+
+              <!-- Option B: upload an existing CV and analyze it -->
+              <button
+                class="jc-choice-card is-upload reveal"
+                id="openUploadBtn"
+                type="button"
+              >
+                <span class="jc-choice-icon" aria-hidden="true">📄</span>
+                <span class="jc-choice-tag">Already have a CV?</span>
+                <h3>Upload CV</h3>
+                <p>
+                  Upload your existing CV, see it as a full document, and get an
+                  honest analysis inside this option.
+                </p>
+                <ul class="jc-choice-points">
+                  <li>PDF, DOCX, TXT, MD or image</li>
+                  <li>Full A4 document preview</li>
+                  <li>AI Analyzer inside Upload</li>
+                </ul>
+                <span class="jc-choice-cta">Upload My CV →</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               VIEW 2: CREATE CV
+               Left: narrow compact editor (sections + fields +
+               suggestions). Right: templates on top, full A4 live
+               preview below. Clicking a section on either side selects
+               it, and the preview zooms that section into a callout.
+               ============================================================ -->
+          <section class="jc-cv-view" id="createView" hidden>
+            <button class="jc-back-options" data-back-options type="button">
+              ← Back to Create / Upload options
+            </button>
+
+            <div class="jc-create-grid">
+              <!-- Narrow left editor column -->
+              <div class="jc-editor-col">
+                <div class="jc-editor-card">
+                  <p class="jc-eyebrow">CV Sections</p>
+                  <h3>Edit one section at a time</h3>
+                  <!-- Section buttons with % are built by cv.js -->
+                  <div class="jc-section-list" id="sectionList"></div>
+                </div>
+
+                <div class="jc-editor-card">
+                  <p class="jc-eyebrow" id="editorEyebrow">Now editing</p>
+                  <h3 id="editorTitle">Personal</h3>
+                  <!-- Fields for the selected section, built by cv.js -->
+                  <div id="cvFormArea"></div>
+
+                  <!--
+                    Suggestions for the selected job title, loaded from
+                    /api/cv/suggestions and labelled honestly:
+                    AI suggestions, or Built-in suggestions.
+                    Clicking a chip adds it; nothing is auto-added.
+                  -->
+                  <div class="jc-sugg-box" id="suggPanel">
+                    <div class="jc-sugg-head">
+                      <strong id="suggTitle">✨ Suggestions</strong>
+                      <span class="jc-source-badge is-builtin" id="suggBadge">
+                        Loading…
+                      </span>
+                    </div>
+                    <div class="jc-sugg-chips" id="suggChips"></div>
+                    <p class="jc-sugg-note" id="suggNote">
+                      Click a suggestion to add it. Keep only what is genuinely
+                      true for you.
+                    </p>
+                  </div>
+
+                  <div class="jc-save-row">
+                    <button class="jc-save-btn" id="saveCvBtn" type="button">
+                      Save CV
+                    </button>
+                    <span class="jc-saved-note" id="savedNote" hidden>
+                      ✓ Saved just now
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right side: templates top, full A4 preview below -->
+              <div class="jc-preview-col">
+                <div class="jc-templates-card">
+                  <div>
+                    <p class="jc-eyebrow">Templates</p>
+                    <h3>Choose a look</h3>
+                  </div>
+                  <div class="jc-template-row" id="templateRow">
+                    <button
+                      class="jc-template-btn is-active"
+                      data-template="modern"
+                      type="button"
+                    >
+                      <span class="jc-template-thumb"></span>
+                      Modern Indigo
+                    </button>
+                    <button
+                      class="jc-template-btn"
+                      data-template="classic"
+                      type="button"
+                    >
+                      <span class="jc-template-thumb"></span>
+                      Classic
+                    </button>
+                    <button
+                      class="jc-template-btn"
+                      data-template="minimal"
+                      type="button"
+                    >
+                      <span class="jc-template-thumb"></span>
+                      Minimal
+                    </button>
+                    <button
+                      class="jc-template-btn"
+                      data-template="bold"
+                      type="button"
+                    >
+                      <span class="jc-template-thumb"></span>
+                      Bold
+                    </button>
+                  </div>
+                </div>
+
+                <div class="jc-preview-stage">
+                  <div class="jc-preview-head">
+                    <strong>Live Preview · Full A4</strong>
+                    <span class="jc-zoom-pill" id="zoomPill">
+                      🔍 Click a section, or scroll-wheel to zoom
+                    </span>
+                  </div>
+                  <!-- Zoom controls: wheel over the preview also zooms -->
+                  <div class="jc-zoom-controls">
+                    <button
+                      type="button"
+                      id="createZoomOut"
+                      aria-label="Zoom out"
+                    >
+                      −
+                    </button>
+                    <span id="createZoomPct">100%</span>
+                    <button
+                      type="button"
+                      id="createZoomIn"
+                      aria-label="Zoom in"
+                    >
+                      +
+                    </button>
+                    <button
+                      type="button"
+                      class="jc-full-preview-btn"
+                      id="createFullPreview"
+                    >
+                      Full Preview
+                    </button>
+                  </div>
+                  <!-- Zoom viewport: wheel zooms to cursor, drag pans -->
+                  <div class="jc-zoom-viewport" id="createZoomViewport">
+                    <div class="jc-zoom-content" id="createZoomContent">
+                      <!-- A4 page, rebuilt by cv.js on every change -->
+                      <div class="jc-a4 tpl-modern" id="a4Preview"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               VIEW 3: UPLOAD CV
+               Left: upload dropzone on top, AI Analyzer below it
+               (only inside this view). Right: the uploaded document
+               as a full A4 page. Clicking Analyze scrolls the left
+               column down to the complete analysis.
+               ============================================================ -->
+          <section class="jc-cv-view" id="uploadView" hidden>
+            <button class="jc-back-options" data-back-options type="button">
+              ← Back to Create / Upload options
+            </button>
+
+            <div class="jc-upload-grid">
+              <!-- Left column: upload first, analyzer below -->
+              <div class="jc-upload-col" id="uploadCol">
+                <div
+                  class="jc-dropzone"
+                  id="dropzone"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Upload your CV file"
+                >
+                  <span class="jc-drop-icon" aria-hidden="true">📤</span>
+                  <strong>Drop your CV here</strong>
+                  <small>
+                    PDF, DOCX, TXT, MD or image. Your document appears as a full
+                    A4 page on the right.
+                  </small>
+                  <button class="jc-browse-btn" type="button">
+                    Browse Files
+                  </button>
+                  <input
+                    type="file"
+                    id="cvFileInput"
+                    accept=".txt,.md,.pdf,.docx,image/*"
+                    hidden
+                  />
+                </div>
+
+                <!-- Chosen file name + ready state, filled by cv.js -->
+                <div class="jc-file-card" id="fileCard" hidden>
+                  <span aria-hidden="true">📄</span>
+                  <div>
+                    <strong id="fileName">CV file</strong>
+                    <small id="fileState">✓ Ready</small>
+                  </div>
+                </div>
+
+                <div class="jc-editor-card">
+                  <p class="jc-eyebrow">CV Text</p>
+                  <h3>Extracted / pasted text</h3>
+                  <div class="jc-field">
+                    <label for="cvRawText">
+                      Edit if needed before analyzing
+                    </label>
+                    <textarea
+                      id="cvRawText"
+                      rows="4"
+                      placeholder="Upload a text file, or paste your CV text here…"
+                    ></textarea>
+                  </div>
+                  <p class="jc-empty-note">
+                    Uploading a PDF, DOCX or text CV automatically extracts its
+                    text into this box — no pasting needed. The analyzer unlocks
+                    as soon as text is extracted. You can still edit the text
+                    before analyzing.
+                  </p>
+                </div>
+
+                <!-- AI Analyzer: only inside Upload, below the upload -->
+                <section class="jc-analyzer" id="analyzerPanel">
+                  <p class="jc-eyebrow">Inside Upload · AI Analyzer</p>
+                  <h3>Analyze my CV</h3>
+                  <p>
+                    Honest score and fixes for your target role (<span
+                      id="analyzerRole"
+                      >your job title</span
+                    >). Nothing is invented — only what your CV actually says.
+                  </p>
+                  <button
+                    class="jc-analyze-btn"
+                    id="analyzeCvBtn"
+                    type="button"
+                    disabled
+                  >
+                    🔒 Analyzer locked — upload a CV to extract its text
+                  </button>
+                  <!-- Full analysis appears here; cv.js scrolls to it -->
+                  <div class="jc-analysis" id="analysisResult" hidden></div>
+                </section>
+              </div>
+
+              <!-- Right side: uploaded document, full A4 -->
+              <div class="jc-doc-stage">
+                <div class="jc-preview-head">
+                  <strong>Document Preview · Full A4</strong>
+                  <span class="jc-zoom-pill" id="docPill">
+                    Exactly as uploaded
+                  </span>
+                </div>
+                <div class="jc-zoom-controls">
+                  <button
+                    type="button"
+                    id="uploadZoomOut"
+                    aria-label="Zoom out"
+                  >
+                    −
+                  </button>
+                  <span id="uploadZoomPct">100%</span>
+                  <button type="button" id="uploadZoomIn" aria-label="Zoom in">
+                    +
+                  </button>
+                  <button
+                    type="button"
+                    class="jc-full-preview-btn"
+                    id="uploadFullPreview"
+                  >
+                    Full Preview
+                  </button>
+                </div>
+                <div class="jc-zoom-viewport" id="uploadZoomViewport">
+                  <!-- Shield catches wheel/drag over the PDF embed so
+                       free zoom works anywhere on the document -->
+                  <div class="jc-zoom-shield" aria-hidden="true"></div>
+                  <div class="jc-zoom-content" id="uploadZoomContent">
+                    <div class="jc-doc-page" id="docPreview">
+                      <div class="jc-doc-empty">
+                        <span aria-hidden="true">📄</span>
+                        <strong>No document yet</strong>
+                        <small>
+                          Upload your CV on the left and the full A4 page will
+                          show here.
+                        </small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               PANEL NAVIGATION
+               Previous (bottom-left) and Next (bottom-right) with
+               step dots in the middle, visible on every view.
+               Next saves the CV, then opens Find Jobs.
+               ============================================================ -->
+          <nav class="jc-panel-nav" aria-label="Panel navigation">
+            <a class="jc-prev-btn" href="/target-role.html">
+              <span>← Previous</span>
+              <small>Target Role</small>
+            </a>
+            <div class="jc-step-dots" aria-hidden="true">
+              <i></i><i class="is-on"></i><i></i><i></i><i></i>
+            </div>
+            <button class="jc-next-btn" id="nextBtn" type="button">
+              <span>Next</span>
+              <small>Find Jobs →</small>
+            </button>
+          </nav>
+        </main>
+      </div>
+
+      <!-- Mobile bottom navigation -->
+      <nav class="jc-bottom-nav" aria-label="Mobile navigation">
+        <a href="/dashboard.html" class="jc-bottom-link">
+          <span>🏠</span><span>Home</span>
+        </a>
+        <a href="/target-role.html" class="jc-bottom-link">
+          <span>🎯</span><span>Role</span>
+        </a>
+        <a href="/cv.html" class="jc-bottom-link is-active">
+          <span>📄</span><span>CV</span>
+        </a>
+        <a href="/jobs.html" class="jc-bottom-link">
+          <span>💼</span><span>Jobs</span>
+        </a>
+        <a href="/interview.html" class="jc-bottom-link">
+          <span>🎙️</span><span>Mock</span>
+        </a>
+      </nav>
+    </div>
+
+    <!--
+      Client-side CV text extraction libraries (no backend endpoint):
+      pdf.js reads PDF text, mammoth reads DOCX text, both in browser.
+    -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    <!-- api.js = shared auth/state helpers, cv.js = this page -->
+    <script src="/js/api.js"></script>
+    <script src="/js/cv.js"></script>
+  </body>
+</html>

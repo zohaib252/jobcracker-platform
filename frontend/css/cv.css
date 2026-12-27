@@ -1,0 +1,2281 @@
+/* ==========================================================================
+   JobCracker — My CV Styles (cv.html only)
+
+   Design: white main area + velvet indigo sidebar, same as dashboard.
+   Every rule is scoped under .jc-cv-page so no other panel changes.
+   Sections: base, sidebar, top bar, hero, choice cards, create CV,
+   templates + A4 preview + zoom, upload CV + analyzer, panel
+   navigation, one-screen fit, theme lock, responsive, print.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Base: page background and content spacing
+   -------------------------------------------------------------------------- */
+.jc-cv-page {
+  background: #f4f4f8;
+  color: #17142e;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.jc-cv-page .jc-main {
+  background: #f4f4f8;
+}
+
+.jc-cv-page .jc-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 6px 28px 20px;
+  max-width: 1240px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Small uppercase label used above headings */
+.jc-cv-page .jc-eyebrow {
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7c76a3;
+}
+
+/* --------------------------------------------------------------------------
+   2. Sidebar: velvet indigo panel (same as dashboard)
+   -------------------------------------------------------------------------- */
+.jc-cv-page .jc-sidebar {
+  background: linear-gradient(180deg, #4b4296 0%, #332c70 55%, #2b2460 100%);
+  color: #ffffff;
+  border-right: none;
+}
+
+/* Isometric cube logo with soft glow */
+.jc-cv-page .jc-cube-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.28),
+    rgba(255, 255, 255, 0.08)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 6px 16px rgba(20, 14, 70, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  flex: none;
+}
+
+.jc-cv-page .jc-cube-logo svg {
+  width: 21px;
+  height: 21px;
+}
+
+.jc-cv-page .jc-sidebar-brand strong {
+  font-family: Sora, Inter, sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  color: #ffffff;
+}
+
+/* Section headings: MAIN MENU / CAREER JOURNEY / DISCOVER / ACCOUNT */
+.jc-cv-page .jc-nav-group-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(232, 230, 255, 0.55);
+}
+
+/* Sidebar links: frosted glass highlight on hover and active */
+.jc-cv-page .jc-side-link {
+  color: rgba(240, 238, 255, 0.88);
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  gap: 10px;
+}
+
+.jc-cv-page .jc-side-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.jc-cv-page .jc-side-link.is-active {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+/* Icon tiles for Dashboard / Saved / Salary / Profile */
+.jc-cv-page .jc-side-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(240, 238, 255, 0.92);
+}
+
+.jc-cv-page .jc-side-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.jc-cv-page .jc-side-link.is-active .jc-side-icon {
+  background: #f2a93b;
+  border-color: #f2a93b;
+  color: #2b2460;
+}
+
+/* Numbered tile for the 5 career-journey steps */
+.jc-cv-page .jc-step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.08);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex: none;
+}
+
+/* Done step: green filled tile with a tick (set by cv.js) */
+.jc-cv-page .jc-side-link.is-done .jc-step-num {
+  background: #16a895;
+  border-color: #16a895;
+  color: #ffffff;
+}
+
+/* Active step tile: amber, matching the picture */
+.jc-cv-page .jc-side-link.is-active .jc-step-num {
+  background: #f2a93b;
+  border-color: #f2a93b;
+  color: #2b2460;
+}
+
+/* Small status text on the right of a journey step (NOW, 49%) */
+.jc-cv-page .jc-step-state {
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(232, 230, 255, 0.65);
+}
+
+/* Thin CV progress bar under journey step 2 */
+.jc-cv-page .jc-side-progress {
+  height: 5px;
+  margin: 4px 14px 8px 48px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+
+.jc-cv-page .jc-side-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #f2a93b, #9b7bff);
+  transition: width 0.5s ease;
+}
+
+/* Saved-jobs count badge */
+.jc-cv-page .jc-side-badge {
+  margin-left: auto;
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Recent Activity: clean collapsible panel in the sidebar.
+   Collapsed = header + one-line preview of the latest entry.
+   Expanded = full list overlaying upward, user card never moves. */
+.jc-cv-page .jc-side-activity {
+  flex: none;
+  margin-bottom: 12px;
+  padding: 6px 8px 8px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  backdrop-filter: blur(8px);
+}
+
+.jc-cv-page .jc-activity-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 6px 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #ffffff;
+  font: inherit;
+}
+
+.jc-cv-page .jc-activity-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(232, 230, 255, 0.75);
+}
+
+.jc-cv-page .jc-activity-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2ee6c8;
+  box-shadow: 0 0 0 4px rgba(46, 230, 200, 0.18);
+}
+
+.jc-cv-page .jc-activity-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jc-cv-page .jc-activity-count {
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.jc-cv-page .jc-activity-chevron {
+  font-size: 15px;
+  line-height: 1;
+  transition: transform 0.25s ease;
+}
+
+.jc-cv-page .jc-side-activity.is-open .jc-activity-chevron {
+  transform: rotate(180deg);
+}
+
+.jc-cv-page .jc-side-activity .jc-activity-list {
+  max-height: 38px;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.jc-cv-page .jc-side-activity .jc-activity-item {
+  padding: 7px 10px;
+  margin-bottom: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-left: 3px solid #f2a93b;
+  border-radius: 0 8px 8px 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: rgba(240, 238, 255, 0.92);
+}
+
+.jc-cv-page .jc-side-activity .jc-activity-item time {
+  font-size: 10.5px;
+  color: rgba(232, 230, 255, 0.55);
+}
+
+.jc-cv-page .jc-side-activity:not(.is-open) .jc-activity-item {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 0;
+}
+
+.jc-cv-page .jc-side-activity:not(.is-open) .jc-activity-item div {
+  display: inline;
+}
+
+.jc-cv-page .jc-side-activity:not(.is-open) .jc-activity-item time {
+  display: none;
+}
+
+.jc-cv-page .jc-side-activity:not(.is-open) .jc-activity-item:nth-child(n + 2) {
+  display: none !important;
+}
+
+.jc-cv-page .jc-side-activity.is-open .jc-activity-list {
+  max-height: 172px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+.jc-cv-page .jc-side-activity-empty {
+  font-size: 12px;
+  color: rgba(232, 230, 255, 0.6);
+  padding: 4px 6px;
+}
+
+/* User card at the bottom of the sidebar */
+.jc-cv-page .jc-side-user {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+}
+
+.jc-cv-page .jc-avatar {
+  background: #17142e;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+/* --------------------------------------------------------------------------
+   3. Top bar and demo banner (white area)
+   -------------------------------------------------------------------------- */
+.jc-cv-page .jc-topbar {
+  background: transparent;
+  border-bottom: none;
+  padding: 18px 28px 6px;
+}
+
+.jc-cv-page .jc-breadcrumb small {
+  color: #8a86a8;
+  font-weight: 600;
+  font-size: 11.5px;
+}
+
+.jc-cv-page .jc-breadcrumb h1 {
+  font-family: Sora, Inter, sans-serif;
+  font-size: 25px;
+  letter-spacing: -0.02em;
+  color: #17142e;
+}
+
+/* Profile = white pill, Logout = black pill */
+.jc-cv-page .jc-tool-pill {
+  background: #ffffff;
+  border: 1px solid #e0ddf0;
+  border-radius: 99px;
+  padding: 9px 18px;
+  font-weight: 700;
+  color: #17142e;
+}
+
+.jc-cv-page .jc-tool-dark {
+  background: #0f0f14;
+  border: 1px solid #0f0f14;
+  border-radius: 99px;
+  padding: 9px 18px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Slim amber demo banner */
+.jc-cv-page .jc-demo-banner {
+  margin: 6px 28px 0;
+  background: #fdf6e3;
+  border: 1px solid #f0dfae;
+  border-radius: 12px;
+  color: #7a5b12;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.jc-cv-page .jc-demo-banner .jc-btn-secondary {
+  background: #ffffff;
+  border: 1px solid #d9c27a;
+  color: #7a5b12;
+  border-radius: 99px;
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   4. Hero heading: big bold title, small muted detail
+   -------------------------------------------------------------------------- */
+.jc-cv-page .jc-cv-hero {
+  text-align: center;
+}
+
+.jc-cv-page .jc-cv-hero h2 {
+  font-family: Sora, Inter, sans-serif;
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 8px 0;
+  color: #17142e;
+}
+
+.jc-cv-page .jc-cv-hero h2 em {
+  font-style: normal;
+  color: #6256e8;
+}
+
+.jc-cv-page .jc-cv-hero p:last-child {
+  font-size: 14px;
+  color: #5d5980;
+  line-height: 1.55;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   5. Choice screen: only two big options, Create CV or Upload CV.
+   Nothing else crowds this screen; the analyzer lives inside Upload.
+   -------------------------------------------------------------------------- */
+.jc-cv-page .jc-cv-view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.jc-cv-page .jc-cv-view[hidden] {
+  display: none;
+}
+
+.jc-cv-page .jc-choice-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  max-width: 980px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.jc-cv-page .jc-choice-card {
+  background: #ffffff;
+  border: 1.5px solid #e7e5f2;
+  border-radius: 24px;
+  box-shadow: 0 14px 34px rgba(43, 36, 96, 0.07);
+  padding: 30px 32px;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition:
+    transform 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.jc-cv-page .jc-choice-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  border-color: #6256e8;
+  box-shadow: 0 22px 44px rgba(43, 36, 96, 0.14);
+}
+
+.jc-cv-page .jc-choice-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  background: linear-gradient(145deg, #6256e8, #2b2460);
+  box-shadow: 0 12px 24px rgba(43, 36, 96, 0.3);
+  margin-bottom: 18px;
+}
+
+.jc-cv-page .jc-choice-card.is-upload .jc-choice-icon {
+  background: linear-gradient(145deg, #f2a93b, #d97c16);
+}
+
+.jc-cv-page .jc-choice-tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6256e8;
+  background: #eeeafe;
+  border-radius: 99px;
+  padding: 4px 11px;
+  margin-bottom: 12px;
+}
+
+.jc-cv-page .jc-choice-card h3 {
+  font-family: Sora, Inter, sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+  color: #17142e;
+}
+
+.jc-cv-page .jc-choice-card p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #5d5980;
+  margin: 0 0 16px;
+}
+
+.jc-cv-page .jc-choice-points {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #33305a;
+}
+
+.jc-cv-page .jc-choice-points li::before {
+  content: "✓ ";
+  color: #16a895;
+  font-weight: 800;
+}
+
+.jc-cv-page .jc-choice-cta {
+  margin-top: auto;
+  background: #0f0f14;
+  color: #ffffff;
+  border-radius: 99px;
+  padding: 13px 26px;
+  font-size: 14.5px;
+  font-weight: 800;
+}
+
+.jc-cv-page .jc-choice-card.is-upload .jc-choice-cta {
+  background: #ffffff;
+  color: #17142e;
+  border: 1.5px solid #d8d3ee;
+}
+
+/* Small "back to options" link shown inside Create and Upload */
+.jc-cv-page .jc-back-options {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: #6256e8;
+  padding: 2px 0;
+}
+
+/* --------------------------------------------------------------------------
+   6. Create CV: narrow compact editor on the left, templates on top
+   of the right side, full A4 preview below them.
+   -------------------------------------------------------------------------- */
+.jc-cv-page .jc-create-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  gap: 18px;
+}
+
+/* Left column scrolls inside itself; the page never scrolls */
+.jc-cv-page .jc-editor-col {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 4px;
+}
+
+.jc-cv-page .jc-editor-card {
+  background: #ffffff;
+  border: 1px solid #e7e5f2;
+  border-radius: 18px;
+  box-shadow: 0 10px 26px rgba(43, 36, 96, 0.05);
+  padding: 13px 16px;
+}
+
+.jc-cv-page .jc-editor-card h3 {
+  font-family: Sora, Inter, sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin: 4px 0 10px;
+  color: #17142e;
+}
+
+/* Section list: click a section to edit it on the left */
+.jc-cv-page .jc-section-list {
+  display: grid;
+  gap: 6px;
+}
+
+.jc-cv-page .jc-section-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  background: #f8f7fd;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: #33305a;
+}
+
+.jc-cv-page .jc-section-btn:hover {
+  border-color: #d8d3ee;
+}
+
+.jc-cv-page .jc-section-btn.is-active {
+  background: #eeeafe;
+  border-color: #6256e8;
+  color: #2b2460;
+}
+
+.jc-cv-page .jc-section-bar {
+  flex: 1;
+  height: 5px;
+  border-radius: 99px;
+  background: #e7e5f2;
+  overflow: hidden;
+}
+
+.jc-cv-page .jc-section-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #6256e8, #16a895);
+}
+
+.jc-cv-page .jc-section-pct {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #7c76a3;
+  min-width: 34px;
+  text-align: right;
+}
+
+/* Compact form fields inside the narrow editor */
+.jc-cv-page .jc-field {
+  margin-bottom: 10px;
+}
+
+.jc-cv-page .jc-field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7c76a3;
+  margin-bottom: 5px;
+}
+
+.jc-cv-page .jc-field input,
+.jc-cv-page .jc-field textarea {
+  width: 100%;
+  border: 1.5px solid #e0ddf0;
+  border-radius: 11px;
+  padding: 9px 12px;
+  font: inherit;
+  font-size: 13.5px;
+  color: #17142e;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.jc-cv-page .jc-field input:focus,
+.jc-cv-page .jc-field textarea:focus {
+  outline: none;
+  border-color: #6256e8;
+  box-shadow: 0 0 0 3px rgba(98, 86, 232, 0.16);
+}
+
+/* Added items (skills, education lines, ...) with a remove cross */
+.jc-cv-page .jc-item-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.jc-cv-page .jc-item-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #eeeafe;
+  color: #2b2460;
+  border-radius: 99px;
+  padding: 5px 6px 5px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.jc-cv-page .jc-item-chip button {
+  border: none;
+  background: rgba(43, 36, 96, 0.12);
+  color: #2b2460;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.jc-cv-page .jc-empty-note {
+  font-size: 12.5px;
+  color: #8a86a8;
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+
+.jc-cv-page .jc-add-row {
+  display: flex;
+  gap: 8px;
+}
+
+.jc-cv-page .jc-add-row input {
+  flex: 1;
+  min-width: 0;
+  border: 1.5px solid #6256e8;
+  border-radius: 11px;
+  padding: 9px 12px;
+  font: inherit;
+  font-size: 13.5px;
+  color: #17142e;
+  box-sizing: border-box;
+}
+
+.jc-cv-page .jc-add-btn {
+  background: #0f0f14;
+  color: #ffffff;
+  border: none;
+  border-radius: 11px;
+  padding: 9px 18px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Suggestions box: dashed lavender, clearly labelled AI or Built-in */
+.jc-cv-page .jc-sugg-box {
+  border: 1.5px dashed #b9b0f2;
+  background: #f6f4ff;
+  border-radius: 14px;
+  padding: 13px 14px;
+  margin-top: 14px;
+}
+
+.jc-cv-page .jc-sugg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.jc-cv-page .jc-sugg-head strong {
+  font-size: 13px;
+  color: #2b2460;
+}
+
+.jc-cv-page .jc-source-badge {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 99px;
+  padding: 3px 9px;
+  white-space: nowrap;
+}
+
+.jc-cv-page .jc-source-badge.is-ai {
+  background: #d9f5ef;
+  color: #0b6b5c;
+}
+
+.jc-cv-page .jc-source-badge.is-builtin {
+  background: #e7e5f2;
+  color: #5d5980;
+}
+
+.jc-cv-page .jc-sugg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.jc-cv-page .jc-sugg-chip {
+  background: #ffffff;
+  border: 1.5px dashed #b9b0f2;
+  color: #4338ca;
+  border-radius: 99px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.jc-cv-page .jc-sugg-chip:hover {
+  background: #eeeafe;
+  border-style: solid;
+}
+
+.jc-cv-page .jc-sugg-note {
+  font-size: 11.5px;
+  color: #7c76a3;
+  line-height: 1.5;
+  margin: 10px 0 0;
+}
+
+.jc-cv-page .jc-save-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.jc-cv-page .jc-save-btn {
+  background: #6256e8;
+  color: #ffffff;
+  border: none;
+  border-radius: 99px;
+  padding: 11px 24px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(98, 86, 232, 0.3);
+}
+
+.jc-cv-page .jc-saved-note {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0b6b5c;
+}
+
+/* --------------------------------------------------------------------------
+   7. Templates row (top) + full A4 live preview (below) + zoom.
+   Clicking a section in the preview selects it for editing and the
+   preview zooms that section into a magnified callout while the
+   whole A4 page stays visible.
+   -------------------------------------------------------------------------- */
+.jc-cv-page .jc-preview-col {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.jc-cv-page .jc-templates-card {
+  background: #ffffff;
+  border: 1px solid #e7e5f2;
+  border-radius: 18px;
+  box-shadow: 0 10px 26px rgba(43, 36, 96, 0.05);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: none;
+}
+
+.jc-cv-page .jc-templates-card h3 {
+  font-family: Sora, Inter, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  margin: 2px 0 0;
+  color: #17142e;
+  white-space: nowrap;
+}
+
+.jc-cv-page .jc-template-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.jc-cv-page .jc-template-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  color: #5d5980;
+  padding: 0;
+}
+
+/* Tiny A4 thumbnail showing each template's header style */
+.jc-cv-page .jc-template-thumb {
+  width: 44px;
+  height: 58px;
+  background: #ffffff;
+  border: 1.5px solid #e0ddf0;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+}
+
+.jc-cv-page .jc-template-thumb::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 14px;
+  background: #6256e8;
+}
+
+.jc-cv-page .jc-template-thumb::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  right: 7px;
+  top: 22px;
+  height: 26px;
+  background: repeating-linear-gradient(
+    180deg,
+    #dcd8f0 0 3px,
+    transparent 3px 8px
+  );
+}
+
+.jc-cv-page
+  .jc-template-btn[data-template="classic"]
+  .jc-template-thumb::before {
+  background: #17142e;
+  height: 4px;
+  top: 8px;
+  left: 7px;
+  right: 7px;
+}
+
+.jc-cv-page
+  .jc-template-btn[data-template="minimal"]
+  .jc-template-thumb::before {
+  background: #e7e5f2;
+  height: 8px;
+}
+
+.jc-cv-page .jc-template-btn[data-template="bold"] .jc-template-thumb::before {
+  background: linear-gradient(90deg, #2b2460 55%, #f2a93b 55%);
+  height: 20px;
+}
+
+.jc-cv-page .jc-template-btn.is-active {
+  color: #2b2460;
+}
+
+.jc-cv-page .jc-template-btn.is-active .jc-template-thumb {
+  border-color: #6256e8;
+  box-shadow: 0 0 0 3px rgba(98, 86, 232, 0.2);
+}
+
+/* Preview stage: grey desk, white A4 page centred, zoom callout */
+.jc-cv-page .jc-preview-stage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  background: linear-gradient(180deg, #eceaf6, #e2def2);
+  border: 1px solid #e0ddf0;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  overflow: hidden;
+}
+
+.jc-cv-page .jc-preview-head {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.jc-cv-page .jc-preview-head strong {
+  font-family: Sora, Inter, sans-serif;
+  font-size: 13px;
+  color: #2b2460;
+}
+
+.jc-cv-page .jc-zoom-pill {
+  background: #2b2460;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  border-radius: 99px;
+  padding: 5px 12px;
+}
+
+/* The A4 page: full page always visible, height fits the stage */
+.jc-cv-page .jc-a4 {
+  background: #ffffff;
+  color: #17142e;
+  height: 100%;
+  aspect-ratio: 1 / 1.414;
+  max-width: 100%;
+  border-radius: 4px;
+  box-shadow: 0 18px 40px rgba(43, 36, 96, 0.22);
+  padding: 5% 7%;
+  box-sizing: border-box;
+  overflow: hidden;
+  font-size: clamp(8px, 1.05vh, 10.5px);
+  line-height: 1.42;
+}
+
+.jc-cv-page .jc-a4-head {
+  text-align: center;
+  border-bottom: 2.5px solid #6256e8;
+  padding-bottom: 8px;
+  margin-bottom: 4px;
+}
+
+.jc-cv-page .jc-a4-head h4 {
+  font-family: Sora, Inter, sans-serif;
+  font-size: 1.65em;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.jc-cv-page .jc-a4-role {
+  color: #6256e8;
+  font-weight: 700;
+  font-size: 1.05em;
+}
+
+.jc-cv-page .jc-a4-contact {
+  color: #5d5980;
+  font-size: 0.92em;
+}
+
+/* Each preview section is clickable; selected zooms, rest dim */
+.jc-cv-page .jc-a4-section {
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+  padding: 2px 7px;
+  margin: 2px -7px 0;
+  cursor: pointer;
+  position: relative;
+  transition:
+    opacity 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.jc-cv-page .jc-a4-section:hover {
+  border-color: #d8d3ee;
+}
+
+.jc-cv-page .jc-a4-section h5 {
+  font-family: Sora, Inter, sans-serif;
+  font-size: 1.02em;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #2b2460;
+  border-bottom: 1px solid #e7e5f2;
+  padding-bottom: 3px;
+  margin: 0 0 5px;
+}
+
+.jc-cv-page .jc-a4-section ul {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.jc-cv-page .jc-a4-section p {
+  margin: 0;
+}
+
+.jc-cv-page .jc-a4-section .jc-a4-empty {
+  color: #a49fc4;
+  font-style: italic;
+}
+
+.jc-cv-page .jc-a4-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.jc-cv-page .jc-a4-skills span {
+  background: #eeeafe;
+  color: #2b2460;
+  border-radius: 99px;
+  padding: 2px 9px;
+  font-weight: 700;
+  font-size: 0.95em;
+}
+
+.jc-cv-page .jc-a4.has-zoom .jc-a4-section {
+  opacity: 0.45;
+}
+
+.jc-cv-page .jc-a4.has-zoom .jc-a4-section.is-zoomed {
+  opacity: 1;
+  border-color: #6256e8;
+  background: #f6f4ff;
+  box-shadow: 0 0 0 3px rgba(98, 86, 232, 0.18);
+}
+
+/* Template looks applied to the A4 page */
+.jc-cv-page .jc-a4.tpl-classic {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.jc-cv-page .jc-a4.tpl-classic .jc-a4-head {
+  border-bottom: 1px solid #17142e;
+}
+
+.jc-cv-page .jc-a4.tpl-classic .jc-a4-role,
+.jc-cv-page .jc-a4.tpl-classic .jc-a4-section h5 {
+  color: #17142e;
+}
+
+.jc-cv-page .jc-a4.tpl-minimal .jc-a4-head {
+  text-align: left;
+  border-bottom: 1px solid #e7e5f2;
+}
+
+.jc-cv-page .jc-a4.tpl-minimal .jc-a4-role {
+  color: #8a86a8;
+}
+
+.jc-cv-page .jc-a4.tpl-minimal .jc-a4-skills span {
+  background: #f4f4f8;
+  color: #33305a;
+}
+
+.jc-cv-page .jc-a4.tpl-bold .jc-a4-head {
+  background: linear-gradient(90deg, #2b2460 70%, #4338ca);
+  color: #ffffff;
+  border-bottom: 4px solid #f2a93b;
+  border-radius: 8px;
+  padding: 12px 10px;
+  margin: -4px -6px 6px;
+}
+
+.jc-cv-page .jc-a4.tpl-bold .jc-a4-role {
+  color: #f2a93b;
+}
+
+.jc-cv-page .jc-a4.tpl-bold .jc-a4-contact {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* --------------------------------------------------------------------------
+   8. Upload CV: upload + analyzer on the left (analyzer only inside
+   this view), full A4 document preview on the right.
+   -------------------------------------------------------------------------- */
+.jc-cv-page .jc-upload-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 390px 1fr;
+  gap: 18px;
+}
+
+.jc-cv-page .jc-upload-col {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 4px;
+  scroll-behavior: smooth;
+}
+
+.jc-cv-page .jc-dropzone {
+  border: 2px dashed #b9b0f2;
+  background: #f6f4ff;
+  border-radius: 18px;
+  padding: 15px 18px;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.jc-cv-page .jc-dropzone:hover,
+.jc-cv-page .jc-dropzone.is-dragging {
+  border-color: #6256e8;
+  background: #eeeafe;
+}
+
+.jc-cv-page .jc-dropzone .jc-drop-icon {
+  font-size: 26px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.jc-cv-page .jc-dropzone strong {
+  font-family: Sora, Inter, sans-serif;
+  font-size: 17px;
+  color: #2b2460;
+  display: block;
+}
+
+.jc-cv-page .jc-dropzone small {
+  color: #7c76a3;
+  font-size: 12px;
+  line-height: 1.55;
+  display: block;
+  margin-top: 5px;
+}
+
+.jc-cv-page .jc-browse-btn {
+  margin-top: 12px;
+  background: #0f0f14;
+  color: #ffffff;
+  border: none;
+  border-radius: 99px;
+  padding: 10px 22px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.jc-cv-page .jc-file-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  border: 1px solid #e7e5f2;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.jc-cv-page .jc-file-card strong {
+  font-size: 13.5px;
+  color: #17142e;
+  display: block;
+  word-break: break-all;
+}
+
+.jc-cv-page .jc-file-card small {
+  color: #0b6b5c;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+/* Analyzer: dark indigo panel, only inside Upload */
+.jc-cv-page .jc-analyzer {
+  background: linear-gradient(180deg, #332c70, #2b2460);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 16px 36px rgba(43, 36, 96, 0.3);
+}
+
+.jc-cv-page .jc-analyzer .jc-eyebrow {
+  color: rgba(232, 230, 255, 0.6);
+}
+
+.jc-cv-page .jc-analyzer h3 {
+  font-family: Sora, Inter, sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  margin: 5px 0 6px;
+}
+
+.jc-cv-page .jc-analyzer > p {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: rgba(240, 238, 255, 0.8);
+  margin: 0 0 14px;
+}
+
+.jc-cv-page .jc-analyze-btn {
+  width: 100%;
+  background: #f2a93b;
+  color: #2b2460;
+  border: none;
+  border-radius: 99px;
+  padding: 13px 20px;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.jc-cv-page .jc-analyze-btn:disabled {
+  background: rgba(255, 255, 255, 0.18);
+  color: rgba(240, 238, 255, 0.65);
+  cursor: not-allowed;
+}
+
+.jc-cv-page .jc-analysis {
+  margin-top: 16px;
+  display: grid;
+  gap: 14px;
+}
+
+.jc-cv-page .jc-score-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.jc-cv-page .jc-score-ring {
+  width: 84px;
+  height: 84px;
+  flex: none;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(closest-side, #2b2460 78%, transparent 79%),
+    conic-gradient(#f2a93b calc(var(--score) * 1%), rgba(255, 255, 255, 0.18) 0);
+}
+
+.jc-cv-page .jc-score-ring strong {
+  font-family: Sora, Inter, sans-serif;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.jc-cv-page .jc-score-ring small {
+  font-size: 10px;
+  color: rgba(232, 230, 255, 0.7);
+  font-weight: 700;
+}
+
+.jc-cv-page .jc-analysis h4 {
+  font-family: Sora, Inter, sans-serif;
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+
+.jc-cv-page .jc-analysis p,
+.jc-cv-page .jc-analysis li {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: rgba(240, 238, 255, 0.88);
+}
+
+.jc-cv-page .jc-analysis ul {
+  margin: 0;
+  padding-left: 17px;
+  display: grid;
+  gap: 5px;
+}
+
+.jc-cv-page .jc-check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+.jc-cv-page .jc-check-row span:first-child {
+  width: 92px;
+  flex: none;
+}
+
+.jc-cv-page .jc-check-bar {
+  flex: 1;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+
+.jc-cv-page .jc-check-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #f2a93b, #2ee6c8);
+}
+
+.jc-cv-page .jc-analysis-note {
+  font-size: 11px;
+  color: rgba(232, 230, 255, 0.6);
+  line-height: 1.55;
+}
+
+/* Right side: uploaded document as a full A4 page */
+.jc-cv-page .jc-doc-stage {
+  min-height: 0;
+  position: relative;
+  background: linear-gradient(180deg, #eceaf6, #e2def2);
+  border: 1px solid #e0ddf0;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  overflow: hidden;
+}
+
+.jc-cv-page .jc-doc-page {
+  background: #ffffff;
+  color: #17142e;
+  height: 100%;
+  aspect-ratio: 1 / 1.414;
+  max-width: 100%;
+  border-radius: 4px;
+  box-shadow: 0 18px 40px rgba(43, 36, 96, 0.22);
+  padding: 6% 7%;
+  box-sizing: border-box;
+  overflow: hidden;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: clamp(9.5px, 1.4vh, 12.5px);
+  line-height: 1.65;
+}
+
+.jc-cv-page .jc-doc-page img,
+.jc-cv-page .jc-doc-page embed {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border: none;
+}
+
+.jc-cv-page .jc-doc-empty {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #a49fc4;
+  gap: 8px;
+  white-space: normal;
+}
+
+.jc-cv-page .jc-doc-empty strong {
+  font-family: Sora, Inter, sans-serif;
+  font-size: 16px;
+  color: #7c76a3;
+}
+
+.jc-cv-page .jc-doc-empty small {
+  font-size: 12px;
+  line-height: 1.6;
+  max-width: 260px;
+}
+
+/* --------------------------------------------------------------------------
+   9. Panel navigation: Previous left, step dots, Next right
+   Same pattern on every panel.
+   -------------------------------------------------------------------------- */
+.jc-cv-page .jc-panel-nav {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 2px 4px;
+  border-top: 1px solid #e7e5f2;
+  width: 100%;
+}
+
+.jc-cv-page .jc-prev-btn,
+.jc-cv-page .jc-next-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  border-radius: 16px;
+  padding: 11px 26px;
+  font-weight: 800;
+  font-size: 15px;
+  cursor: pointer;
+  font-family: Inter, system-ui, sans-serif;
+  text-decoration: none;
+}
+
+.jc-cv-page .jc-prev-btn {
+  background: #ffffff;
+  border: 1.5px solid #e0ddf0;
+  color: #17142e;
+  align-items: flex-start;
+}
+
+.jc-cv-page .jc-next-btn {
+  background: #0f0f14;
+  border: 1.5px solid #0f0f14;
+  color: #ffffff;
+  align-items: flex-end;
+  box-shadow: 0 12px 26px rgba(15, 15, 20, 0.25);
+}
+
+.jc-cv-page .jc-prev-btn small,
+.jc-cv-page .jc-next-btn small {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.65;
+}
+
+.jc-cv-page .jc-step-dots {
+  display: flex;
+  gap: 7px;
+}
+
+.jc-cv-page .jc-step-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 99px;
+  background: #dcd8f0;
+}
+
+.jc-cv-page .jc-step-dots i.is-on {
+  width: 28px;
+  background: #6256e8;
+}
+
+/* --------------------------------------------------------------------------
+   10. Fixed sidebar + one-screen fit (desktop and laptop)
+   Data is sized to fit, not just scroll-locked: heading, the active
+   view and Previous/Next all stay visible on one screen. The narrow
+   editor and upload columns scroll inside themselves when needed.
+   -------------------------------------------------------------------------- */
+@media (min-width: 901px) {
+  html:has(body.jc-cv-page),
+  body.jc-cv-page {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .jc-cv-page .jc-shell {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Left panel: fixed in place, full height, never scrolls itself */
+  .jc-cv-page .jc-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    overflow: hidden;
+    padding: clamp(12px, 2vh, 18px) 14px;
+  }
+
+  .jc-cv-page .jc-sidebar-head {
+    margin-bottom: clamp(8px, 1.8vh, 18px);
+    flex: none;
+  }
+
+  .jc-cv-page .jc-nav-group {
+    margin-bottom: clamp(6px, 1.6vh, 16px);
+    flex: none;
+  }
+
+  .jc-cv-page .jc-side-link {
+    min-height: clamp(34px, 4.8vh, 42px);
+  }
+
+  .jc-cv-page .jc-side-spacer {
+    flex: 1;
+    min-height: 8px;
+  }
+
+  .jc-cv-page .jc-side-user {
+    flex: none;
+  }
+
+  /* Expanded activity overlays upward; sidebar never moves */
+  .jc-cv-page .jc-sidebar {
+    position: relative;
+  }
+
+  .jc-cv-page .jc-side-activity.is-open {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 92px;
+    z-index: 30;
+    background: linear-gradient(
+      180deg,
+      rgba(75, 66, 150, 0.97),
+      rgba(43, 36, 96, 0.97)
+    );
+    border-color: rgba(255, 255, 255, 0.28);
+    box-shadow: 0 18px 40px rgba(15, 10, 50, 0.45);
+  }
+
+  /* Main column: exactly one screen tall */
+  .jc-cv-page .jc-main {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .jc-cv-page .jc-topbar {
+    flex: none;
+    min-height: 0;
+    padding: clamp(8px, 1.5vh, 16px) 28px 2px;
+  }
+
+  .jc-cv-page .jc-breadcrumb h1 {
+    font-size: clamp(20px, 3vh, 25px);
+    line-height: 1.1;
+  }
+
+  .jc-cv-page .jc-demo-banner {
+    flex: none;
+    margin-top: 5px;
+    padding: 5px 14px;
+    font-size: 12px;
+  }
+
+  .jc-cv-page .jc-content {
+    flex: 1;
+    min-height: 0;
+    gap: clamp(8px, 1.3vh, 14px);
+    padding: 6px 28px clamp(10px, 1.6vh, 16px);
+  }
+
+  /* Hero scales with screen height so the view always fits */
+  .jc-cv-page .jc-cv-hero h2 {
+    font-size: clamp(24px, 4vh, 36px);
+    margin: 5px 0;
+  }
+
+  .jc-cv-page .jc-cv-hero p:last-child {
+    font-size: clamp(12.5px, 1.8vh, 14px);
+  }
+
+  .jc-cv-page .jc-choice-card {
+    padding: clamp(18px, 3vh, 30px) 30px;
+  }
+
+  .jc-cv-page .jc-choice-icon {
+    width: clamp(48px, 7vh, 64px);
+    height: clamp(48px, 7vh, 64px);
+    font-size: clamp(23px, 3.4vh, 30px);
+    margin-bottom: clamp(10px, 1.8vh, 18px);
+  }
+
+  .jc-cv-page .jc-choice-card h3 {
+    font-size: clamp(24px, 3.6vh, 30px);
+  }
+
+  .jc-cv-page .jc-panel-nav {
+    padding-top: clamp(9px, 1.6vh, 14px);
+    flex: none;
+  }
+
+  .jc-cv-page .jc-prev-btn,
+  .jc-cv-page .jc-next-btn {
+    padding: clamp(8px, 1.5vh, 11px) 26px;
+  }
+}
+
+/* Short laptop screens (1366x768): one notch tighter */
+@media (min-width: 901px) and (max-height: 820px) {
+  .jc-cv-page .jc-cv-hero h2 {
+    font-size: 25px;
+    margin: 3px 0;
+  }
+
+  .jc-cv-page .jc-cv-hero p:last-child {
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  .jc-cv-page .jc-content {
+    gap: 8px;
+    padding-bottom: 8px;
+  }
+
+  .jc-cv-page .jc-choice-points {
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .jc-cv-page .jc-templates-card {
+    padding: 9px 14px;
+  }
+
+  .jc-cv-page .jc-template-thumb {
+    width: 38px;
+    height: 50px;
+  }
+
+  .jc-cv-page .jc-dropzone {
+    padding: 16px;
+  }
+
+  .jc-cv-page .jc-panel-nav {
+    padding-top: 8px;
+  }
+
+  .jc-cv-page .jc-prev-btn,
+  .jc-cv-page .jc-next-btn {
+    padding: 7px 24px;
+    font-size: 14px;
+  }
+}
+
+/* Narrower laptops: slimmer fixed sidebar, narrower editor */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .jc-cv-page .jc-sidebar {
+    width: 232px;
+  }
+
+  .jc-cv-page .jc-sidebar.is-collapsed {
+    width: 82px;
+  }
+
+  .jc-cv-page .jc-create-grid {
+    grid-template-columns: 300px 1fr;
+  }
+
+  .jc-cv-page .jc-upload-grid {
+    grid-template-columns: 340px 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11. Reference theme lock (always white main + indigo sidebar)
+   theme.css is dark and the toggle can add html.dark; this panel
+   must never change with that toggle.
+   -------------------------------------------------------------------------- */
+body.jc-cv-page {
+  --bg-page: #f4f4f8;
+  --bg-ivory: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-glass: #ffffff;
+  --text-primary: #17142e;
+  --text-secondary: #5d5980;
+  --text-muted: #8a86a8;
+  --border-color: #e7e5f2;
+  --border-strong: #d8d3ee;
+  background: #f4f4f8 !important;
+  color: #17142e !important;
+}
+
+html.dark body.jc-cv-page .jc-main,
+body.jc-cv-page .jc-main {
+  background: #f4f4f8 !important;
+  color: #17142e;
+}
+
+html.dark body.jc-cv-page .jc-topbar,
+body.jc-cv-page .jc-topbar {
+  background: transparent !important;
+  color: #17142e;
+}
+
+body.jc-cv-page .jc-breadcrumb h1 {
+  color: #17142e !important;
+}
+
+body.jc-cv-page .jc-breadcrumb small {
+  color: #8a86a8 !important;
+}
+
+html.dark body.jc-cv-page .jc-sidebar,
+body.jc-cv-page .jc-sidebar {
+  background: linear-gradient(
+    180deg,
+    #4b4296 0%,
+    #332c70 55%,
+    #2b2460 100%
+  ) !important;
+  color: #ffffff !important;
+}
+
+body.jc-cv-page .jc-sidebar .jc-side-link {
+  color: rgba(240, 238, 255, 0.88) !important;
+}
+
+body.jc-cv-page .jc-sidebar .jc-side-link:hover,
+body.jc-cv-page .jc-sidebar .jc-side-link.is-active {
+  color: #ffffff !important;
+}
+
+body.jc-cv-page .jc-sidebar-brand strong,
+body.jc-cv-page .jc-side-user-meta strong {
+  color: #ffffff !important;
+}
+
+body.jc-cv-page .jc-side-user-meta small {
+  color: rgba(232, 230, 255, 0.65) !important;
+}
+
+html.dark body.jc-cv-page .jc-choice-card,
+html.dark body.jc-cv-page .jc-editor-card,
+html.dark body.jc-cv-page .jc-templates-card,
+html.dark body.jc-cv-page .jc-file-card,
+body.jc-cv-page .jc-choice-card,
+body.jc-cv-page .jc-editor-card,
+body.jc-cv-page .jc-templates-card,
+body.jc-cv-page .jc-file-card {
+  background: #ffffff !important;
+  color: #17142e;
+}
+
+body.jc-cv-page .jc-cv-hero h2,
+body.jc-cv-page .jc-choice-card h3,
+body.jc-cv-page .jc-editor-card h3,
+body.jc-cv-page .jc-templates-card h3 {
+  color: #17142e !important;
+}
+
+body.jc-cv-page .jc-field input,
+body.jc-cv-page .jc-field textarea,
+body.jc-cv-page .jc-add-row input {
+  background: #ffffff !important;
+  color: #17142e !important;
+}
+
+html.dark body.jc-cv-page .jc-demo-banner,
+body.jc-cv-page .jc-demo-banner {
+  background: #fdf6e3 !important;
+  border: 1px solid #f0dfae;
+  color: #7a5b12 !important;
+}
+
+body.jc-cv-page .jc-tool-pill {
+  background: #ffffff !important;
+  color: #17142e !important;
+}
+
+body.jc-cv-page .jc-tool-dark {
+  background: #0f0f14 !important;
+  color: #ffffff !important;
+}
+
+/* --------------------------------------------------------------------------
+   12. Phones and small tablets: normal scrolling, stacked columns,
+   bottom navigation. Editor first, preview below it.
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  html:has(body.jc-cv-page),
+  body.jc-cv-page {
+    height: auto;
+    overflow: visible;
+  }
+
+  .jc-cv-page .jc-shell,
+  .jc-cv-page .jc-main {
+    height: auto;
+    overflow: visible;
+  }
+
+  .jc-cv-page .jc-content {
+    padding: 6px 16px 96px;
+  }
+
+  .jc-cv-page .jc-topbar {
+    padding: 16px 16px 6px;
+  }
+
+  .jc-cv-page .jc-demo-banner {
+    margin: 6px 16px 0;
+  }
+
+  .jc-cv-page .jc-cv-hero h2 {
+    font-size: 28px;
+  }
+
+  .jc-cv-page .jc-choice-grid,
+  .jc-cv-page .jc-create-grid,
+  .jc-cv-page .jc-upload-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .jc-cv-page .jc-editor-col,
+  .jc-cv-page .jc-upload-col {
+    overflow: visible;
+  }
+
+  .jc-cv-page .jc-preview-stage,
+  .jc-cv-page .jc-doc-stage {
+    min-height: 520px;
+  }
+
+  .jc-cv-page .jc-a4,
+  .jc-cv-page .jc-doc-page {
+    height: auto;
+    width: min(100%, 420px);
+  }
+
+  .jc-cv-page .jc-prev-btn,
+  .jc-cv-page .jc-next-btn {
+    padding: 10px 18px;
+    font-size: 14px;
+  }
+
+  /* Mobile top bar: keep Profile / Logout labels readable */
+  .jc-cv-page .jc-tool-pill,
+  .jc-cv-page .jc-tool-dark {
+    padding: 8px 13px;
+    font-size: 13px;
+  }
+
+  .jc-cv-page .jc-tool-label {
+    display: inline !important;
+  }
+
+  /* Mobile top bar stacks: title row, then action pills wrap */
+  .jc-cv-page .jc-topbar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .jc-cv-page .jc-breadcrumb {
+    flex: 1 1 100%;
+  }
+
+  .jc-cv-page .jc-topbar-actions {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .jc-cv-page .jc-choice-card {
+    padding: 22px;
+  }
+}
+
+/* Reduced motion: no zoom or hover movement */
+@media (prefers-reduced-motion: reduce) {
+  .jc-cv-page .jc-choice-card,
+  .jc-cv-page .jc-a4-section {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   13. Print: Download / Print CV prints only the A4 preview page
+   -------------------------------------------------------------------------- */
+@media print {
+  body.jc-cv-page .jc-sidebar,
+  body.jc-cv-page .jc-topbar,
+  body.jc-cv-page .jc-demo-banner,
+  body.jc-cv-page .jc-cv-hero,
+  body.jc-cv-page .jc-editor-col,
+  body.jc-cv-page .jc-templates-card,
+  body.jc-cv-page .jc-preview-head,
+  body.jc-cv-page .jc-panel-nav,
+  body.jc-cv-page .jc-bottom-nav,
+  body.jc-cv-page .jc-back-options {
+    display: none !important;
+  }
+
+  body.jc-cv-page .jc-content,
+  body.jc-cv-page .jc-create-grid,
+  body.jc-cv-page .jc-preview-col,
+  body.jc-cv-page .jc-preview-stage {
+    display: block;
+    padding: 0;
+    background: #ffffff;
+    border: none;
+  }
+
+  body.jc-cv-page .jc-a4 {
+    height: auto;
+    width: 100%;
+    box-shadow: none;
+    font-size: 12.5px;
+  }
+
+  body.jc-cv-page .jc-a4-section {
+    opacity: 1 !important;
+    border-color: transparent !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   14. Free preview zoom (Create + Upload), structured entry cards and
+   the education table. Wheel zooms to the cursor, drag pans when
+   zoomed, Full Preview resets. Section click zooms to that section.
+   -------------------------------------------------------------------------- */
+.jc-cv-page .jc-zoom-viewport {
+  position: absolute;
+  inset: 40px 8px 8px;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.jc-cv-page .jc-zoom-viewport.is-zoomed {
+  cursor: grabbing;
+  touch-action: none;
+}
+
+.jc-cv-page .jc-zoom-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.jc-cv-page .jc-zoom-content.is-animating {
+  transition: transform 0.45s cubic-bezier(0.22, 0.9, 0.28, 1);
+}
+
+.jc-cv-page .jc-a4,
+.jc-cv-page .jc-doc-page {
+  flex: none;
+}
+
+.jc-cv-page .jc-zoom-controls {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(23, 20, 46, 0.88);
+  border-radius: 99px;
+  padding: 5px 7px;
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgba(23, 20, 46, 0.35);
+}
+
+.jc-cv-page .jc-zoom-controls button {
+  border: none;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.jc-cv-page .jc-zoom-controls button:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.jc-cv-page .jc-zoom-controls span {
+  font-size: 11.5px;
+  font-weight: 800;
+  min-width: 42px;
+  text-align: center;
+}
+
+.jc-cv-page .jc-zoom-controls .jc-full-preview-btn {
+  width: auto;
+  height: 28px;
+  border-radius: 99px;
+  padding: 0 13px;
+  font-size: 12px;
+  background: #f2a93b;
+  color: #2b2460;
+}
+
+/* Structured entry cards in the narrow editor (education etc.) */
+.jc-cv-page .jc-entry-card {
+  border: 1.5px solid #e0ddf0;
+  border-radius: 14px;
+  padding: 11px 12px 3px;
+  margin-bottom: 10px;
+  background: #fcfbff;
+}
+
+.jc-cv-page .jc-entry-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 9px;
+}
+
+.jc-cv-page .jc-entry-head strong {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6256e8;
+}
+
+.jc-cv-page .jc-entry-remove {
+  border: none;
+  background: #fdecec;
+  color: #b3261e;
+  border-radius: 99px;
+  padding: 4px 11px;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.jc-cv-page .jc-entry-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 10px;
+}
+
+.jc-cv-page .jc-entry-grid .jc-field.is-wide {
+  grid-column: 1 / -1;
+}
+
+.jc-cv-page .jc-add-entry-btn {
+  width: 100%;
+  border: 1.5px dashed #b9b0f2;
+  background: #f6f4ff;
+  color: #4338ca;
+  border-radius: 12px;
+  padding: 11px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-bottom: 4px;
+}
+
+.jc-cv-page .jc-add-entry-btn:hover {
+  background: #eeeafe;
+  border-style: solid;
+}
+
+/* Education table inside the A4 preview, like professional CVs */
+.jc-cv-page .jc-a4-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.96em;
+}
+
+.jc-cv-page .jc-a4-table th,
+.jc-cv-page .jc-a4-table td {
+  border: 1px solid #d8d3ee;
+  padding: 3px 6px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.jc-cv-page .jc-a4-table th {
+  background: #eeeafe;
+  color: #2b2460;
+  font-size: 0.9em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.jc-cv-page .jc-a4-entry {
+  margin-bottom: 5px;
+}
+
+.jc-cv-page .jc-a4-entry strong {
+  color: #17142e;
+}
+
+.jc-cv-page .jc-a4-entry .jc-a4-meta {
+  color: #6256e8;
+  font-weight: 700;
+}
+
+.jc-cv-page .jc-a4-entry p {
+  color: #33305a;
+}
+
+@media (max-width: 900px) {
+  .jc-cv-page .jc-zoom-viewport {
+    inset: 40px 4px 4px;
+  }
+}
+
+@media print {
+  body.jc-cv-page .jc-zoom-controls {
+    display: none !important;
+  }
+
+  body.jc-cv-page .jc-zoom-viewport,
+  body.jc-cv-page .jc-zoom-content {
+    position: static;
+    transform: none !important;
+    overflow: visible;
+  }
+}
+
+/* Transparent shield above the uploaded PDF embed: the embed would
+   otherwise swallow mouse-wheel events and block free zoom. */
+.jc-cv-page .jc-zoom-shield {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+/* --------------------------------------------------------------------------
+   15. Crisp PDF preview: high-resolution canvas pages
+   cv.js renders each PDF page to a ~2000px-wide canvas, so wheel
+   zoom stays sharp. Pages stack vertically inside the A4 doc area,
+   each on white with its own shadow and a gap between pages. The
+   first page fills the A4 area; further pages are reached by
+   zooming out or dragging (pan), like the rest of the preview.
+   -------------------------------------------------------------------------- */
+.jc-cv-page .jc-doc-page.is-pdf {
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  white-space: normal;
+}
+
+.jc-cv-page .jc-pdf-page {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 18px 40px rgba(43, 36, 96, 0.22);
+  margin-bottom: 14px;
+}
+
+.jc-cv-page .jc-pdf-page:last-child {
+  margin-bottom: 0;
+}
+
+/* Note shown under the pages when a very long PDF is capped */
+.jc-cv-page .jc-pdf-more {
+  background: #2b2460;
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 9px 13px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+}

@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Profile &amp; Settings — JobCracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/theme.css" />
+    <link rel="stylesheet" href="/css/app-shell.css" />
+    <link rel="stylesheet" href="/css/profile.css" />
+  </head>
+
+  <body class="jc-profile-page">
+    <div class="jc-shell">
+      <!-- Sidebar: velvet indigo, Salary Insights nahi hai -->
+      <aside class="jc-sidebar" id="sidebar" aria-label="Workspace navigation">
+        <div class="jc-sidebar-head">
+          <a href="/dashboard.html" class="jc-sidebar-brand">
+            <span class="jc-cube-logo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 2.5 21 7v10l-9 4.5L3 17V7l9-4.5Z"
+                  fill="rgba(255,255,255,.22)"
+                  stroke="#fff"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M3 7l9 4.5L21 7M12 11.5v10"
+                  stroke="#fff"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <span class="jc-brand-meta jc-hide-collapsed">
+              <strong>JOBCRACKER</strong>
+            </span>
+          </a>
+          <button
+            class="jc-collapse-btn"
+            id="collapseBtn"
+            type="button"
+            aria-label="Collapse sidebar"
+            title="Collapse sidebar"
+          >
+            ⇄
+          </button>
+        </div>
+
+        <div class="jc-nav-group">
+          <div class="jc-nav-group-label jc-hide-collapsed">Main Menu</div>
+          <a href="/dashboard.html" class="jc-side-link">
+            <span class="jc-side-icon" aria-hidden="true"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="4" y="4" width="7" height="7" rx="1.5" />
+                <rect x="13" y="4" width="7" height="7" rx="1.5" />
+                <rect x="4" y="13" width="7" height="7" rx="1.5" />
+                <rect x="13" y="13" width="7" height="7" rx="1.5" /></svg
+            ></span>
+            <span class="jc-hide-collapsed">Dashboard</span>
+          </a>
+        </div>
+
+        <div class="jc-nav-group">
+          <div class="jc-nav-group-label jc-hide-collapsed">Career Journey</div>
+
+          <a href="/target-role.html" class="jc-side-link" id="sideStepRole">
+            <span class="jc-step-num">1</span>
+            <span class="jc-hide-collapsed">Target Role</span>
+            <span
+              class="jc-step-state jc-hide-collapsed"
+              id="sideRoleState"
+            ></span>
+          </a>
+
+          <a href="/cv.html" class="jc-side-link" id="sideStepCv">
+            <span class="jc-step-num">2</span>
+            <span class="jc-hide-collapsed">My CV</span>
+            <span
+              class="jc-step-state jc-hide-collapsed"
+              id="sideCvState"
+            ></span>
+          </a>
+          <div class="jc-side-progress jc-hide-collapsed" aria-hidden="true">
+            <div class="jc-side-progress-fill" id="sideCvBar"></div>
+          </div>
+
+          <a href="/jobs.html" class="jc-side-link" id="sideStepJobs">
+            <span class="jc-step-num">3</span>
+            <span class="jc-hide-collapsed">Find Jobs</span>
+            <span
+              class="jc-step-state jc-hide-collapsed"
+              id="sideJobsState"
+            ></span>
+          </a>
+
+          <a href="/interview.html" class="jc-side-link" id="sideStepInterview">
+            <span class="jc-step-num">4</span>
+            <span class="jc-hide-collapsed">Mock Interview</span>
+            <span
+              class="jc-step-state jc-hide-collapsed"
+              id="sideInterviewState"
+            ></span>
+          </a>
+
+          <a href="/reports.html" class="jc-side-link" id="sideStepReports">
+            <span class="jc-step-num">5</span>
+            <span class="jc-hide-collapsed">Reports</span>
+            <span
+              class="jc-step-state jc-hide-collapsed"
+              id="sideReportsState"
+            ></span>
+          </a>
+        </div>
+
+        <div class="jc-nav-group">
+          <div class="jc-nav-group-label jc-hide-collapsed">Discover</div>
+          <a href="/jobs.html#saved" class="jc-side-link" id="sideSavedLink">
+            <span class="jc-side-icon" aria-hidden="true"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 4h12v16l-6-4-6 4V4Z" /></svg
+            ></span>
+            <span class="jc-hide-collapsed">Saved Jobs</span>
+            <span class="jc-side-badge jc-hide-collapsed" id="sideSavedCount"
+              >0</span
+            >
+          </a>
+        </div>
+
+        <div class="jc-nav-group">
+          <div class="jc-nav-group-label jc-hide-collapsed">Account</div>
+          <a href="/profile.html" class="jc-side-link is-active">
+            <span class="jc-side-icon" aria-hidden="true"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="8" r="3.5" />
+                <path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5" /></svg
+            ></span>
+            <span class="jc-hide-collapsed">Profile &amp; Settings</span>
+            <span class="jc-step-state jc-hide-collapsed">NOW</span>
+          </a>
+        </div>
+
+        <div class="jc-side-spacer"></div>
+
+        <div class="jc-side-activity jc-hide-collapsed" id="sideActivity">
+          <button
+            class="jc-activity-toggle"
+            id="activityToggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="activityList"
+          >
+            <span class="jc-activity-title">
+              <span class="jc-activity-pulse" aria-hidden="true"></span>
+              Recent Activity
+            </span>
+            <span class="jc-activity-meta">
+              <span class="jc-activity-count" id="activityCount">0</span>
+              <span class="jc-activity-chevron" aria-hidden="true">⌄</span>
+            </span>
+          </button>
+          <div class="jc-activity-list" id="activityList">
+            <div class="jc-side-activity-empty">No activity recorded yet.</div>
+          </div>
+        </div>
+
+        <div class="jc-side-user">
+          <span class="jc-avatar" id="sideAvatar">JC</span>
+          <div class="jc-side-user-meta jc-hide-collapsed">
+            <strong id="sideUserName">Loading…</strong>
+            <small id="sideUserMeta">—</small>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main column: koi topbar / moon icon nahi -->
+      <div class="jc-main">
+        <main class="jc-content">
+          <div class="jc-profile-head">
+            <div>
+              <p class="jc-breadcrumb-line">
+                JobCracker › Account › <strong>Profile &amp; Settings</strong>
+              </p>
+              <h1 class="jc-profile-title">Profile <em>&amp; Settings</em></h1>
+              <p class="jc-profile-sub">
+                Your details, your account security, and your data — all in one
+                place.
+              </p>
+            </div>
+            <div class="jc-demo-badge" id="demoBadge" hidden>
+              <strong>Demo Preview</strong>
+              <span>Sample account only</span>
+            </div>
+          </div>
+
+          <div class="jc-profile-grid">
+            <!-- Left: identity card -->
+            <section
+              class="jc-profile-card jc-identity-card"
+              aria-label="Your profile summary"
+            >
+              <div class="jc-big-avatar" id="bigAvatar">JC</div>
+              <h2 id="identityName">Loading…</h2>
+              <p class="jc-identity-role" id="identityRole">—</p>
+              <p class="jc-identity-city" id="identityCity">—</p>
+
+              <div class="jc-journey-box">
+                <div class="jc-journey-row">
+                  <span>Career Journey</span>
+                  <strong id="journeyStepText">Step 1 of 5</strong>
+                </div>
+                <div class="jc-journey-bar" aria-hidden="true">
+                  <div class="jc-journey-fill" id="journeyFill"></div>
+                </div>
+                <div class="jc-journey-steps" id="journeySteps">
+                  <span data-step="role">Role</span>
+                  <span data-step="cv">CV</span>
+                  <span data-step="jobs">Jobs</span>
+                  <span data-step="interview">Interview</span>
+                  <span data-step="reports">Reports</span>
+                </div>
+              </div>
+
+              <div class="jc-mini-stats">
+                <div class="jc-mini-stat">
+                  <strong id="miniCvPct">0%</strong>
+                  <small>CV done</small>
+                </div>
+                <div class="jc-mini-stat">
+                  <strong id="miniSavedJobs">0</strong>
+                  <small>Saved jobs</small>
+                </div>
+                <div class="jc-mini-stat">
+                  <strong id="miniReports">0</strong>
+                  <small>Reports</small>
+                </div>
+              </div>
+
+              <button class="jc-logout-btn" id="logoutBtn" type="button">
+                Logout
+              </button>
+            </section>
+
+            <!-- Right: settings sections -->
+            <div class="jc-profile-right">
+              <section class="jc-profile-card" aria-label="Profile details">
+                <p class="jc-eyebrow">Profile Details</p>
+                <h3>Who you are</h3>
+
+                <div class="jc-form-grid">
+                  <div class="jc-field">
+                    <label for="profName">Full Name</label>
+                    <input
+                      id="profName"
+                      type="text"
+                      autocomplete="name"
+                      placeholder="Your full name"
+                    />
+                  </div>
+
+                  <div class="jc-field">
+                    <label for="profEmail">Email</label>
+                    <input id="profEmail" type="email" readonly />
+                  </div>
+
+                  <div class="jc-field">
+                    <label for="profCity">City</label>
+                    <input
+                      id="profCity"
+                      type="text"
+                      autocomplete="address-level2"
+                      placeholder="e.g. Faisalabad"
+                    />
+                  </div>
+
+                  <div class="jc-field">
+                    <label for="profRole">Target Role</label>
+                    <input
+                      id="profRole"
+                      type="text"
+                      placeholder="e.g. Frontend Developer"
+                    />
+                  </div>
+
+                  <div class="jc-field">
+                    <label for="profSector">Sector</label>
+                    <select id="profSector">
+                      <option value="">Select sector</option>
+                      <option value="Private">Private</option>
+                      <option value="Government">Government</option>
+                    </select>
+                  </div>
+
+                  <div class="jc-field">
+                    <label aria-hidden="true">&nbsp;</label>
+                    <button
+                      class="jc-save-btn"
+                      id="saveProfBtn"
+                      type="button"
+                      style="margin-top: 0"
+                    >
+                      Save Profile
+                    </button>
+                  </div>
+                </div>
+              </section>
+
+              <div class="jc-duo-grid">
+                <section class="jc-profile-card" aria-label="Account security">
+                  <p class="jc-eyebrow">Account Security</p>
+                  <h3>Change password</h3>
+
+                  <div class="jc-password-form">
+                    <div class="jc-field">
+                      <label for="currentPassword">Current Password</label>
+                      <input
+                        id="currentPassword"
+                        type="password"
+                        autocomplete="current-password"
+                        placeholder="Your current password"
+                      />
+                    </div>
+
+                    <div class="jc-field">
+                      <label for="newPassword">New Password</label>
+                      <input
+                        id="newPassword"
+                        type="password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        placeholder="Minimum 8 characters"
+                      />
+                    </div>
+                  </div>
+
+                  <button
+                    class="jc-ghost-btn"
+                    id="changePasswordBtn"
+                    type="button"
+                  >
+                    Change Password
+                  </button>
+                  <p class="jc-card-note" id="passwordNote">
+                    Other devices are logged out when you change it.
+                  </p>
+                </section>
+
+                <section class="jc-profile-card" aria-label="Your data">
+                  <p class="jc-eyebrow">Your Data</p>
+                  <h3>Export or delete</h3>
+                  <p class="jc-card-note">
+                    Download everything JobCracker has saved for you, or remove
+                    it all permanently.
+                  </p>
+
+                  <button class="jc-export-btn" id="exportBtn" type="button">
+                    ⬇ Export My Data (JSON)
+                  </button>
+                  <button class="jc-danger-btn" id="deleteAccBtn" type="button">
+                    Delete Account / Data
+                  </button>
+                </section>
+              </div>
+            </div>
+          </div>
+
+          <nav class="jc-panel-nav" aria-label="Panel navigation">
+            <a class="jc-prev-btn" href="/reports.html">
+              <span>← Previous</span>
+              <small>Reports</small>
+            </a>
+            <div class="jc-step-dots" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i class="is-on"></i>
+            </div>
+            <a class="jc-next-btn" href="/dashboard.html">
+              <span>Exit</span>
+              <small>Dashboard →</small>
+            </a>
+          </nav>
+        </main>
+      </div>
+
+      <nav class="jc-bottom-nav" aria-label="Mobile navigation"></nav>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/profile.js"></script>
+  </body>
+</html>

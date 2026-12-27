@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Find Jobs — JobCracker</title>
+
+    <!-- Fonts: Sora for headings, Inter for body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!--
+      Stylesheets:
+      theme.css     = shared colours and base styles for the whole app
+      app-shell.css = shared sidebar / topbar layout used by every panel
+      jobs.css      = Find Jobs only design (this page only)
+    -->
+    <link rel="stylesheet" href="/css/theme.css" />
+    <link rel="stylesheet" href="/css/app-shell.css" />
+    <link rel="stylesheet" href="/css/jobs.css" />
+  </head>
+
+  <body class="jc-jobs-page">
+    <div class="jc-shell">
+      <!-- ================================================================
+           SIDEBAR
+           Velvet indigo panel in the landing-page theme.
+           Groups follow the real working order of the app:
+           Main Menu -> Career Journey (steps 1-5) -> Discover -> Account.
+           ================================================================ -->
+      <aside class="jc-sidebar" id="sidebar" aria-label="Workspace navigation">
+        <!-- Brand row: cube logo + wordmark + collapse button -->
+        <div class="jc-sidebar-head">
+          <a href="/dashboard.html" class="jc-sidebar-brand">
+            <span class="jc-cube-logo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 2.5 21 7v10l-9 4.5L3 17V7l9-4.5Z"
+                  fill="rgba(255,255,255,.22)"
+                  stroke="#fff"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M3 7l9 4.5L21 7M12 11.5v10"
+                  stroke="#fff"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <span class="jc-brand-meta jc-hide-collapsed">
+              <strong>JOBCRACKER</strong>
+            </span>
+          </a>
+          <button
+            class="jc-collapse-btn"
+            id="collapseBtn"
+            type="button"
+            aria-label="Collapse sidebar"
+            title="Collapse sidebar"
+          >
+            ⇄
+          </button>
+        </div>
+
+        <!-- Main Menu: the dashboard home -->
+        <div class="jc-nav-group">
+          <div class="jc-nav-group-label jc-hide-collapsed">Main Menu</div>
+          <a href="/dashboard.html" class="jc-side-link">
+            <span class="jc-side-icon" aria-hidden="true"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="4" y="4" width="7" height="7" rx="1.5" />
+                <rect x="13" y="4" width="7" height="7" rx="1.5" />
+                <rect x="4" y="13" width="7" height="7" rx="1.5" />
+                <rect x="13" y="13" width="7" height="7" rx="1.5" /></svg
+            ></span>
+            <span class="jc-hide-collapsed">Dashboard</span>
+          </a>
+        </div>
+
+        <!--
+          Career Journey: the 5 working steps in order.
+          jobs.js marks each step done / current from real saved state
+          and fills the small status text on the right (DONE, 49%, ...).
+        -->
+        <div class="jc-nav-group">
+          <div class="jc-nav-group-label jc-hide-collapsed">Career Journey</div>
+
+          <a href="/target-role.html" class="jc-side-link" id="sideStepRole">
+            <span class="jc-step-num">1</span>
+            <span class="jc-hide-collapsed">Target Role</span>
+            <span
+              class="jc-step-state jc-hide-collapsed"
+              id="sideRoleState"
+            ></span>
+          </a>
+
+          <a href="/cv.html" class="jc-side-link is-done" id="sideStepCv">
+            <span class="jc-step-num">✓</span>
+            <span class="jc-hide-collapsed">My CV</span>
+            <span
+              class="jc-step-state jc-hide-collapsed"
+              id="sideCvState"
+            ></span>
+          </a>
+          <!-- Thin CV progress bar under step 2, filled by jobs.js -->
+          <div class="jc-side-progress jc-hide-collapsed" aria-hidden="true">
+            <div class="jc-side-progress-fill" id="sideCvBar"></div>
+          </div>
+
+          <a href="/jobs.html" class="jc-side-link is-active" id="sideStepJobs">
+            <span class="jc-step-num">3</span>
+            <span class="jc-hide-collapsed">Find Jobs</span>
+            <span class="jc-step-state jc-hide-collapsed">NOW</span>
+          </a>
+
+          <a href="/interview.html" class="jc-side-link" id="sideStepInterview">
+            <span class="jc-step-num">4</span>
+            <span class="jc-hide-collapsed">Mock Interview</span>
+          </a>
+
+          <a href="/reports.html" class="jc-side-link" id="sideStepReports">
+            <span class="jc-step-num">5</span>
+            <span class="jc-hide-collapsed">Reports</span>
+          </a>
+        </div>
+
+        <!-- Discover: saved jobs tracker and salary data -->
+        <div class="jc-nav-group">
+          <div class="jc-nav-group-label jc-hide-collapsed">Discover</div>
+          <a href="/jobs.html#saved" class="jc-side-link" id="sideSavedLink">
+            <span class="jc-side-icon" aria-hidden="true"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 4h12v16l-6-4-6 4V4Z" /></svg
+            ></span>
+            <span class="jc-hide-collapsed">Saved Jobs</span>
+            <span class="jc-side-badge jc-hide-collapsed" id="sideSavedCount"
+              >0</span
+            >
+          </a>
+        </div>
+
+        <!-- Account: profile and settings -->
+        <div class="jc-nav-group">
+          <div class="jc-nav-group-label jc-hide-collapsed">Account</div>
+          <a href="/profile.html" class="jc-side-link">
+            <span class="jc-side-icon" aria-hidden="true"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="8" r="3.5" />
+                <path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5" /></svg
+            ></span>
+            <span class="jc-hide-collapsed">Profile &amp; Settings</span>
+          </a>
+        </div>
+
+        <div class="jc-side-spacer"></div>
+
+        <!--
+          Recent Activity (collapsible): collapsed shows only the
+          latest entry as a clean one-line preview. Clicking the
+          header expands the full list inside the sidebar.
+        -->
+        <div class="jc-side-activity jc-hide-collapsed" id="sideActivity">
+          <button
+            class="jc-activity-toggle"
+            id="activityToggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="activityList"
+          >
+            <span class="jc-activity-title">
+              <span class="jc-activity-pulse" aria-hidden="true"></span>
+              Recent Activity
+            </span>
+            <span class="jc-activity-meta">
+              <span class="jc-activity-count" id="activityCount">0</span>
+              <span class="jc-activity-chevron" aria-hidden="true">⌄</span>
+            </span>
+          </button>
+          <div class="jc-activity-list" id="activityList">
+            <div class="jc-side-activity-empty">No activity recorded yet.</div>
+          </div>
+        </div>
+
+        <!-- Signed-in user card at the bottom of the sidebar -->
+        <div class="jc-side-user">
+          <span class="jc-avatar" id="sideAvatar">JC</span>
+          <div class="jc-side-user-meta jc-hide-collapsed">
+            <strong id="sideUserName">Loading…</strong>
+            <small id="sideUserMeta">—</small>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ================================================================
+           MAIN COLUMN (white area)
+           No job-title search box here: the target role is already
+           selected in Target Role, so this panel only confirms it and
+           shows real listings matched to that role and the saved CV.
+           ================================================================ -->
+      <div class="jc-main">
+        <!-- Top bar: page title left, Profile / Logout right -->
+        <header class="jc-topbar">
+          <div class="jc-breadcrumb">
+            <small>JobCracker › Career Journey · Step 3 of 5</small>
+            <h1>Find Jobs</h1>
+          </div>
+          <div class="jc-topbar-actions">
+            <button
+              class="jc-tool-btn"
+              id="jobsThemeBtn"
+              type="button"
+              aria-label="Toggle theme"
+            >
+              <span id="jobsThemeIcon">🌙</span>
+            </button>
+            <a href="/profile.html" class="jc-tool-btn jc-tool-pill">
+              <span class="jc-tool-label">Profile</span>
+            </a>
+            <button
+              class="jc-tool-btn jc-tool-dark"
+              id="logoutBtn"
+              type="button"
+            >
+              <span class="jc-tool-label">Logout</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Demo banner: only visible in fictional demo mode -->
+        <div class="jc-demo-banner" id="demoBanner" hidden>
+          <span>
+            Demo Mode Active — fictional local data (Ayesha Khan). Job cards
+            below are a labelled demo preview; sign up for real listings.
+          </span>
+          <button
+            class="jc-btn jc-btn-sm jc-btn-secondary"
+            id="exitDemoBtn"
+            type="button"
+          >
+            Exit Demo
+          </button>
+        </div>
+
+        <main class="jc-content">
+          <!-- Hero: eyebrow, big bold heading, small muted detail -->
+          <section class="jc-jobs-hero reveal">
+            <div>
+              <p class="jc-eyebrow jc-eyebrow-indigo">
+                Step 3 · Real listings, honest match
+              </p>
+              <h2>Jobs that match <em>your CV</em></h2>
+              <p class="jc-hero-sub">
+                Real listings from trusted providers, ranked by how well they
+                match your CV.
+              </p>
+            </div>
+            <!-- Shown only in demo mode, so sample cards are never
+                 mistaken for real live listings -->
+            <div class="jc-demo-badge" id="demoBadge" hidden>
+              <strong>Demo Preview</strong>
+              <span>Sample cards only — real listings load after sign in</span>
+            </div>
+          </section>
+
+          <!--
+            Target strip + filters card.
+            The strip confirms the role selected in Target Role;
+            there is deliberately no search box on this panel.
+          -->
+          <section class="jc-filter-card reveal" aria-label="Job filters">
+            <div class="jc-target-strip" id="targetStrip">
+              <span class="jc-target-tick" id="targetTick" aria-hidden="true"
+                >✓</span
+              >
+              <div class="jc-target-text">
+                <small id="targetStripLabel">Target Role</small>
+                <strong id="targetRoleText">Loading your target…</strong>
+              </div>
+              <!-- Temporary sector toggle: changes only this screen,
+                   the saved sector in Target Role stays the same -->
+              <div
+                class="jc-sector-toggle"
+                role="group"
+                aria-label="Sector for this search"
+              >
+                <button type="button" data-strip-sector="Private">
+                  Private
+                </button>
+                <button type="button" data-strip-sector="Government">
+                  Government
+                </button>
+              </div>
+              <button
+                class="jc-change-role"
+                id="changeRoleBtn"
+                type="button"
+                aria-expanded="false"
+                aria-controls="roleSearchPanel"
+              >
+                Change role
+              </button>
+              <button
+                class="jc-reset-role"
+                id="resetRoleBtn"
+                type="button"
+                hidden
+              >
+                ← Back to my target role
+              </button>
+            </div>
+
+            <!--
+              Inline role search: opens inside this screen, never
+              navigates back. Searching a different role here is
+              temporary only — the saved target role, CV and the
+              Target Role panel stay exactly the same.
+            -->
+            <div class="jc-role-search" id="roleSearchPanel" hidden>
+              <div class="jc-role-search-row">
+                <div class="jc-role-input-wrap">
+                  <input
+                    id="roleSearchInput"
+                    type="text"
+                    autocomplete="off"
+                    placeholder="Type a different job title, e.g. Graphic Designer"
+                    aria-label="Search a different job title"
+                    aria-expanded="false"
+                    aria-controls="roleDropdown"
+                  />
+                  <div class="jc-role-dropdown" id="roleDropdown" hidden></div>
+                </div>
+                <button
+                  class="jc-role-search-btn"
+                  id="roleSearchBtn"
+                  type="button"
+                >
+                  Search Jobs
+                </button>
+              </div>
+              <p class="jc-role-search-note">
+                Temporary search on this screen only. Your saved target role and
+                CV stay unchanged.
+              </p>
+            </div>
+
+            <!-- One clean filter row: refinement only -->
+            <div class="jc-filter-row">
+              <div class="jc-filter">
+                <label for="filterLocation">Location</label>
+                <select id="filterLocation">
+                  <option value="">All locations</option>
+                  <option value="Pakistan">Pakistan</option>
+                  <option value="Remote">Remote</option>
+                  <option value="city:Faisalabad">Faisalabad, Pakistan</option>
+                  <option value="city:Lahore">Lahore, Pakistan</option>
+                  <option value="city:Karachi">Karachi, Pakistan</option>
+                  <option value="city:Islamabad">Islamabad, Pakistan</option>
+                  <option value="city:Rawalpindi">Rawalpindi, Pakistan</option>
+                  <option value="city:Multan">Multan, Pakistan</option>
+                  <option value="city:Peshawar">Peshawar, Pakistan</option>
+                </select>
+              </div>
+              <div class="jc-filter">
+                <label for="filterSector">Sector</label>
+                <select id="filterSector">
+                  <option value="">All sectors</option>
+                  <option value="Government">Government</option>
+                  <option value="Private">Private</option>
+                </select>
+              </div>
+              <div class="jc-filter">
+                <label for="filterType">Job Type</label>
+                <select id="filterType">
+                  <option value="">Any type</option>
+                  <option value="Full-time">Full-time</option>
+                  <option value="Part-time">Part-time</option>
+                  <option value="Contract">Contract</option>
+                  <option value="Internship">Internship</option>
+                </select>
+              </div>
+              <div class="jc-filter">
+                <label for="filterWorkMode">Work Mode</label>
+                <select id="filterWorkMode">
+                  <option value="">Both</option>
+                  <option value="Remote">Remote</option>
+                  <option value="Physical">Physical (On-site)</option>
+                </select>
+              </div>
+              <div class="jc-filter">
+                <label for="filterSort">Sort By</label>
+                <select id="filterSort">
+                  <option value="match">Best match</option>
+                  <option value="newest">Newest first</option>
+                  <option value="salary">Highest salary</option>
+                </select>
+              </div>
+            </div>
+
+            <!--
+              Honesty line: integrated live providers are labelled
+              separately from official external search links.
+              External link URLs are filled by jobs.js from the API
+              response (or built for the saved role in demo mode).
+            -->
+            <div class="jc-sources-line">
+              <span class="jc-live-dot" aria-hidden="true"></span>
+              <span class="jc-sources-label">Live listings</span>
+              <span class="jc-source-chip">Arbeitnow</span>
+              <span class="jc-source-chip">Remotive</span>
+              <span class="jc-source-chip">RemoteOK</span>
+              <span class="jc-source-chip">We Work Remotely</span>
+              <span class="jc-sources-label jc-sources-gap">
+                Official search links
+              </span>
+              <span id="externalLinks"></span>
+            </div>
+            <p class="jc-filter-note" id="filterNote">
+              Sector and work mode are checked in the listing text because
+              providers do not label them. Pakistan on-site coverage is
+              provider-limited.
+            </p>
+          </section>
+
+          <!-- Results heading: medium title + small status detail -->
+          <section class="jc-results-head reveal" id="resultsHead">
+            <h3 id="resultsTitle">Matching jobs</h3>
+            <p id="resultsStatus">Loading…</p>
+          </section>
+
+          <!--
+            Job cards area. Cards stay clean: match ring, title,
+            company · location, salary, listing source, Save + Apply.
+            This area scrolls inside itself when there are many jobs.
+          -->
+          <section
+            class="jc-jobs-list"
+            id="jobsList"
+            aria-live="polite"
+            aria-label="Matching job listings"
+          ></section>
+
+          <!-- Saved jobs view, opened from the sidebar Saved Jobs link -->
+          <section class="jc-saved-view" id="savedView" hidden>
+            <div class="jc-results-head">
+              <h3>Saved jobs</h3>
+              <p>
+                Track each application stage.
+                <button class="jc-back-link" id="backToJobsBtn" type="button">
+                  ← Back to matching jobs
+                </button>
+              </p>
+            </div>
+            <div class="jc-jobs-list jc-saved-list" id="savedJobsList"></div>
+          </section>
+
+          <!-- Panel navigation: Previous left, step dots, Next right -->
+          <nav class="jc-panel-nav" aria-label="Panel navigation">
+            <a class="jc-prev-btn" href="/cv.html">
+              <span>← Previous</span>
+              <small>My CV</small>
+            </a>
+            <div class="jc-step-dots" aria-hidden="true">
+              <i></i><i></i><i class="is-on"></i><i></i><i></i>
+            </div>
+            <a class="jc-next-btn" href="/interview.html">
+              <span>Next</span>
+              <small>Mock Interview →</small>
+            </a>
+          </nav>
+        </main>
+      </div>
+
+      <!-- Mobile bottom navigation, filled by jobs.js -->
+      <nav class="jc-bottom-nav" aria-label="Mobile navigation"></nav>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/jobs.js"></script>
+  </body>
+</html>

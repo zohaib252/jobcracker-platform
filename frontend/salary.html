@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Salary Insights — JobCracker</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/theme.css" />
+    <link rel="stylesheet" href="/css/app-shell.css" />
+  </head>
+  <body>
+    <div class="jc-shell">
+      <aside class="jc-sidebar" id="sidebar"></aside>
+      <div class="jc-main">
+        <header class="jc-topbar">
+          <div class="jc-breadcrumb">
+            <small>JobCracker › Discover</small>
+            <h1>Salary Insights</h1>
+          </div>
+          <button class="jc-tool-btn" id="themeBtn" type="button">🌙</button>
+        </header>
+        <main class="jc-content">
+          <section class="jc-card jc-panel">
+            <div
+              style="
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 12px;
+                margin-bottom: 14px;
+              "
+            >
+              <div>
+                <label class="jc-label">Job Title</label
+                ><input
+                  class="jc-input"
+                  id="salTitle"
+                  placeholder="e.g. Software Engineer"
+                />
+              </div>
+              <div>
+                <label class="jc-label">Country</label
+                ><input class="jc-input" id="salCountry" value="Pakistan" />
+              </div>
+            </div>
+            <button class="jc-btn jc-btn-primary" id="salBtn" type="button">
+              Check Disclosed Salary Data
+            </button>
+            <p
+              style="
+                margin-top: 10px;
+                font-size: 0.8rem;
+                color: var(--text-muted);
+              "
+            >
+              Median and range appear only when ≥3 real disclosed salary samples
+              exist. Foreign currencies use approximate static PKR planning
+              rates.
+            </p>
+            <div id="salOutput" style="margin-top: 18px"></div>
+          </section>
+        </main>
+      </div>
+      <nav class="jc-bottom-nav"></nav>
+    </div>
+    <script src="/js/api.js"></script>
+    <script src="/js/salary.js"></script>
+  </body>
+</html>

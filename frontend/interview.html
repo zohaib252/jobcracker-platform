@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Mock Interview — JobCracker</title>
+
+    <!-- Fonts: Sora for headings, Inter for body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!--
+      Stylesheets:
+      theme.css     = shared colours and base styles for the whole app
+      app-shell.css = shared sidebar layout used by every panel
+      interview.css = Mock Interview only design (this page only)
+    -->
+    <link rel="stylesheet" href="/css/theme.css" />
+    <link rel="stylesheet" href="/css/app-shell.css" />
+    <link rel="stylesheet" href="/css/interview.css" />
+  </head>
+
+  <body class="jc-interview-page">
+    <!--
+      Mock Interview layout (final V6 screen):
+      main sidebar (hidden by default on this screen)
+      + interview settings + black avatar stage + question/answer.
+      There is deliberately no top bar, no Profile/Logout buttons
+      and no target-role strip on this screen.
+    -->
+    <div class="jc-interview-shell" id="interviewShell">
+      <!-- ================================================================
+           MAIN SIDEBAR PANEL
+           Hidden every time this screen opens. The "Show panel"
+           button in the settings column opens it, and the layout
+           adjusts around it. This toggle exists only here.
+           ================================================================ -->
+      <aside
+        class="jc-sidebar jc-main-panel"
+        id="sidebar"
+        aria-label="Workspace navigation"
+        aria-hidden="true"
+      >
+        <!-- Brand row: cube logo + wordmark + hide button -->
+        <div class="jc-sidebar-head">
+          <a href="/dashboard.html" class="jc-sidebar-brand">
+            <span class="jc-cube-logo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 2.5 21 7v10l-9 4.5L3 17V7l9-4.5Z"
+                  fill="rgba(255,255,255,.22)"
+                  stroke="#fff"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M3 7l9 4.5L21 7M12 11.5v10"
+                  stroke="#fff"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <span class="jc-brand-meta">
+              <strong>JOBCRACKER</strong>
+            </span>
+          </a>
+          <button
+            class="jc-collapse-btn"
+            id="hidePanelBtn"
+            type="button"
+            aria-label="Hide panel"
+            title="Hide panel"
+          >
+            ‹
+          </button>
+        </div>
+
+        <!-- Main Menu: the dashboard home -->
+        <div class="jc-nav-group">
+          <div class="jc-nav-group-label">Main Menu</div>
+          <a href="/dashboard.html" class="jc-side-link">
+            <span class="jc-side-icon" aria-hidden="true"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="4" y="4" width="7" height="7" rx="1.5" />
+                <rect x="13" y="4" width="7" height="7" rx="1.5" />
+                <rect x="4" y="13" width="7" height="7" rx="1.5" />
+                <rect x="13" y="13" width="7" height="7" rx="1.5" /></svg
+            ></span>
+            <span>Dashboard</span>
+          </a>
+        </div>
+
+        <!-- Career Journey: the 5 working steps in order -->
+        <div class="jc-nav-group">
+          <div class="jc-nav-group-label">Career Journey</div>
+
+          <a
+            href="/target-role.html"
+            class="jc-side-link is-done"
+            id="sideStepRole"
+          >
+            <span class="jc-step-num">✓</span>
+            <span>Target Role</span>
+            <span class="jc-step-state" id="sideRoleState">DONE</span>
+          </a>
+
+          <a href="/cv.html" class="jc-side-link is-done" id="sideStepCv">
+            <span class="jc-step-num">✓</span>
+            <span>My CV</span>
+            <span class="jc-step-state" id="sideCvState"></span>
+          </a>
+          <!-- Thin CV progress bar under step 2, filled by interview.js -->
+          <div class="jc-side-progress" aria-hidden="true">
+            <div class="jc-side-progress-fill" id="sideCvBar"></div>
+          </div>
+
+          <a href="/jobs.html" class="jc-side-link is-done" id="sideStepJobs">
+            <span class="jc-step-num">✓</span>
+            <span>Find Jobs</span>
+            <span class="jc-step-state">DONE</span>
+          </a>
+
+          <a
+            href="/interview.html"
+            class="jc-side-link is-active"
+            id="sideStepInterview"
+          >
+            <span class="jc-step-num">4</span>
+            <span>Mock Interview</span>
+            <span class="jc-step-state">NOW</span>
+          </a>
+
+          <a href="/reports.html" class="jc-side-link" id="sideStepReports">
+            <span class="jc-step-num">5</span>
+            <span>Reports</span>
+          </a>
+        </div>
+
+        <!-- Discover: saved jobs tracker and salary data -->
+        <div class="jc-nav-group">
+          <div class="jc-nav-group-label">Discover</div>
+          <a href="/jobs.html#saved" class="jc-side-link">
+            <span class="jc-side-icon" aria-hidden="true"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 4h12v16l-6-4-6 4V4Z" /></svg
+            ></span>
+            <span>Saved Jobs</span>
+            <span class="jc-side-badge" id="sideSavedCount">0</span>
+          </a>
+        </div>
+
+        <!-- Account: profile and settings -->
+        <div class="jc-nav-group">
+          <div class="jc-nav-group-label">Account</div>
+          <a href="/profile.html" class="jc-side-link">
+            <span class="jc-side-icon" aria-hidden="true"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="8" r="3.5" />
+                <path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5" /></svg
+            ></span>
+            <span>Profile &amp; Settings</span>
+          </a>
+        </div>
+
+        <div class="jc-side-spacer"></div>
+
+        <!-- Recent Activity (collapsible, same as other panels) -->
+        <div class="jc-side-activity" id="sideActivity">
+          <button
+            class="jc-activity-toggle"
+            id="activityToggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="activityList"
+          >
+            <span class="jc-activity-title">
+              <span class="jc-activity-pulse" aria-hidden="true"></span>
+              Recent Activity
+            </span>
+            <span class="jc-activity-meta">
+              <span class="jc-activity-count" id="activityCount">0</span>
+              <span class="jc-activity-chevron" aria-hidden="true">⌄</span>
+            </span>
+          </button>
+          <div class="jc-activity-list" id="activityList">
+            <div class="jc-side-activity-empty">No activity recorded yet.</div>
+          </div>
+        </div>
+
+        <!-- Signed-in user card, filled from real saved state -->
+        <div class="jc-side-user">
+          <span class="jc-avatar" id="sideAvatar">JC</span>
+          <div class="jc-side-user-meta">
+            <strong id="sideUserName">Loading…</strong>
+            <small id="sideUserMeta">—</small>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Dark backdrop behind the sidebar drawer on phones -->
+      <div class="jc-panel-backdrop" id="panelBackdrop" hidden></div>
+
+      <!-- ================================================================
+           LEFT COLUMN: interview settings
+           This is where the main panel would have been. The main
+           panel stays hidden until the user opens it from here.
+           ================================================================ -->
+      <section class="jc-settings" aria-label="Interview settings">
+        <button
+          class="jc-show-panel"
+          id="showPanelBtn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="sidebar"
+        >
+          <b aria-hidden="true">☰</b> Show panel
+        </button>
+
+        <p class="jc-eyebrow">Step 4 · Mock Interview</p>
+        <h1 class="jc-settings-title">
+          Interview<br />
+          settings
+        </h1>
+        <p class="jc-settings-sub">
+          Choose how your interviewer should question you, then start when
+          ready.
+        </p>
+
+        <!-- Round: also decides the interviewer position label -->
+        <div class="jc-setting-group">
+          <span class="jc-setting-label" id="roundLabel">Round</span>
+          <div
+            class="jc-option-grid jc-option-grid-2"
+            role="group"
+            aria-labelledby="roundLabel"
+            data-setting="round"
+          >
+            <button class="jc-option" type="button" data-value="HR">HR</button>
+            <button
+              class="jc-option is-selected is-indigo"
+              type="button"
+              data-value="Technical"
+            >
+              Technical
+            </button>
+            <button class="jc-option" type="button" data-value="Behavioural">
+              Behavioural
+            </button>
+            <button class="jc-option" type="button" data-value="Full">
+              Full
+            </button>
+          </div>
+        </div>
+
+        <!-- Difficulty -->
+        <div class="jc-setting-group">
+          <span class="jc-setting-label" id="difficultyLabel">Difficulty</span>
+          <div
+            class="jc-option-grid jc-option-grid-3"
+            role="group"
+            aria-labelledby="difficultyLabel"
+            data-setting="difficulty"
+          >
+            <button class="jc-option" type="button" data-value="Easy">
+              Easy
+            </button>
+            <button
+              class="jc-option is-selected"
+              type="button"
+              data-value="Normal"
+            >
+              Normal
+            </button>
+            <button class="jc-option" type="button" data-value="Hard">
+              Hard
+            </button>
+          </div>
+        </div>
+
+        <!-- Number of questions -->
+        <div class="jc-setting-group">
+          <span class="jc-setting-label" id="lengthLabel">Questions</span>
+          <div
+            class="jc-option-grid jc-option-grid-3"
+            role="group"
+            aria-labelledby="lengthLabel"
+            data-setting="length"
+          >
+            <button class="jc-option" type="button" data-value="5">5</button>
+            <button class="jc-option is-selected" type="button" data-value="7">
+              7
+            </button>
+            <button class="jc-option" type="button" data-value="10">10</button>
+          </div>
+        </div>
+
+        <p class="jc-settings-note">
+          Every next question is a
+          <b>follow-up from your own answer</b> — never a fixed list.
+        </p>
+
+        <!-- Shown only in demo mode, so practice is never mistaken
+             for a real evaluated session -->
+        <p class="jc-demo-note" id="demoNote" hidden>
+          Demo Mode — fictional local data. Sign in for your real target role
+          and CV.
+        </p>
+
+        <button class="jc-start-btn" id="startIntBtn" type="button">
+          Start Interview →
+        </button>
+      </section>
+
+      <!-- ================================================================
+           CENTER: black avatar stage
+           Approved full-blue dotted avatar, animated on a canvas
+           by interview.js. No audio waves behind the avatar.
+           ================================================================ -->
+      <section class="jc-stage" aria-label="AI interviewer">
+        <!-- Position label follows the selected round -->
+        <div class="jc-position-pill">
+          <i aria-hidden="true"></i>
+          <span id="positionLabel">Technical Interviewer</span>
+        </div>
+
+        <div class="jc-avatar-wrap">
+          <!-- Animated dotted avatar (dots sampled from the image) -->
+          <canvas
+            class="jc-avatar-canvas"
+            id="avatarCanvas"
+            aria-label="Animated dotted AI interviewer avatar"
+          ></canvas>
+          <!-- Fallback picture if canvas sampling is unavailable -->
+          <img
+            class="jc-avatar-fallback"
+            id="avatarFallback"
+            src="/assets/interviewer-avatar.png"
+            alt="Blue dotted AI interviewer avatar"
+            hidden
+          />
+        </div>
+
+        <!-- Speaking / listening state of the interviewer -->
+        <div class="jc-avatar-state" id="avatarState" aria-live="polite">
+          <i aria-hidden="true"></i>
+          <span id="avatarStateText">Interviewer is ready</span>
+        </div>
+
+        <!-- Previous / Next panel chips -->
+        <nav class="jc-stage-nav" aria-label="Panel navigation">
+          <a class="jc-stage-chip jc-stage-chip-prev" href="/jobs.html">
+            ← Find Jobs
+          </a>
+          <a class="jc-stage-chip jc-stage-chip-next" href="/reports.html">
+            Reports →
+          </a>
+        </nav>
+      </section>
+
+      <!-- ================================================================
+           RIGHT COLUMN: current question + your answer
+           The question is shown once. The answer box only ever
+           holds the user's own answer, live as they speak.
+           ================================================================ -->
+      <section class="jc-room" aria-label="Interview room">
+        <!-- Current question card -->
+        <div class="jc-card jc-question-card">
+          <div class="jc-card-head">
+            <p class="jc-eyebrow jc-eyebrow-plain">Current Question</p>
+            <span class="jc-follow-tag" id="followTag" hidden>
+              Follow-up · from your answer
+            </span>
+            <span class="jc-question-meta">
+              <b id="qCounter">Q 0 / 7</b>
+              <span aria-hidden="true">·</span>
+              <span id="intTimer">⏱ 00:00</span>
+            </span>
+          </div>
+          <p class="jc-question" id="currentQuestion">
+            Choose your settings and press Start Interview. Your interviewer
+            will ask the first question here.
+          </p>
+          <div class="jc-progress" aria-hidden="true">
+            <i id="qProgress"></i>
+          </div>
+        </div>
+
+        <!-- Your answer card: live transcript + type box -->
+        <div class="jc-card jc-answer-card">
+          <div class="jc-card-head">
+            <p class="jc-eyebrow jc-eyebrow-muted">Your Answer</p>
+            <span class="jc-live-state" id="liveState" hidden>
+              <i aria-hidden="true"></i>
+              <span id="liveStateText">Listening… live transcript</span>
+            </span>
+            <span class="jc-mic-level" id="micLevel" hidden>
+              <i aria-hidden="true"></i>
+              <span id="micLevelText">Mic check…</span>
+            </span>
+          </div>
+
+          <!-- Live transcript: final text solid, interim text light -->
+          <p class="jc-transcript" id="liveTranscript" aria-live="polite">
+            <span class="jc-transcript-placeholder">
+              Your spoken answer will appear here, live.
+            </span>
+          </p>
+
+          <!-- Hint structure: hidden until the Hint button is pressed -->
+          <div class="jc-hint-box" id="hintBox" hidden></div>
+
+          <label class="jc-answer-label" for="answerInput">
+            Or type your answer here…
+          </label>
+          <textarea
+            class="jc-answer-input"
+            id="answerInput"
+            rows="3"
+            placeholder="Type your answer, or press Record and speak…"
+            disabled
+          ></textarea>
+        </div>
+
+        <!-- Interview controls: every button does its real job -->
+        <div class="jc-controls">
+          <button
+            class="jc-control-btn jc-record-btn"
+            id="recordBtn"
+            type="button"
+            disabled
+          >
+            ● Record
+          </button>
+          <button class="jc-control-btn" id="muteBtn" type="button" disabled>
+            Mute
+          </button>
+          <button class="jc-control-btn" id="stopBtn" type="button" disabled>
+            Stop
+          </button>
+          <button class="jc-control-btn" id="micCheckBtn" type="button">
+            Mic Check
+          </button>
+          <button
+            class="jc-control-btn"
+            id="hintBtn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="hintBox"
+            disabled
+          >
+            💡 Hint
+          </button>
+          <button
+            class="jc-control-btn jc-submit-btn"
+            id="sendAnsBtn"
+            type="button"
+            disabled
+          >
+            Submit Answer
+          </button>
+        </div>
+
+        <button class="jc-end-btn" id="endIntBtn" type="button" disabled>
+          End &amp; Evaluate →
+        </button>
+      </section>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/interview.js"></script>
+  </body>
+</html>

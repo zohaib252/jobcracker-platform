@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Target Role — JobCracker</title>
+
+    <!-- Fonts: Sora for headings, Inter for body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!--
+      Stylesheets:
+      theme.css     = shared colours and base styles for the whole app
+      app-shell.css = shared sidebar / topbar layout used by every panel
+      target-role.css = target-role-only design (this page only)
+    -->
+    <link rel="stylesheet" href="/css/theme.css" />
+    <link rel="stylesheet" href="/css/app-shell.css" />
+    <link rel="stylesheet" href="/css/target-role.css" />
+  </head>
+
+  <body class="jc-role-page">
+    <div class="jc-shell">
+      <!-- ================================================================
+           SIDEBAR
+           Velvet indigo panel in the landing-page theme.
+           Groups follow the real working order of the app:
+           Main Menu -> Career Journey (steps 1-5) -> Discover -> Account.
+           ================================================================ -->
+      <aside class="jc-sidebar" id="sidebar" aria-label="Workspace navigation">
+        <!-- Brand row: cube logo + wordmark + collapse button -->
+        <div class="jc-sidebar-head">
+          <a href="/dashboard.html" class="jc-sidebar-brand">
+            <span class="jc-cube-logo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 2.5 21 7v10l-9 4.5L3 17V7l9-4.5Z"
+                  fill="rgba(255,255,255,.22)"
+                  stroke="#fff"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M3 7l9 4.5L21 7M12 11.5v10"
+                  stroke="#fff"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <span class="jc-brand-meta jc-hide-collapsed">
+              <strong>JOBCRACKER</strong>
+            </span>
+          </a>
+          <button
+            class="jc-collapse-btn"
+            id="collapseBtn"
+            type="button"
+            aria-label="Collapse sidebar"
+            title="Collapse sidebar"
+          >
+            ⇄
+          </button>
+        </div>
+
+        <!-- Main Menu: the dashboard home -->
+        <div class="jc-nav-group">
+          <div class="jc-nav-group-label jc-hide-collapsed">Main Menu</div>
+          <a href="/dashboard.html" class="jc-side-link">
+            <span class="jc-side-icon" aria-hidden="true"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="4" y="4" width="7" height="7" rx="1.5" />
+                <rect x="13" y="4" width="7" height="7" rx="1.5" />
+                <rect x="4" y="13" width="7" height="7" rx="1.5" />
+                <rect x="13" y="13" width="7" height="7" rx="1.5" /></svg
+            ></span>
+            <span class="jc-hide-collapsed">Dashboard</span>
+          </a>
+        </div>
+
+        <!--
+          Career Journey: the 5 working steps in order.
+          target-role.js marks each step done / current from real saved state
+          and fills the small status text on the right (DONE, 49%, ...).
+        -->
+        <div class="jc-nav-group">
+          <div class="jc-nav-group-label jc-hide-collapsed">Career Journey</div>
+
+          <a
+            href="/target-role.html"
+            class="jc-side-link is-active"
+            id="sideStepRole"
+          >
+            <span class="jc-step-num">1</span>
+            <span class="jc-hide-collapsed">Target Role</span>
+            <span class="jc-step-state jc-hide-collapsed" id="sideRoleState"
+              >NOW</span
+            >
+          </a>
+
+          <a href="/cv.html" class="jc-side-link" id="sideStepCv">
+            <span class="jc-step-num">2</span>
+            <span class="jc-hide-collapsed">My CV</span>
+            <span
+              class="jc-step-state jc-hide-collapsed"
+              id="sideCvState"
+            ></span>
+          </a>
+          <!-- Thin CV progress bar under step 2, filled by target-role.js -->
+          <div class="jc-side-progress jc-hide-collapsed" aria-hidden="true">
+            <div class="jc-side-progress-fill" id="sideCvBar"></div>
+          </div>
+
+          <a href="/jobs.html" class="jc-side-link" id="sideStepJobs">
+            <span class="jc-step-num">3</span>
+            <span class="jc-hide-collapsed">Find Jobs</span>
+          </a>
+
+          <a href="/interview.html" class="jc-side-link" id="sideStepInterview">
+            <span class="jc-step-num">4</span>
+            <span class="jc-hide-collapsed">Mock Interview</span>
+          </a>
+
+          <a href="/reports.html" class="jc-side-link" id="sideStepReports">
+            <span class="jc-step-num">5</span>
+            <span class="jc-hide-collapsed">Reports</span>
+          </a>
+        </div>
+
+        <!-- Discover: saved jobs tracker and salary data -->
+        <div class="jc-nav-group">
+          <div class="jc-nav-group-label jc-hide-collapsed">Discover</div>
+          <a href="/jobs.html" class="jc-side-link">
+            <span class="jc-side-icon" aria-hidden="true"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 4h12v16l-6-4-6 4V4Z" /></svg
+            ></span>
+            <span class="jc-hide-collapsed">Saved Jobs</span>
+            <span class="jc-side-badge jc-hide-collapsed" id="sideSavedCount"
+              >0</span
+            >
+          </a>
+        </div>
+
+        <!-- Account: profile and settings -->
+        <div class="jc-nav-group">
+          <div class="jc-nav-group-label jc-hide-collapsed">Account</div>
+          <a href="/profile.html" class="jc-side-link">
+            <span class="jc-side-icon" aria-hidden="true"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="8" r="3.5" />
+                <path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5" /></svg
+            ></span>
+            <span class="jc-hide-collapsed">Profile &amp; Settings</span>
+          </a>
+        </div>
+
+        <div class="jc-side-spacer"></div>
+
+        <!--
+          Recent Activity (collapsible): collapsed shows only the
+          latest entry as a clean one-line preview. Clicking the
+          header expands the full list inside the sidebar.
+        -->
+        <div class="jc-side-activity jc-hide-collapsed" id="sideActivity">
+          <button
+            class="jc-activity-toggle"
+            id="activityToggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="activityList"
+          >
+            <span class="jc-activity-title">
+              <span class="jc-activity-pulse" aria-hidden="true"></span>
+              Recent Activity
+            </span>
+            <span class="jc-activity-meta">
+              <span class="jc-activity-count" id="activityCount">0</span>
+              <span class="jc-activity-chevron" aria-hidden="true">⌄</span>
+            </span>
+          </button>
+          <div class="jc-activity-list" id="activityList">
+            <div class="jc-side-activity-empty">No activity recorded yet.</div>
+          </div>
+        </div>
+
+        <!-- Signed-in user card at the bottom of the sidebar -->
+        <div class="jc-side-user">
+          <span class="jc-avatar" id="sideAvatar">JC</span>
+          <div class="jc-side-user-meta jc-hide-collapsed">
+            <strong id="sideUserName">Loading…</strong>
+            <small id="sideUserMeta">—</small>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ================================================================
+           MAIN COLUMN (white area)
+           ================================================================ -->
+      <div class="jc-main">
+        <!-- Top bar: page title on the left, Profile / Logout on the right -->
+        <header class="jc-topbar">
+          <div class="jc-breadcrumb">
+            <small>JobCracker › Career Journey · Step 1 of 5</small>
+            <h1>Target Role</h1>
+          </div>
+          <div class="jc-topbar-actions">
+            <button
+              class="jc-tool-btn"
+              id="roleThemeBtn"
+              type="button"
+              aria-label="Toggle theme"
+            >
+              <span id="roleThemeIcon">🌙</span>
+            </button>
+            <a href="/profile.html" class="jc-tool-btn jc-tool-pill">
+              <span class="jc-tool-label">Profile</span>
+            </a>
+            <button
+              class="jc-tool-btn jc-tool-dark"
+              id="logoutBtn"
+              type="button"
+            >
+              <span class="jc-tool-label">Logout</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Demo banner: only visible in fictional demo mode -->
+        <div class="jc-demo-banner" id="demoBanner" hidden>
+          <span>
+            Demo Mode Active — fictional local data (Ayesha Khan). Sign up for a
+            real saved workspace.
+          </span>
+          <button
+            class="jc-btn jc-btn-sm jc-btn-secondary"
+            id="exitDemoBtn"
+            type="button"
+          >
+            Exit Demo
+          </button>
+        </div>
+
+        <main class="jc-content">
+          <!-- ============================================================
+               HERO HEADING
+               Big bold heading, small muted detail underneath -
+               varied typography so the screen reads in one glance.
+               ============================================================ -->
+          <section class="jc-role-hero reveal">
+            <p class="jc-eyebrow">Step 1 · Choose your direction</p>
+            <h2>What job do you<br />want to <em>crack?</em></h2>
+            <p>
+              Type a job title — suggestions come from real live job listings in
+              the market, clearly labelled. Then pick your sector.
+            </p>
+          </section>
+
+          <!-- ============================================================
+               TARGET ROLE CARD
+               Prominent search box with a clear suggestions dropdown,
+               Private / Government sector cards, and the roadmap
+               button. The roadmap itself only opens as a diagram
+               modal, so it never crowds this screen.
+               ============================================================ -->
+          <section class="jc-role-card reveal">
+            <p class="jc-eyebrow">Job Title</p>
+            <h3>Search your target job</h3>
+            <p class="jc-role-hint">
+              Start typing, for example “Teach” — related live titles appear
+              below.
+            </p>
+
+            <!-- Search box + live suggestions dropdown -->
+            <div class="jc-role-search">
+              <div class="jc-searchbox">
+                <span class="jc-search-icon" aria-hidden="true">⌕</span>
+                <input
+                  id="roleInput"
+                  type="text"
+                  placeholder="e.g. Teacher, Graphic Designer, SHO"
+                  autocomplete="off"
+                  role="combobox"
+                  aria-expanded="false"
+                  aria-controls="roleDropdown"
+                  aria-label="Target job title"
+                />
+                <button class="jc-search-go" id="searchBtn" type="button">
+                  Search
+                </button>
+              </div>
+
+              <!-- Filled by target-role.js from the suggestions API -->
+              <div class="jc-dropdown" id="roleDropdown" hidden></div>
+            </div>
+
+            <!-- Sector choice: Private or Government -->
+            <p class="jc-eyebrow jc-sector-label">
+              Which sector do you want to work in?
+            </p>
+            <div class="jc-sectors">
+              <button
+                type="button"
+                class="jc-sector sector-btn"
+                data-sector="Private"
+                aria-pressed="false"
+              >
+                <span class="jc-sector-tick" aria-hidden="true">✓</span>
+                <span class="jc-sector-icon" aria-hidden="true">🏢</span>
+                <strong>Private Sector</strong>
+                <small>
+                  Schools, academies, companies — apply directly, faster hiring.
+                </small>
+              </button>
+              <button
+                type="button"
+                class="jc-sector sector-btn"
+                data-sector="Government"
+                aria-pressed="false"
+              >
+                <span class="jc-sector-tick" aria-hidden="true">✓</span>
+                <span class="jc-sector-icon" aria-hidden="true">🏛️</span>
+                <strong>Government Sector</strong>
+                <small>
+                  PPSC · FPSC · NTS — written test, merit list, secure career.
+                </small>
+              </button>
+            </div>
+
+            <!-- Roadmap opens as a diagram modal, not on this screen -->
+            <div class="jc-role-actions">
+              <button class="jc-roadmap-btn" id="viewRoadmapBtn" type="button">
+                🗺️ View Roadmap
+              </button>
+            </div>
+            <p class="jc-role-note">
+              Roadmap opens as a step-by-step diagram when you click — it does
+              not crowd this screen.
+            </p>
+          </section>
+
+          <!-- ============================================================
+               PANEL NAVIGATION
+               Previous (bottom-left) and Next (bottom-right) with
+               step dots in the middle. This same pattern is used on
+               every panel so moving through the journey is obvious.
+               Next saves the role + sector, then opens My CV.
+               ============================================================ -->
+          <nav class="jc-panel-nav" aria-label="Panel navigation">
+            <a class="jc-prev-btn" href="/dashboard.html">
+              <span>← Previous</span>
+              <small>Dashboard</small>
+            </a>
+            <div class="jc-step-dots" aria-hidden="true">
+              <i class="is-on"></i><i></i><i></i><i></i><i></i>
+            </div>
+            <button class="jc-next-btn" id="nextBtn" type="button">
+              <span>Next</span>
+              <small>My CV →</small>
+            </button>
+          </nav>
+        </main>
+      </div>
+
+      <!-- Mobile bottom navigation -->
+      <nav class="jc-bottom-nav" aria-label="Mobile navigation">
+        <a href="/dashboard.html" class="jc-bottom-link">
+          <span>🏠</span><span>Home</span>
+        </a>
+        <a href="/target-role.html" class="jc-bottom-link is-active">
+          <span>🎯</span><span>Role</span>
+        </a>
+        <a href="/cv.html" class="jc-bottom-link">
+          <span>📄</span><span>CV</span>
+        </a>
+        <a href="/jobs.html" class="jc-bottom-link">
+          <span>💼</span><span>Jobs</span>
+        </a>
+        <a href="/interview.html" class="jc-bottom-link">
+          <span>🎙️</span><span>Mock</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- ================================================================
+         ROADMAP DIAGRAM MODAL
+         Hidden until "View Roadmap" is clicked. target-role.js fills
+         the heading, salary note and the arrow diagram (snake layout:
+         left to right, down, then right to left) ending in the
+         highlighted "Job Achieved" node. English only.
+         ================================================================ -->
+    <div class="jc-roadmap-backdrop" id="roadmapBackdrop" hidden>
+      <section
+        class="jc-roadmap-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="roadmapTitle"
+      >
+        <div class="jc-roadmap-head">
+          <div>
+            <p class="jc-eyebrow">Career Roadmap · Pakistan · English</p>
+            <h2 id="roadmapTitle">Teacher <em>(Government)</em></h2>
+            <p class="jc-roadmap-sub" id="roadmapSummary">
+              Follow the arrows — each step prepares you for the next, from
+              eligibility to the day you join.
+            </p>
+            <div class="jc-roadmap-meta">
+              <span class="jc-roadmap-salary" id="salaryBox"></span>
+              <span class="jc-roadmap-source" id="roadmapSourceBadge">
+                Built-in guidance
+              </span>
+            </div>
+          </div>
+          <button
+            class="jc-roadmap-close"
+            id="roadmapCloseBtn"
+            type="button"
+            aria-label="Close roadmap"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Arrow diagram, built by target-role.js -->
+        <div class="jc-diagram" id="roadmapNodes"></div>
+
+        <div class="jc-roadmap-foot">
+          <p id="roadmapDisclaimer">
+            Salary is clearly labelled live data or an estimate, never invented.
+            Fee amount, dates and vacancies always come from the official
+            advertisement.
+          </p>
+          <div class="jc-roadmap-foot-btns">
+            <button class="jc-btn-outline" id="roadmapCloseBtn2" type="button">
+              Close
+            </button>
+            <button class="jc-btn-dark" id="printRoadmapBtn" type="button">
+              Download Roadmap (PDF)
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- api.js = shared auth/state helpers, target-role.js = this page -->
+    <script src="/js/api.js"></script>
+    <script src="/js/target-role.js"></script>
+  </body>
+</html>
