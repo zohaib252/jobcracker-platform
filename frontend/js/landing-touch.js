@@ -36,8 +36,8 @@
     if (!running) return;
     if (!dragging && !orientationSeen) {
       const t = now / 1000;
-      targetY = BASE_Y + Math.sin(t * 0.55) * 3.2;
-      targetX = BASE_X + Math.sin(t * 0.42 + 1.2) * 1.6;
+      targetY = BASE_Y + Math.sin(t * 0.8) * 6.5;
+      targetX = BASE_X + Math.sin(t * 0.62 + 1.2) * 3.2;
     }
     currentY += (targetY - currentY) * 0.07;
     currentX += (targetX - currentX) * 0.07;
