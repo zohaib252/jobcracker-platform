@@ -767,6 +767,9 @@
             ${saved ? "✓ Saved" : "☆ Save"}
           </button>
           ${applyHtml}
+          <button class="jc-loop-btn" type="button" data-loop="${index}">
+  Career Loop →
+</button>
         </div>
       </article>`;
   }
@@ -833,6 +836,11 @@
         saveJob(jobs[Number(btn.dataset.save)]),
       );
     });
+    list.querySelectorAll("[data-loop]").forEach((btn) => {
+      btn.addEventListener("click", () =>
+        sendToCareerLoop(jobs[Number(btn.dataset.loop)]),
+      );
+    });
     list.querySelectorAll("[data-demo-apply]").forEach((btn) => {
       btn.addEventListener("click", () => {
         api.showToast(
@@ -841,6 +849,23 @@
         );
       });
     });
+  }
+
+  // Send this job to Career Loop (step 4). The job is saved in
+  // state first, then Career Loop analyses it against the CV.
+  async function sendToCareerLoop(job) {
+    if (!job) return;
+    state.careerLoopSelectedJob = {
+      title: job.title || "",
+      company: job.company || "",
+      source: job.source || "",
+      location: job.location || "",
+      description: job.description || job.summary || "",
+      url: safeApplyUrl(job),
+      sentAt: new Date().toISOString(),
+    };
+    await api.saveAppState(state);
+    window.location.href = "/career-loop.html";
   }
 
   async function saveJob(job) {
