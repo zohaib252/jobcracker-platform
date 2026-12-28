@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Career Loop — JobCracker</title>
+    <!-- Fonts: Sora for headings, Inter for body text (same as other panels) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!--
+      This panel links ONLY its own stylesheet. The shared theme.css is
+      deliberately not loaded here, so dark mode can never turn this
+      white panel dark. responsive.css stays last, as on every panel.
+    -->
+    <link rel="stylesheet" href="/css/career-loop.css" />
+    <link rel="stylesheet" href="/css/responsive.css?v=4" />
+  </head>
+  <body>
+    <div class="cl-shell">
+      <!-- ================================================================
+           Sidebar: velvet indigo, fixed, same journey order as the
+           approved design picture. Career Loop sits between Find Jobs
+           and Mock Interview because that is where it works: a real
+           job is picked first, then the interview is prepared for it.
+           ================================================================ -->
+      <aside class="cl-sidebar">
+        <a class="cl-logo" href="/dashboard.html">
+          <span class="cl-logo-cube" aria-hidden="true">&#9670;</span>
+          <span class="cl-logo-text">JOBCRACKER</span>
+        </a>
+
+        <p class="cl-side-label">MAIN MENU</p>
+        <a class="cl-nav-item" href="/dashboard.html">
+          <span class="cl-nav-badge cl-nav-grid" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </span>
+          Dashboard
+        </a>
+
+        <p class="cl-side-label">CAREER JOURNEY</p>
+        <a class="cl-nav-item" href="/target-role.html">
+          <span class="cl-nav-badge is-done" aria-hidden="true">&#10003;</span>
+          Target Role
+          <span class="cl-nav-state">DONE</span>
+        </a>
+        <a class="cl-nav-item" href="/cv.html">
+          <span class="cl-nav-badge is-done" aria-hidden="true">&#10003;</span>
+          My CV
+          <span class="cl-nav-state">DONE</span>
+        </a>
+        <a class="cl-nav-item" href="/jobs.html">
+          <span class="cl-nav-badge is-done" aria-hidden="true">&#10003;</span>
+          Find Jobs
+          <span class="cl-nav-state">DONE</span>
+        </a>
+        <a class="cl-nav-item is-active" href="/career-loop.html" aria-current="page">
+          <span class="cl-nav-badge is-loop" aria-hidden="true">&#8635;</span>
+          Career Loop
+        </a>
+        <a class="cl-nav-item" href="/interview.html">
+          <span class="cl-nav-badge" aria-hidden="true">5</span>
+          Mock Interview
+        </a>
+        <a class="cl-nav-item" href="/reports.html">
+          <span class="cl-nav-badge" aria-hidden="true">6</span>
+          Reports
+        </a>
+
+        <p class="cl-side-label">ACCOUNT</p>
+        <a class="cl-nav-item" href="/profile.html">
+          <span class="cl-nav-badge" aria-hidden="true">&#9786;</span>
+          Profile &amp; Settings
+        </a>
+
+        <div class="cl-side-spacer"></div>
+
+        <!-- Recent activity: filled by career-loop.js from saved state -->
+        <div class="cl-recent">
+          <p class="cl-recent-label">RECENT ACTIVITY</p>
+          <p class="cl-recent-text" id="recentActivity">No activity yet.</p>
+        </div>
+
+        <!-- User card: filled by career-loop.js from the saved profile -->
+        <div class="cl-user-card">
+          <span class="cl-user-avatar" id="userAvatar">JC</span>
+          <span class="cl-user-meta">
+            <strong id="userName">Student</strong>
+            <small id="userRole">Target role not set</small>
+          </span>
+        </div>
+      </aside>
+
+      <!-- ================================================================
+           Main area: white, one clear working order top to bottom —
+           pick a job, see the match, follow the roadmap, practise.
+           ================================================================ -->
+      <main class="cl-main">
+        <header class="cl-header">
+          <div>
+            <p class="cl-breadcrumb">JobCracker &rsaquo; Career Loop</p>
+            <h1>Career Loop</h1>
+          </div>
+          <div class="cl-header-actions">
+            <!-- Shown by JS only in demo mode, so example data is labelled -->
+            <span class="cl-demo-pill" id="demoPill" hidden>
+              DEMO PREVIEW &middot; EXAMPLE DATA
+            </span>
+          </div>
+        </header>
+
+        <!-- ==============================================================
+             Job input: choose a saved real job, or type a job manually.
+             The description is needed because required skills are read
+             from the job text itself — nothing is invented.
+             ============================================================== -->
+        <section class="cl-input-card" aria-label="Choose a job to analyse">
+          <div class="cl-input-fields">
+            <label class="cl-field">
+              <span>Saved job</span>
+              <select id="savedJobSelect">
+                <option value="">Type a job manually instead</option>
+              </select>
+            </label>
+            <label class="cl-field">
+              <span>Job title</span>
+              <input
+                id="jobTitleInput"
+                type="text"
+                maxlength="160"
+                placeholder="e.g. Frontend Developer"
+              />
+            </label>
+            <label class="cl-field">
+              <span>Your CV skills (comma separated)</span>
+              <input
+                id="cvSkillsInput"
+                type="text"
+                placeholder="e.g. React, JavaScript, HTML, CSS, Git"
+              />
+            </label>
+          </div>
+          <div class="cl-input-side">
+            <label class="cl-field cl-field-grow">
+              <span>Job description (paste the requirements part)</span>
+              <textarea
+                id="jobDescriptionInput"
+                rows="4"
+                maxlength="12000"
+                placeholder="Paste the job description here. Required skills are read from this text only."
+              ></textarea>
+            </label>
+            <div class="cl-analyze-row">
+              <p class="cl-source-note" id="sourceNote">
+                AI analysis is used when connected; otherwise honest basic
+                matching runs on this device.
+              </p>
+              <button class="cl-analyze-btn" id="analyzeBtn" type="button">
+                Analyze This Job
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Honest empty state: shown before the first analysis so no
+             example score is ever presented as the student's real one. -->
+        <section class="cl-empty" id="emptyState">
+          <h2>Your path to interview-ready.</h2>
+          <p>
+            Pick a saved job or paste a job description above, then press
+            <strong>Analyze This Job</strong>. JobCracker compares that job
+            with your CV, turns the missing skills into a roadmap, and
+            prepares your mock interview for this exact job.
+          </p>
+        </section>
+
+        <!-- ==============================================================
+             Result area: hero + 3 cards. Hidden until an analysis (or a
+             saved loop from last time) is available to show.
+             ============================================================== -->
+        <div id="resultArea" hidden>
+          <section class="cl-hero" aria-label="Match summary">
+            <div class="cl-hero-text">
+              <p class="cl-kicker">JOB-TO-INTERVIEW LOOP</p>
+              <h2>Your path to interview-ready.</h2>
+              <p class="cl-hero-sub">
+                Your CV compared with this job — missing skills are now
+                roadmap tasks, and your interview will focus on this role.
+              </p>
+              <p class="cl-job-chip">
+                <strong id="heroJobTitle">Selected job</strong>
+                <span id="heroJobMeta"></span>
+                <span class="cl-source-badge" id="sourceBadge"></span>
+              </p>
+            </div>
+            <div class="cl-ring-wrap">
+              <!-- Ring is drawn by JS with a conic-gradient from the
+                   calculated percent; the number is counted, not guessed. -->
+              <div class="cl-ring" id="matchRing">
+                <div class="cl-ring-inner">
+                  <strong id="matchPercent">—</strong>
+                  <small>MATCH</small>
+                </div>
+              </div>
+              <p class="cl-ring-note" id="matchNote"></p>
+              <p class="cl-projected-note" id="projectedNote" hidden></p>
+            </div>
+          </section>
+
+          <section class="cl-cards">
+            <!-- Card 1: explainable match — score with its reason -->
+            <article class="cl-card">
+              <p class="cl-card-step">STEP 1 &middot; EXPLAINABLE MATCH</p>
+              <h3>CV vs Job Match</h3>
+              <p class="cl-card-sub">Not just a score — the reason behind it.</p>
+              <p class="cl-chip-label is-ok">MATCHED IN YOUR CV</p>
+              <div class="cl-chips" id="matchedChips"></div>
+              <p class="cl-chip-label is-gap">MISSING FOR THIS JOB</p>
+              <div class="cl-chips" id="missingChips"></div>
+              <p class="cl-why" id="whyBox"></p>
+            </article>
+
+            <!-- Card 2: missing skills become roadmap tasks -->
+            <article class="cl-card">
+              <p class="cl-card-step">STEP 2 &middot; AUTO ROADMAP</p>
+              <h3>Skill-Gap Roadmap</h3>
+              <p class="cl-card-sub" id="roadmapSub">
+                Missing skills become tasks automatically.
+              </p>
+              <div id="taskList"></div>
+              <div class="cl-progress" aria-hidden="true">
+                <i id="roadmapProgressBar"></i>
+              </div>
+              <p class="cl-progress-note" id="roadmapProgressNote"></p>
+            </article>
+
+            <!-- Card 3: interview for this job + measured improvement -->
+            <article class="cl-card">
+              <p class="cl-card-step">STEP 3 &middot; MEASURED IMPROVEMENT</p>
+              <h3>Interview for This Job</h3>
+              <p class="cl-card-sub">
+                Questions focus on this job and your missing skills.
+              </p>
+              <div id="improvementBox"></div>
+              <button class="cl-start-btn" id="startInterviewBtn" type="button">
+                Start Interview for This Job
+              </button>
+              <p class="cl-start-note">
+                Real measured values only · no fake emotion or hiring score
+              </p>
+            </article>
+          </section>
+        </div>
+
+        <!-- ==============================================================
+             Loop diagram strip: the whole idea in one line, so the
+             panel (and the student) can explain it at a glance.
+             ============================================================== -->
+        <section class="cl-loop" aria-label="How the loop works">
+          <p class="cl-loop-kicker">HOW THE LOOP WORKS</p>
+          <div class="cl-loop-row">
+            <div class="cl-loop-step"><span class="cl-loop-dot">1</span><strong>Real Job</strong><small>from Find Jobs</small></div>
+            <span class="cl-loop-arrow" aria-hidden="true">&rarr;</span>
+            <div class="cl-loop-step"><span class="cl-loop-dot">2</span><strong>CV Match</strong><small>with reasons</small></div>
+            <span class="cl-loop-arrow" aria-hidden="true">&rarr;</span>
+            <div class="cl-loop-step is-now"><span class="cl-loop-dot">3</span><strong>Skill Gap</strong><small>you are here</small></div>
+            <span class="cl-loop-arrow" aria-hidden="true">&rarr;</span>
+            <div class="cl-loop-step"><span class="cl-loop-dot">4</span><strong>Roadmap</strong><small>auto tasks</small></div>
+            <span class="cl-loop-arrow" aria-hidden="true">&rarr;</span>
+            <div class="cl-loop-step"><span class="cl-loop-dot">5</span><strong>Mock Interview</strong><small>for this job</small></div>
+            <span class="cl-loop-arrow" aria-hidden="true">&rarr;</span>
+            <div class="cl-loop-step"><span class="cl-loop-dot">6</span><strong>Report</strong><small>before vs now</small></div>
+          </div>
+          <p class="cl-loop-back">
+            Then update your CV with new skills — and the loop starts again, stronger.
+          </p>
+        </section>
+
+        <!-- Footer: Previous bottom-left, Next bottom-right, step dots -->
+        <footer class="cl-footer">
+          <a class="cl-prev" href="/jobs.html">&larr; Previous &middot; Find Jobs</a>
+          <span class="cl-dots" aria-hidden="true">
+            <i></i><i></i><i></i><i class="is-on"></i><i></i><i></i>
+          </span>
+          <a class="cl-next" href="/interview.html">Next &middot; Mock Interview &rarr;</a>
+        </footer>
+      </main>
+    </div>
+
+    <!-- Shared core first (window.JobCracker), then this panel's logic -->
+    <script src="/js/api.js"></script>
+    <script src="/js/career-loop.js"></script>
+  </body>
+</html>
