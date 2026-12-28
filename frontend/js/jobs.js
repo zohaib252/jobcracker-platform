@@ -1,42 +1,14 @@
 /* ==========================================================================
    JobCracker — Find Jobs Logic (jobs.html only)
-
-   Real working, preserved from the previous panel:
-   - Real listings come from POST /api/jobs/match for the saved
-     target role, with the saved CV skills sent for match scoring.
-   - Save Job stores the listing in the same savedJobs state, with
-     application stage tracking (saved / applied / interview /
-     offer / rejected) in the Saved Jobs view.
-   - Apply opens the real listing URL on the source website.
-   - Demo mode shows clearly labelled demo preview cards only;
-     a real account never sees sample jobs.
-
-   The saved target role comes from Target Role. The strip also
-   lets the user search a different role inline on this screen;
-   that search is temporary only and never changes the saved
-   target role, CV or the Target Role panel.
-
-   Sections:
-   1. Theme, sidebar collapse, logout and demo controls
-   2. Saved state helpers (target role, sector, CV completion)
-   3. Target strip and external search links
-   4. Loading real listings and demo preview cards
-   5. Filters and sorting (sector/sort are honest client-side)
-   6. Job cards, Save and Apply
-   7. Saved jobs view with stage tracking
-   8. Sidebar, activity and user card from saved state
-   9. Page init
+   Real listings from POST /api/jobs/match, Save with stage tracking,
+   Apply opens the real listing, Career Loop button sends the job to
+   step 4. Demo mode shows labelled demo preview cards only.
    ========================================================================== */
-
 (() => {
   const api = window.JobCracker || window.Pathway;
   if (!api) return;
 
-  /* ------------------------------------------------------------------------
-     1. Theme, sidebar collapse, logout and demo controls
-     The panel design is locked white + indigo in jobs.css, so the
-     theme toggle never breaks this screen.
-     ------------------------------------------------------------------------ */
+  /* 1. Theme, sidebar collapse, logout and demo controls */
   api.initTheme();
 
   const themeBtn = document.getElementById("jobsThemeBtn");
@@ -73,8 +45,6 @@
     .getElementById("exitDemoBtn")
     ?.addEventListener("click", () => api.logout());
 
-  // Recent Activity in the sidebar is collapsible: collapsed shows a
-  // one-line preview of the latest entry, click expands the full list.
   const activityToggle = document.getElementById("activityToggle");
   activityToggle?.addEventListener("click", () => {
     const box = document.getElementById("sideActivity");
@@ -82,7 +52,7 @@
     activityToggle.setAttribute("aria-expanded", open ? "true" : "false");
   });
 
-  // Mobile bottom navigation (same five journey steps).
+  // Mobile bottom navigation (journey steps incl. Career Loop).
   const bottomNav = document.querySelector(".jc-bottom-nav");
   if (bottomNav) {
     const links = [
@@ -90,6 +60,7 @@
       ["/target-role.html", "🎯", "Role"],
       ["/cv.html", "📄", "CV"],
       ["/jobs.html", "💼", "Jobs"],
+      ["/career-loop.html", "↻", "Loop"],
       ["/interview.html", "🎙️", "Mock"],
     ];
     bottomNav.innerHTML = links
@@ -102,17 +73,11 @@
       .join("");
   }
 
-  /* ------------------------------------------------------------------------
-     2. Saved state helpers
-     Target role and sector come from the saved profile, exactly as
-     chosen in Target Role. Nothing is guessed here.
-     ------------------------------------------------------------------------ */
+  /* 2. Saved state helpers */
   let state = {};
   let currentUser = null;
   let loadedJobs = [];
   let fetchedAt = "";
-  // Temporary inline search on this screen only. Empty means the
-  // saved target role/sector are used. These are never saved.
   let searchRole = "";
   let searchSector = "";
 
@@ -128,8 +93,6 @@
     return state.profile?.sector === "Government" ? "Government" : "Private";
   }
 
-  // What this screen is currently showing: the temporary searched
-  // role/sector when set, otherwise the saved target.
   function effectiveRole() {
     return searchRole || targetRole();
   }
@@ -152,7 +115,6 @@
       : [];
   }
 
-  // Same overall CV completion rule as the dashboard sidebar bar.
   function calculateCvCompletion() {
     const cv = state.cv || {};
     const personal = cv.personal || {};
@@ -185,7 +147,6 @@
       .replace(/"/g, "&quot;");
   }
 
-  // Only real https listing URLs may become Apply links.
   function safeApplyUrl(job) {
     const url = String(job.applyUrl || job.url || "");
     return url.startsWith("https://") ? url : "";
@@ -200,12 +161,7 @@
     );
   }
 
-  /* ------------------------------------------------------------------------
-     3. Target strip and external search links
-     The strip confirms the saved target. External links (Rozee.pk,
-     LinkedIn) are official search pages only — JobCracker does not
-     fetch their listings, and the label says so.
-     ------------------------------------------------------------------------ */
+  /* 3. Target strip and external search links */
   function renderTargetStrip() {
     const strip = document.getElementById("targetStrip");
     const text = document.getElementById("targetRoleText");
@@ -215,7 +171,6 @@
     const role = effectiveRole();
     if (!strip || !text) return;
 
-    // Sector toggle always shows the sector used on this screen.
     strip.querySelectorAll("[data-strip-sector]").forEach((btn) => {
       btn.classList.toggle(
         "is-on",
@@ -248,16 +203,7 @@
     if (resetBtn) resetBtn.hidden = !temporary;
   }
 
-  /* ------------------------------------------------------------------------
-     3b. Inline role change (temporary search, same screen)
-     "Change role" expands a search row inside the filter card with
-     live suggestions from GET /api/jobs/suggestions, labelled
-     honestly Live market vs Catalogue, exactly like Target Role.
-     Picking or typing a role reloads jobs for that role here only;
-     profile.targetRole is never written, so the saved target, CV
-     and Target Role panel stay exactly the same. The reset button
-     returns to the saved target role.
-     ------------------------------------------------------------------------ */
+  /* 3b. Inline role change (temporary search, same screen) */
   const rolePanel = document.getElementById("roleSearchPanel");
   const roleInput = document.getElementById("roleSearchInput");
   const roleDropdown = document.getElementById("roleDropdown");
@@ -292,8 +238,6 @@
     }
   }
 
-  // Apply a temporary role on this screen and reload its jobs.
-  // Deliberately no saveAppState here: saved target stays same.
   function applySearchRole(title) {
     const role = String(title || "").trim();
     if (role.length < 2) {
@@ -356,7 +300,6 @@
       const res = await api.apiRequest(
         `/api/jobs/suggestions?q=${encodeURIComponent(query)}`,
       );
-      // Ignore a slow answer if the user has already typed more.
       if (roleInput.value.trim() !== query) return;
       renderRoleSuggestions(res.suggestions || res.items || [], query);
     } catch {
@@ -371,7 +314,6 @@
     setRolePanelOpen(rolePanel?.hidden !== false);
   });
 
-  // Back to the saved target role and sector.
   document.getElementById("resetRoleBtn")?.addEventListener("click", () => {
     searchRole = "";
     searchSector = "";
@@ -384,8 +326,6 @@
     loadJobs();
   });
 
-  // Temporary sector toggle in the strip, synced with the Sector
-  // filter. Saved sector is never written.
   document.querySelectorAll("[data-strip-sector]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const sector = btn.dataset.stripSector;
@@ -393,8 +333,6 @@
       const sectorSelect = document.getElementById("filterSector");
       if (sectorSelect) sectorSelect.value = sector;
       renderTargetStrip();
-      // Demo cards carry a sector, so regenerate them; real
-      // listings only need the client-side sector filter.
       if (api.isDemoMode()) loadJobs();
       else renderJobs();
     });
@@ -442,7 +380,6 @@
     }
   });
 
-  // Clicking outside the search row closes the dropdown.
   document.addEventListener("click", (event) => {
     if (
       rolePanel &&
@@ -457,7 +394,6 @@
   function renderExternalLinks(links) {
     const box = document.getElementById("externalLinks");
     if (!box) return;
-    // Keep the line short and clean: Rozee.pk and LinkedIn only.
     const wanted = (links || []).filter((link) =>
       ["Rozee.pk", "LinkedIn"].includes(link.name),
     );
@@ -472,8 +408,6 @@
       .join("");
   }
 
-  // Demo mode has no API response, so the same official search
-  // pages are linked for the demo target role.
   function demoExternalLinks(role) {
     const query = encodeURIComponent(role);
     const slug = role.toLowerCase().replace(/[^a-z0-9]+/g, "-");
@@ -489,14 +423,13 @@
     ];
   }
 
-  /* ------------------------------------------------------------------------
-     4. Loading real listings and demo preview cards
-     Real account: POST /api/jobs/match with the saved target role
-     and CV skills. Demo account: labelled sample cards only.
-     No target role: honest empty state, never fake jobs.
-     ------------------------------------------------------------------------ */
+  /* 4. Loading real listings and demo preview cards */
   function demoJobs(role, sector) {
     const city = state.profile?.city || "Lahore";
+    const description =
+      "Demo listing: build interfaces with React, JavaScript, " +
+      "HTML and CSS, use Git and REST API endpoints. TypeScript " +
+      "and Testing experience is required.";
     return [
       {
         title: `${role} — Demo Role`,
@@ -508,6 +441,7 @@
         source: "Arbeitnow",
         match: { score: 86 },
         sector,
+        description,
         demo: true,
       },
       {
@@ -520,6 +454,7 @@
         source: "Remotive",
         match: { score: 78 },
         sector,
+        description,
         demo: true,
       },
       {
@@ -532,6 +467,7 @@
         source: "RemoteOK",
         match: { score: 71 },
         sector,
+        description,
         demo: true,
       },
     ];
@@ -635,12 +571,7 @@
     }
   }
 
-  /* ------------------------------------------------------------------------
-     5. Filters and sorting
-     Location and Job Type go to the backend. Sector and Sort are
-     applied here in the browser, honestly: providers do not label
-     sector, so sector checks the listing text for government words.
-     ------------------------------------------------------------------------ */
+  /* 5. Filters and sorting */
   const GOVERNMENT_WORDS =
     /\b(government|govt|public sector|ministry|department of|municipal|federal|provincial|bps|ppsc|fpsc|nts)\b/i;
 
@@ -650,8 +581,6 @@
     return GOVERNMENT_WORDS.test(text) ? "Government" : "Private";
   }
 
-  // Work mode from listing text: remote words mean Remote,
-  // everything else is treated as Physical (on-site).
   const REMOTE_WORDS = /\bremote\b|work from home|\bwfh\b/i;
 
   function jobWorkMode(job) {
@@ -682,12 +611,10 @@
     } else if (sort === "salary") {
       jobs.sort((a, b) => (b.minMonthlyPkr || -1) - (a.minMonthlyPkr || -1));
     }
-    // "Best match" keeps the backend ranking order as returned.
     return jobs;
   }
 
   function bindFilters() {
-    // Sector dropdown and strip toggle stay in sync; neither saves.
     document
       .getElementById("filterSector")
       ?.addEventListener("change", (event) => {
@@ -696,24 +623,18 @@
         renderTargetStrip();
         if (api.isDemoMode() && sector) loadJobs();
       });
-    // Backend filters reload real listings.
     ["filterLocation", "filterType"].forEach((id) => {
       document.getElementById(id)?.addEventListener("change", () => {
         if (api.isDemoMode()) renderJobs();
         else loadJobs();
       });
     });
-    // Client-side filters only re-render what is already loaded.
     ["filterSector", "filterWorkMode", "filterSort"].forEach((id) => {
       document.getElementById(id)?.addEventListener("change", renderJobs);
     });
   }
 
-  /* ------------------------------------------------------------------------
-     6. Job cards, Save and Apply
-     Clean cards only: match ring, title, company · location,
-     salary, listing source website, Save and Apply buttons.
-     ------------------------------------------------------------------------ */
+  /* 6. Job cards, Save, Apply and Career Loop */
   function salaryText(job) {
     if (job.salaryDisclosed && job.salaryRange) return job.salaryRange;
     return "Salary not disclosed";
@@ -768,8 +689,8 @@
           </button>
           ${applyHtml}
           <button class="jc-loop-btn" type="button" data-loop="${index}">
-  Career Loop →
-</button>
+            Career Loop →
+          </button>
         </div>
       </article>`;
   }
@@ -851,8 +772,8 @@
     });
   }
 
-  // Send this job to Career Loop (step 4). The job is saved in
-  // state first, then Career Loop analyses it against the CV.
+  // Send this job to Career Loop (step 4): state + direct hand-off,
+  // then the Career Loop panel analyses it against the CV.
   async function sendToCareerLoop(job) {
     if (!job) return;
     state.careerLoopSelectedJob = {
@@ -865,6 +786,12 @@
       sentAt: new Date().toISOString(),
     };
     await api.saveAppState(state);
+    try {
+      localStorage.setItem(
+        "jobcracker_career_loop_job",
+        JSON.stringify(state.careerLoopSelectedJob),
+      );
+    } catch {}
     window.location.href = "/career-loop.html";
   }
 
@@ -877,6 +804,7 @@
         source: job.source,
         url: safeApplyUrl(job),
         salaryLabel: salaryText(job),
+        description: job.description || job.summary || "",
         status: "saved",
       },
       ...(state.savedJobs || []),
@@ -887,11 +815,7 @@
     api.showToast("Job saved to tracker!", "success");
   }
 
-  /* ------------------------------------------------------------------------
-     7. Saved jobs view with stage tracking
-     Opened from the sidebar Saved Jobs link (jobs.html#saved).
-     Stage changes and Remove save to the same savedJobs state.
-     ------------------------------------------------------------------------ */
+  /* 7. Saved jobs view with stage tracking */
   const STAGES = ["saved", "applied", "interview", "offer", "rejected"];
 
   function showSavedView(show) {
@@ -987,9 +911,7 @@
     showSavedView(false);
   });
 
-  /* ------------------------------------------------------------------------
-     8. Sidebar, activity and user card from real saved state
-     ------------------------------------------------------------------------ */
+  /* 8. Sidebar, activity and user card */
   function initialsFromName(name) {
     return String(name || "JC")
       .split(/\s+/)
@@ -1002,7 +924,6 @@
   function renderActivities(activities) {
     const list = document.getElementById("activityList");
     if (!list) return;
-
     const items = Array.isArray(activities) ? activities.slice(0, 5) : [];
     const count = document.getElementById("activityCount");
     if (count) count.textContent = String(items.length);
@@ -1012,15 +933,12 @@
         "No activity recorded yet.</div>";
       return;
     }
-
     list.innerHTML = "";
     items.forEach((item) => {
       const el = document.createElement("div");
       el.className = "jc-activity-item";
-
       const msg = document.createElement("div");
       msg.textContent = item.text || "Workspace updated.";
-
       const time = document.createElement("time");
       if (item.createdAt) {
         const date = new Date(item.createdAt);
@@ -1028,7 +946,6 @@
           ? ""
           : date.toLocaleString();
       }
-
       el.appendChild(msg);
       if (time.textContent) el.appendChild(time);
       list.appendChild(el);
@@ -1069,11 +986,7 @@
     renderActivities(state.activities);
   }
 
-  /* ------------------------------------------------------------------------
-     9. Page init: require login (or demo), restore state, load jobs
-     Filters start from the saved sector and city where they match
-     the available options; listings load automatically.
-     ------------------------------------------------------------------------ */
+  /* 9. Page init */
   async function initJobs() {
     currentUser = await api.requireAuth();
     if (!currentUser) return;
@@ -1086,8 +999,6 @@
     const demoBadge = document.getElementById("demoBadge");
     if (demoBadge) demoBadge.hidden = !demo;
 
-    // Start filters from saved preferences, without hiding results
-    // behind a sector the providers cannot label reliably in demo.
     const sectorSelect = document.getElementById("filterSector");
     if (sectorSelect && targetRole()) {
       sectorSelect.value = demo ? effectiveSector() : "";
