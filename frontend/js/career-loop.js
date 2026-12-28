@@ -1,680 +1,1024 @@
 /* ==========================================================================
-   JobCracker — Career Loop panel logic
-   Used only by frontend/career-loop.html. Connects one real job to the
-   student's CV: required skills -> explainable match -> missing skill
-   roadmap -> mock interview for that job -> measured improvement.
-   Honesty rules: percent is always CALCULATED, never guessed by AI.
-   Basic matching is labelled when AI is not connected. Improvement
-   numbers come only from saved interview reports.
+   JobCracker — Find Jobs Logic (jobs.html only)
+   Real listings: POST /api/jobs/match for the saved target role.
+   Save stores the listing with stage tracking. Apply opens the real
+   listing URL. Career Loop button sends the job to step 4, where it
+   is analysed against the CV automatically. Demo cards are labelled.
    ========================================================================== */
+
 (() => {
-  const api = window.JobCracker;
+  const api = window.JobCracker || window.Pathway;
+  if (!api) return;
 
-  /* 1. Skill dictionary for basic (offline) matching */
-  const SKILL_DICTIONARY = {
-    JavaScript: ["js", "ecmascript"],
-    TypeScript: ["typescript"],
-    Python: ["python"],
-    Java: ["java"],
-    "C++": ["c++", "cpp"],
-    "C#": ["c#", "csharp"],
-    PHP: ["php"],
-    SQL: ["sql"],
-    HTML: ["html", "html5"],
-    CSS: ["css", "css3"],
-    React: ["react", "react.js", "reactjs"],
-    Angular: ["angular"],
-    Vue: ["vue", "vue.js", "vuejs"],
-    "Next.js": ["next.js", "nextjs"],
-    "Node.js": ["node.js", "nodejs", "node"],
-    Express: ["express", "express.js", "expressjs"],
-    Django: ["django"],
-    Flask: ["flask"],
-    FastAPI: ["fastapi"],
-    Laravel: ["laravel"],
-    "Spring Boot": ["spring boot"],
-    ".NET": [".net", "dotnet", "asp.net"],
-    MySQL: ["mysql"],
-    PostgreSQL: ["postgresql", "postgres"],
-    MongoDB: ["mongodb", "mongo"],
-    SQLite: ["sqlite"],
-    Firebase: ["firebase"],
-    Redis: ["redis"],
-    Git: ["git"],
-    GitHub: ["github"],
-    Docker: ["docker"],
-    Kubernetes: ["kubernetes", "k8s"],
-    AWS: ["aws", "amazon web services"],
-    Azure: ["azure"],
-    "Google Cloud": ["google cloud", "gcp"],
-    Linux: ["linux"],
-    "REST API": ["rest api", "rest apis", "restful api", "restful"],
-    GraphQL: ["graphql"],
-    "Tailwind CSS": ["tailwind css", "tailwindcss", "tailwind"],
-    Bootstrap: ["bootstrap"],
-    Sass: ["sass", "scss"],
-    Redux: ["redux"],
-    Testing: ["testing", "jest", "vitest", "unit testing"],
-    "CI/CD": ["ci/cd", "ci cd", "github actions"],
-    Figma: ["figma"],
-    WordPress: ["wordpress"],
-    Flutter: ["flutter"],
-    "React Native": ["react native"],
-    Android: ["android"],
-    iOS: ["ios"],
-    Swift: ["swift"],
-    Kotlin: ["kotlin"],
-    "Machine Learning": ["machine learning"],
-    "Data Analysis": ["data analysis"],
-    Excel: ["excel"],
-    "Power BI": ["power bi", "powerbi"],
-    Tableau: ["tableau"],
-    Communication: ["communication"],
-    Teamwork: ["teamwork"],
-    "Problem Solving": ["problem solving"],
-    Agile: ["agile", "scrum"],
-    "UI Design": ["ui design", "ux design", "ui/ux"],
-    SEO: ["seo"],
-    "Content Writing": ["content writing"],
-    "Digital Marketing": ["digital marketing"],
-    Accounting: ["accounting"],
-    "Customer Support": ["customer support"],
-  };
+  /* 1. Theme, sidebar collapse, logout and demo controls */
+  api.initTheme();
 
-  /* Alias -> canonical lookup, built once from the dictionary */
-  const ALIAS_TO_CANONICAL = {};
-  Object.entries(SKILL_DICTIONARY).forEach(([canonical, aliases]) => {
-    ALIAS_TO_CANONICAL[canonical.toLowerCase()] = canonical;
-    aliases.forEach((alias) => {
-      ALIAS_TO_CANONICAL[alias.toLowerCase()] = canonical;
-    });
+  const themeBtn = document.getElementById("jobsThemeBtn");
+  const themeIcon = document.getElementById("jobsThemeIcon");
+
+  function syncThemeIcon() {
+    const isDark = !document.documentElement.classList.contains("light");
+    if (themeIcon) themeIcon.textContent = isDark ? "☀️" : "🌙";
+  }
+  syncThemeIcon();
+
+  themeBtn?.addEventListener("click", () => {
+    api.toggleTheme();
+    syncThemeIcon();
   });
 
-  /* 2. Pure matching helpers */
+  const sidebar = document.getElementById("sidebar");
+  const collapseBtn = document.getElementById("collapseBtn");
+  const SIDEBAR_KEY = "jobcracker_sidebar_collapsed";
 
-  // Fold one skill name into canonical form: " React.js " -> "React"
-  function normalizeSkill(raw) {
-    if (typeof raw !== "string") return "";
-    const cleaned = raw
-      .replace(/\s+/g, " ")
-      .trim()
-      .replace(/[.,;:]+$/, "");
-    if (!cleaned) return "";
-    return ALIAS_TO_CANONICAL[cleaned.toLowerCase()] || cleaned;
+  if (localStorage.getItem(SIDEBAR_KEY) === "1") {
+    sidebar?.classList.add("is-collapsed");
   }
 
-  // Normalise a list, drop blanks and duplicates
-  function dedupeSkills(skills) {
-    const seen = new Set();
-    const result = [];
-    (skills || []).forEach((skill) => {
-      const name = normalizeSkill(skill);
-      const key = name.toLowerCase();
-      if (name && !seen.has(key)) {
-        seen.add(key);
-        result.push(name);
-      }
-    });
-    return result;
+  collapseBtn?.addEventListener("click", () => {
+    const collapsed = sidebar?.classList.toggle("is-collapsed");
+    localStorage.setItem(SIDEBAR_KEY, collapsed ? "1" : "0");
+  });
+
+  document
+    .getElementById("logoutBtn")
+    ?.addEventListener("click", () => api.logout());
+  document
+    .getElementById("exitDemoBtn")
+    ?.addEventListener("click", () => api.logout());
+
+  const activityToggle = document.getElementById("activityToggle");
+  activityToggle?.addEventListener("click", () => {
+    const box = document.getElementById("sideActivity");
+    const open = box?.classList.toggle("is-open");
+    activityToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  // Mobile bottom navigation
+  const bottomNav = document.querySelector(".jc-bottom-nav");
+  if (bottomNav) {
+    const links = [
+      ["/dashboard.html", "🏠", "Home"],
+      ["/target-role.html", "🎯", "Role"],
+      ["/cv.html", "📄", "CV"],
+      ["/jobs.html", "💼", "Jobs"],
+      ["/career-loop.html", "↻", "Loop"],
+      ["/interview.html", "🎙️", "Mock"],
+    ];
+    bottomNav.innerHTML = links
+      .map(
+        ([href, icon, label]) =>
+          `<a href="${href}" class="jc-bottom-link${
+            href === "/jobs.html" ? " is-active" : ""
+          }"><span>${icon}</span><span>${label}</span></a>`,
+      )
+      .join("");
   }
 
-  function escapeRegExp(text) {
-    return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  /* 2. Saved state helpers */
+  let state = {};
+  let currentUser = null;
+  let loadedJobs = [];
+  let fetchedAt = "";
+  let searchRole = "";
+  let searchSector = "";
+
+  function targetRole() {
+    return (
+      state.profile?.targetRole ||
+      state.preferences?.targetRole ||
+      ""
+    ).trim();
   }
 
-  /* Scan job text for known skills. Longer names first, then blanked,
-     so "React Native" is not also "React" and "JavaScript" is not
-     also "Java". Boundaries stop "git" inside "digital". */
-  function scanRequiredSkills(jobTitle, jobDescription) {
-    let text =
-      ` ${String(jobTitle || "")} ${String(jobDescription || "")} `.toLowerCase();
-    const aliasEntries = Object.entries(ALIAS_TO_CANONICAL).sort(
-      (a, b) => b[0].length - a[0].length,
+  function targetSector() {
+    return state.profile?.sector === "Government" ? "Government" : "Private";
+  }
+
+  function effectiveRole() {
+    return searchRole || targetRole();
+  }
+
+  function effectiveSector() {
+    return searchSector || targetSector();
+  }
+
+  function isTemporarySearch() {
+    return (
+      Boolean(searchRole) &&
+      searchRole.toLowerCase() !== targetRole().toLowerCase()
     );
-    const found = [];
+  }
 
-    aliasEntries.forEach(([alias, canonical]) => {
-      const pattern = new RegExp(
-        `(^|[^a-z0-9+#])(${escapeRegExp(alias)})(?=$|[^a-z0-9+#])`,
-        "g",
+  function cvSkills() {
+    const skills = state.cv?.skills;
+    return Array.isArray(skills)
+      ? skills.filter((item) => typeof item === "string")
+      : [];
+  }
+
+  function calculateCvCompletion() {
+    const cv = state.cv || {};
+    const personal = cv.personal || {};
+    const hasEntry = (items) =>
+      Array.isArray(items) &&
+      items.some((item) =>
+        typeof item === "string"
+          ? item.trim()
+          : item && Object.values(item).some((v) => String(v || "").trim()),
       );
-      let matched = false;
-      text = text.replace(pattern, (whole, before, hit) => {
-        matched = true;
-        return before + " ".repeat(hit.length);
-      });
-      if (matched && !found.includes(canonical)) found.push(canonical);
-    });
-    return found.slice(0, 12);
+    let score = 0;
+    if (personal.fullName) score += 12;
+    if (personal.email) score += 8;
+    if (personal.summary && personal.summary.trim().length >= 15) {
+      score += 15;
+    }
+    if (hasEntry(cv.education)) score += 15;
+    if (hasEntry(cv.experience)) score += 18;
+    if (cvSkills().length >= 3) score += 14;
+    if (hasEntry(cv.projects)) score += 10;
+    if (hasEntry(cv.certifications)) score += 8;
+    return Math.min(100, score);
   }
 
-  /* Percent = round(matched / required * 100). No required skills
-     means no honest score, so percent is null. */
-  function calculateMatch(requiredSkills, cvSkills) {
-    const required = dedupeSkills(requiredSkills).slice(0, 12);
-    const cvKeys = new Set(
-      dedupeSkills(cvSkills).map((name) => name.toLowerCase()),
-    );
-    const matchedSkills = required.filter((name) =>
-      cvKeys.has(name.toLowerCase()),
-    );
-    const missingSkills = required.filter(
-      (name) => !cvKeys.has(name.toLowerCase()),
-    );
-    return {
-      requiredSkills: required,
-      matchedSkills,
-      missingSkills,
-      matchPercent: required.length
-        ? Math.round((matchedSkills.length / required.length) * 100)
-        : null,
-    };
-  }
-
-  /* Basic-mode roadmap: one study task per missing skill */
-  function buildBasicTasks(missingSkills) {
-    return missingSkills.map((skill) => ({
-      skill,
-      task:
-        `Learn the basics of ${skill}, then build one small practice ` +
-        `project using ${skill} and add it to your CV.`,
-      days: 3,
-      done: false,
-    }));
-  }
-
-  // Exposed only for unit-testing the matching logic
-  window.__careerLoopTest = {
-    normalizeSkill,
-    scanRequiredSkills,
-    calculateMatch,
-  };
-
-  /* 3. Small DOM helpers (all user/job text is escaped) */
-  const $ = (id) => document.getElementById(id);
-
-  function esc(value) {
+  function escapeHtml(value) {
     return String(value ?? "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
+      .replace(/"/g, "&quot;");
   }
 
-  function initials(name) {
-    return (
-      String(name || "Student")
-        .replace(/\(demo\)/i, "")
-        .trim()
-        .split(/\s+/)
-        .slice(0, 2)
-        .map((part) => part.charAt(0).toUpperCase())
-        .join("") || "JC"
+  function safeApplyUrl(job) {
+    const url = String(job.applyUrl || job.url || "");
+    return url.startsWith("https://") ? url : "";
+  }
+
+  function isAlreadySaved(job) {
+    const url = safeApplyUrl(job);
+    return (state.savedJobs || []).some(
+      (saved) =>
+        (url && saved.url === url) ||
+        (saved.title === job.title && saved.company === job.company),
     );
   }
 
-  /* 4. Panel state */
-  let state = {};
-  let currentLoop = null;
-  let selectedJobMeta = "";
+  /* 3. Target strip and external search links */
+  function renderTargetStrip() {
+    const strip = document.getElementById("targetStrip");
+    const text = document.getElementById("targetRoleText");
+    const label = document.getElementById("targetStripLabel");
+    const tick = document.getElementById("targetTick");
+    const resetBtn = document.getElementById("resetRoleBtn");
+    const role = effectiveRole();
+    if (!strip || !text) return;
 
-  function persistLoop() {
-    if (!currentLoop) return Promise.resolve();
-    state.careerLoop = currentLoop;
-    return api.saveAppState(state).catch(() => {
-      api.showToast(
-        "Could not save the Career Loop. Please try again.",
-        "warning",
+    strip.querySelectorAll("[data-strip-sector]").forEach((btn) => {
+      btn.classList.toggle(
+        "is-on",
+        btn.dataset.stripSector === effectiveSector(),
       );
     });
-  }
 
-  /* 5. Sidebar, saved jobs and input prefill */
-  function renderSidebar() {
-    const profile = state.profile || {};
-    const name = profile.name || state.cv?.personal?.fullName || "Student";
-    $("userName").textContent = name;
-    $("userAvatar").textContent = initials(name);
-    const roleBits = [profile.targetRole, profile.sector].filter(Boolean);
-    $("userRole").textContent = roleBits.length
-      ? roleBits.join(" · ")
-      : "Target role not set";
-
-    const latest = (state.activities || [])[0];
-    $("recentActivity").textContent = currentLoop
-      ? `Career Loop created for ${currentLoop.jobTitle || "selected job"}`
-      : latest?.text || "No activity yet.";
-  }
-
-  function renderSavedJobs() {
-    const select = $("savedJobSelect");
-    const jobs = Array.isArray(state.savedJobs) ? state.savedJobs : [];
-    jobs.forEach((job, index) => {
-      const option = document.createElement("option");
-      option.value = String(index);
-      option.textContent = job.company
-        ? `${job.title || "Saved job"} — ${job.company}`
-        : job.title || "Saved job";
-      select.appendChild(option);
-    });
-    if (!jobs.length) {
-      const option = document.createElement("option");
-      option.value = "";
-      option.disabled = true;
-      option.textContent = "No saved jobs yet — save one in Find Jobs";
-      select.appendChild(option);
-    }
-  }
-
-  function onSavedJobChange() {
-    const index = $("savedJobSelect").value;
-    if (index === "") {
-      selectedJobMeta = "";
+    if (!role) {
+      strip.classList.add("is-missing");
+      strip.classList.remove("is-searching");
+      if (tick) tick.textContent = "!";
+      if (label) label.textContent = "Target Role";
+      text.textContent = "No target role selected yet";
+      if (resetBtn) resetBtn.hidden = true;
       return;
     }
-    const job = (state.savedJobs || [])[Number(index)];
-    if (!job) return;
-    $("jobTitleInput").value = job.title || "";
-    selectedJobMeta = [job.company, job.source].filter(Boolean).join(" · ");
-    const description = job.description || job.summary || "";
-    if (description.trim().length >= 30) {
-      $("jobDescriptionInput").value = description;
+
+    strip.classList.remove("is-missing");
+    const temporary = isTemporarySearch();
+    strip.classList.toggle("is-searching", temporary);
+    if (tick) tick.textContent = temporary ? "🔍" : "✓";
+    if (label) {
+      label.textContent = temporary
+        ? "Searching role · temporary, saved target unchanged"
+        : "Target Role";
+    }
+    text.innerHTML =
+      `${escapeHtml(role)} · ` +
+      `<span class="jc-target-sector">${escapeHtml(effectiveSector())}</span>`;
+    if (resetBtn) resetBtn.hidden = !temporary;
+  }
+
+  /* 3b. Inline role change (temporary search, saved target unchanged) */
+  const rolePanel = document.getElementById("roleSearchPanel");
+  const roleInput = document.getElementById("roleSearchInput");
+  const roleDropdown = document.getElementById("roleDropdown");
+  let suggestTimer = null;
+  let highlightedIndex = -1;
+
+  function closeRoleDropdown() {
+    if (roleDropdown) roleDropdown.hidden = true;
+    roleInput?.setAttribute("aria-expanded", "false");
+    highlightedIndex = -1;
+  }
+
+  function openRoleDropdown(html) {
+    if (!roleDropdown) return;
+    roleDropdown.innerHTML = html;
+    roleDropdown.hidden = false;
+    roleInput?.setAttribute("aria-expanded", "true");
+  }
+
+  function setRolePanelOpen(open) {
+    if (!rolePanel) return;
+    rolePanel.hidden = !open;
+    document
+      .getElementById("changeRoleBtn")
+      ?.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) {
+      roleInput.value = "";
+      closeRoleDropdown();
+      roleInput.focus();
     } else {
-      $("jobDescriptionInput").value = "";
+      closeRoleDropdown();
+    }
+  }
+
+  function applySearchRole(title) {
+    const role = String(title || "").trim();
+    if (role.length < 2) {
+      api.showToast("Type at least 2 letters of a job title first.", "warning");
+      roleInput?.focus();
+      return;
+    }
+    searchRole = role.toLowerCase() === targetRole().toLowerCase() ? "" : role;
+    setRolePanelOpen(false);
+    renderTargetStrip();
+    loadJobs();
+    if (isTemporarySearch()) {
       api.showToast(
-        "This saved job has no description stored. Please paste its description from the listing.",
+        `Showing jobs for ${role}. Your saved target role is unchanged.`,
         "info",
       );
-      $("jobDescriptionInput").focus();
     }
   }
 
-  function prefillInputs() {
-    const cvSkills = Array.isArray(state.cv?.skills) ? state.cv.skills : [];
-    if (cvSkills.length) $("cvSkillsInput").value = cvSkills.join(", ");
-    if (state.profile?.targetRole) {
-      $("jobTitleInput").placeholder = `e.g. ${state.profile.targetRole}`;
+  function renderRoleSuggestions(items, query) {
+    if (!items.length) {
+      openRoleDropdown(
+        '<div class="jc-dd-empty">No suggestions found — type your ' +
+          "own title and press Search Jobs.</div>",
+      );
+      return;
+    }
+    const head =
+      '<div class="jc-dd-head">' +
+      `<span>Suggestions for “${escapeHtml(query)}”</span>` +
+      "<span>↑ ↓ &nbsp;Enter ↵</span></div>";
+    const rows = items
+      .map((item) => {
+        const title = typeof item === "string" ? item : item.title;
+        const isLive = item?.source === "live" || item?.isLive;
+        const tag = isLive
+          ? `<span class="jc-dd-tag is-live">● Live market · ${item.count || 1}</span>`
+          : '<span class="jc-dd-tag is-catalogue">Catalogue</span>';
+        const sub = isLive
+          ? "Real title from live job listings"
+          : "Curated Pakistan title list";
+        return (
+          `<button type="button" class="jc-dd-item" data-pick="${escapeHtml(title)}">` +
+          `<span><span class="jc-dd-title">${escapeHtml(title)}</span>` +
+          `<span class="jc-dd-sub">${sub}</span></span>${tag}</button>`
+        );
+      })
+      .join("");
+    openRoleDropdown(head + rows);
+    roleDropdown.querySelectorAll("[data-pick]").forEach((btn) => {
+      btn.addEventListener("click", () => applySearchRole(btn.dataset.pick));
+    });
+  }
+
+  async function fetchRoleSuggestions(query) {
+    openRoleDropdown(
+      '<div class="jc-dd-empty">Checking live job market titles…</div>',
+    );
+    try {
+      const res = await api.apiRequest(
+        `/api/jobs/suggestions?q=${encodeURIComponent(query)}`,
+      );
+      if (roleInput.value.trim() !== query) return;
+      renderRoleSuggestions(res.suggestions || res.items || [], query);
+    } catch {
+      openRoleDropdown(
+        '<div class="jc-dd-empty">Live providers unreachable right ' +
+          "now. Type any title and press Search Jobs.</div>",
+      );
     }
   }
 
-  function parseSkillsInput() {
-    return dedupeSkills(
-      $("cvSkillsInput")
-        .value.split(",")
-        .map((part) => part.trim()),
-    ).slice(0, 60);
-  }
+  document.getElementById("changeRoleBtn")?.addEventListener("click", () => {
+    setRolePanelOpen(rolePanel?.hidden !== false);
+  });
 
-  /* 6. Rendering the result */
-  function chipList(skills, kind, emptyText) {
-    if (!skills.length) {
-      return `<span class="cl-chip is-none">${esc(emptyText)}</span>`;
+  document.getElementById("resetRoleBtn")?.addEventListener("click", () => {
+    searchRole = "";
+    searchSector = "";
+    const sectorSelect = document.getElementById("filterSector");
+    if (sectorSelect) {
+      sectorSelect.value = api.isDemoMode() ? targetSector() : "";
     }
-    return skills
-      .map((skill) => `<span class="cl-chip ${kind}">${esc(skill)}</span>`)
+    setRolePanelOpen(false);
+    renderTargetStrip();
+    loadJobs();
+  });
+
+  document.querySelectorAll("[data-strip-sector]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const sector = btn.dataset.stripSector;
+      searchSector = sector === targetSector() ? "" : sector;
+      const sectorSelect = document.getElementById("filterSector");
+      if (sectorSelect) sectorSelect.value = sector;
+      renderTargetStrip();
+      if (api.isDemoMode()) loadJobs();
+      else renderJobs();
+    });
+  });
+
+  roleInput?.addEventListener("input", () => {
+    clearTimeout(suggestTimer);
+    const query = roleInput.value.trim();
+    if (query.length < 2) {
+      closeRoleDropdown();
+      return;
+    }
+    suggestTimer = setTimeout(() => fetchRoleSuggestions(query), 300);
+  });
+
+  document
+    .getElementById("roleSearchBtn")
+    ?.addEventListener("click", () => applySearchRole(roleInput.value));
+
+  roleInput?.addEventListener("keydown", (event) => {
+    const items = roleDropdown
+      ? [...roleDropdown.querySelectorAll(".jc-dd-item")]
+      : [];
+    if (event.key === "Escape") {
+      closeRoleDropdown();
+      return;
+    }
+    if (event.key === "Enter") {
+      event.preventDefault();
+      if (highlightedIndex >= 0 && items[highlightedIndex]) {
+        applySearchRole(items[highlightedIndex].dataset.pick);
+      } else {
+        applySearchRole(roleInput.value);
+      }
+      return;
+    }
+    if (!items.length || roleDropdown.hidden) return;
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      highlightedIndex += event.key === "ArrowDown" ? 1 : -1;
+      highlightedIndex = (highlightedIndex + items.length) % items.length;
+      items.forEach((item, index) => {
+        item.classList.toggle("is-selected", index === highlightedIndex);
+      });
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (
+      rolePanel &&
+      !rolePanel.hidden &&
+      !rolePanel.contains(event.target) &&
+      event.target.id !== "changeRoleBtn"
+    ) {
+      closeRoleDropdown();
+    }
+  });
+
+  function renderExternalLinks(links) {
+    const box = document.getElementById("externalLinks");
+    if (!box) return;
+    const wanted = (links || []).filter((link) =>
+      ["Rozee.pk", "LinkedIn"].includes(link.name),
+    );
+    box.innerHTML = wanted
+      .map(
+        (link) =>
+          `<a class="jc-external-chip" href="${escapeHtml(link.url)}"
+             target="_blank" rel="noopener noreferrer">
+             ${escapeHtml(link.name)} ↗
+           </a>`,
+      )
       .join("");
   }
 
-  function renderTasks() {
-    const tasks = currentLoop.tasks || [];
-    const list = $("taskList");
-    if (!tasks.length) {
-      list.innerHTML =
-        '<p class="cl-no-tasks">No missing skills for this job. ' +
-        "Your CV already covers every required skill we found — " +
-        "go straight to interview practice.</p>";
-    } else {
-      list.innerHTML = tasks
-        .map(
-          (task, index) => `
-          <label class="cl-task ${task.done ? "is-done" : ""}">
-            <input type="checkbox" data-task="${index}" ${task.done ? "checked" : ""} />
-            <span class="cl-task-text">
-              <strong>${esc(task.skill)}</strong>
-              <span>${esc(task.task)}</span>
-            </span>
-            <span class="cl-task-days">${esc(task.days)} DAYS</span>
-          </label>`,
-        )
-        .join("");
-      list.querySelectorAll("[data-task]").forEach((box) => {
-        box.addEventListener("change", () => {
-          currentLoop.tasks[Number(box.dataset.task)].done = box.checked;
-          persistLoop();
-          renderProgress();
-          renderTasks();
-        });
-      });
-    }
-    renderProgress();
+  function demoExternalLinks(role) {
+    const query = encodeURIComponent(role);
+    const slug = role.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    return [
+      {
+        name: "Rozee.pk",
+        url: `https://www.rozee.pk/job/jsearch/q/${slug}`,
+      },
+      {
+        name: "LinkedIn",
+        url: `https://www.linkedin.com/jobs/search/?keywords=${query}`,
+      },
+    ];
   }
 
-  /* Progress + projected match (real match only moves with the CV) */
-  function renderProgress() {
-    const tasks = currentLoop.tasks || [];
-    const done = tasks.filter((task) => task.done).length;
-    const required = currentLoop.requiredSkills.length;
-    const bar = $("roadmapProgressBar");
-    const note = $("roadmapProgressNote");
-    const projected = $("projectedNote");
-
-    bar.style.width = tasks.length
-      ? `${Math.round((done / tasks.length) * 100)}%`
-      : "100%";
-    if (!tasks.length) {
-      note.textContent =
-        "Nothing to learn for this job — all required skills matched.";
-      projected.hidden = true;
-      return;
-    }
-    const projectedPercent = required
-      ? Math.round(((currentLoop.matchedSkills.length + done) / required) * 100)
-      : null;
-    note.textContent =
-      `${done} of ${tasks.length} gap skills completed` +
-      (projectedPercent !== null
-        ? ` · projected match ${projectedPercent}%`
-        : "");
-    if (done > 0 && projectedPercent !== null) {
-      projected.hidden = false;
-      projected.textContent =
-        `Projected match after roadmap: ${projectedPercent}% ` +
-        "(real match updates when your CV is updated)";
-    } else {
-      projected.hidden = true;
-    }
+  /* 4. Loading real listings and demo preview cards */
+  function demoJobs(role, sector) {
+    const city = state.profile?.city || "Lahore";
+    const description =
+      "Demo listing: build interfaces with React, JavaScript, " +
+      "HTML and CSS, use Git and REST API endpoints. TypeScript " +
+      "and Testing experience is required.";
+    return [
+      {
+        title: `${role} — Demo Role`,
+        company: sector === "Government" ? "Demo Department" : "Demo Company",
+        location: city,
+        salaryRange: "PKR 85,000 / month",
+        salaryDisclosed: true,
+        minMonthlyPkr: 85000,
+        source: "Arbeitnow",
+        match: { score: 86 },
+        sector,
+        description,
+        demo: true,
+      },
+      {
+        title: `Senior ${role}`,
+        company: "Demo Institute",
+        location: "Lahore",
+        salaryRange: "Salary not disclosed",
+        salaryDisclosed: false,
+        minMonthlyPkr: null,
+        source: "Remotive",
+        match: { score: 78 },
+        sector,
+        description,
+        demo: true,
+      },
+      {
+        title: `Remote ${role}`,
+        company: "Demo Remote Team",
+        location: "Remote, Pakistan",
+        salaryRange: "PKR 60,000 / month",
+        salaryDisclosed: true,
+        minMonthlyPkr: 60000,
+        source: "RemoteOK",
+        match: { score: 71 },
+        sector,
+        description,
+        demo: true,
+      },
+    ];
   }
 
-  /* Latest vs previous report, only stored values */
-  function reportScore(report) {
-    const score = report?.evaluation?.overallScore ?? report?.evaluation?.score;
-    return Number.isFinite(Number(score)) &&
-      score !== null &&
-      score !== undefined
-      ? Number(score)
-      : null;
+  function setStatus(text) {
+    const status = document.getElementById("resultsStatus");
+    if (status) status.textContent = text;
   }
 
-  function metricHtml(label, previous, latest, suffix, barPercent, barClass) {
-    const direction = latest > previous ? "is-up" : "";
-    return `
-      <div class="cl-metric">
-        <div class="cl-metric-row">
-          ${esc(label)}
-          <span>${esc(previous)}${esc(suffix)} &rarr; <b class="${direction}">${esc(latest)}${esc(suffix)}</b></span>
-        </div>
-        <div class="cl-bar"><i class="${barClass}" style="width:${barPercent}%"></i></div>
+  function renderEmpty(title, message, actionHtml) {
+    const list = document.getElementById("jobsList");
+    list.innerHTML = `
+      <div class="jc-jobs-empty">
+        <h4>${escapeHtml(title)}</h4>
+        <p>${escapeHtml(message)}</p>
+        ${actionHtml || ""}
       </div>`;
   }
 
-  function renderImprovement() {
-    const box = $("improvementBox");
-    const reports = Array.isArray(state.interviewReports)
-      ? state.interviewReports
-      : [];
-    if (reports.length < 2) {
-      box.innerHTML =
-        '<p class="cl-improvement-empty">Complete at least two mock ' +
-        "interviews and your before-vs-now improvement will appear here, " +
-        "measured from your real reports. " +
-        `(${reports.length} of 2 done so far.)</p>`;
+  async function loadJobs() {
+    const role = effectiveRole();
+    const list = document.getElementById("jobsList");
+    const title = document.getElementById("resultsTitle");
+    if (title) {
+      title.innerHTML = role
+        ? `Matching jobs for <em>${escapeHtml(role)}</em>`
+        : "Matching jobs";
+    }
+
+    if (!role) {
+      loadedJobs = [];
+      setStatus("No target role yet");
+      renderEmpty(
+        "Select your target role first",
+        "Jobs are matched to the role you choose in Target Role. " +
+          "Select it once, then real listings for that role will " +
+          "appear here automatically.",
+        `<a class="jc-empty-action" href="/target-role.html">
+           Select Target Role →
+         </a>`,
+      );
       return;
     }
-    const [latest, previous] = reports;
-    const latestScore = reportScore(latest);
-    const previousScore = reportScore(previous);
-    const latestWords = Number(latest.wordCount) || 0;
-    const previousWords = Number(previous.wordCount) || 0;
-    const maxWords = Math.max(latestWords, previousWords, 1);
 
-    let html = "";
-    if (latestScore !== null && previousScore !== null) {
-      html += metricHtml(
-        "Overall score",
-        previousScore,
-        latestScore,
-        "/100",
-        Math.max(0, Math.min(100, latestScore)),
+    if (api.isDemoMode()) {
+      loadedJobs = demoJobs(role, effectiveSector());
+      renderExternalLinks(demoExternalLinks(role));
+      renderJobs();
+      return;
+    }
+
+    list.innerHTML =
+      '<div class="jc-job-skeleton"></div>' +
+      '<div class="jc-job-skeleton"></div>' +
+      '<div class="jc-job-skeleton"></div>';
+    setStatus("Loading real listings…");
+
+    const location = document.getElementById("filterLocation").value;
+    const payload = {
+      jobTitle: role,
+      skills: cvSkills(),
+      employmentType: document.getElementById("filterType").value,
+      country: "",
+      city: "",
+    };
+    if (location.startsWith("city:")) {
+      payload.city = location.slice(5);
+      payload.country = "Pakistan";
+    } else if (location) {
+      payload.country = location;
+    }
+
+    try {
+      const res = await api.apiRequest("/api/jobs/match", {
+        method: "POST",
+        body: JSON.stringify(payload),
+      });
+      loadedJobs = Array.isArray(res.jobs) ? res.jobs : [];
+      fetchedAt = res.fetchedAt || "";
+      renderExternalLinks(res.externalLinks);
+      renderJobs();
+    } catch (err) {
+      loadedJobs = [];
+      renderExternalLinks(err.payload?.externalLinks);
+      setStatus("Providers unavailable");
+      renderEmpty(
+        "Real listings are unavailable right now",
+        (err.message ||
+          "Job providers could not be reached. No sample jobs are " +
+            "shown instead.") +
+          " You can still open the official Rozee.pk or LinkedIn " +
+          "search links above.",
+        `<button class="jc-empty-action" id="retryJobsBtn" type="button">
+           Try Again
+         </button>`,
+      );
+      document
+        .getElementById("retryJobsBtn")
+        ?.addEventListener("click", loadJobs);
+    }
+  }
+
+  /* 5. Filters and sorting */
+  const GOVERNMENT_WORDS =
+    /\b(government|govt|public sector|ministry|department of|municipal|federal|provincial|bps|ppsc|fpsc|nts)\b/i;
+
+  function jobSector(job) {
+    if (job.sector) return job.sector;
+    const text = `${job.title} ${job.company} ${job.description || ""}`;
+    return GOVERNMENT_WORDS.test(text) ? "Government" : "Private";
+  }
+
+  const REMOTE_WORDS = /\bremote\b|work from home|\bwfh\b/i;
+
+  function jobWorkMode(job) {
+    const text =
+      `${job.title} ${job.location || ""} ${job.employmentType || ""} ` +
+      `${job.description || ""}`;
+    return REMOTE_WORDS.test(text) ? "Remote" : "Physical";
+  }
+
+  function visibleJobs() {
+    const sector = document.getElementById("filterSector").value;
+    const workMode = document.getElementById("filterWorkMode").value;
+    const sort = document.getElementById("filterSort").value;
+    let jobs = [...loadedJobs];
+
+    if (sector) {
+      jobs = jobs.filter((job) => jobSector(job) === sector);
+    }
+    if (workMode) {
+      jobs = jobs.filter((job) => jobWorkMode(job) === workMode);
+    }
+    if (sort === "newest") {
+      jobs.sort(
+        (a, b) =>
+          new Date(b.postedAt || 0).getTime() -
+          new Date(a.postedAt || 0).getTime(),
+      );
+    } else if (sort === "salary") {
+      jobs.sort((a, b) => (b.minMonthlyPkr || -1) - (a.minMonthlyPkr || -1));
+    }
+    return jobs;
+  }
+
+  function bindFilters() {
+    document
+      .getElementById("filterSector")
+      ?.addEventListener("change", (event) => {
+        const sector = event.target.value;
+        searchSector = sector && sector !== targetSector() ? sector : "";
+        renderTargetStrip();
+        if (api.isDemoMode() && sector) loadJobs();
+      });
+    ["filterLocation", "filterType"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("change", () => {
+        if (api.isDemoMode()) renderJobs();
+        else loadJobs();
+      });
+    });
+    ["filterSector", "filterWorkMode", "filterSort"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("change", renderJobs);
+    });
+  }
+
+  /* 6. Job cards, Save, Apply and Career Loop */
+  function salaryText(job) {
+    if (job.salaryDisclosed && job.salaryRange) return job.salaryRange;
+    return "Salary not disclosed";
+  }
+
+  function jobCardHtml(job, index) {
+    const score = Math.max(
+      0,
+      Math.min(100, Number(job.match?.score ?? job.matchScore) || 0),
+    );
+    const url = safeApplyUrl(job);
+    const saved = isAlreadySaved(job);
+    const salary = salaryText(job);
+
+    const applyHtml = job.demo
+      ? `<button class="jc-apply-btn is-disabled" type="button"
+           data-demo-apply>Apply ↗</button>`
+      : url
+        ? `<a class="jc-apply-btn" href="${escapeHtml(url)}"
+             target="_blank" rel="noopener noreferrer">Apply ↗</a>`
+        : `<button class="jc-apply-btn is-disabled" type="button" disabled>
+             Apply ↗
+           </button>`;
+
+    return `
+      <article class="jc-job-card">
+        <div class="jc-match-ring" style="--score:${score}"
+          aria-label="Match score ${score} percent">
+          <strong>${score}%</strong>
+          <small>Match</small>
+        </div>
+        <div class="jc-job-main">
+          <h4>${escapeHtml(job.title)}</h4>
+          <p class="jc-job-meta">
+            ${escapeHtml(job.company || "Company")} ·
+            ${escapeHtml(job.location || "Location not listed")}
+          </p>
+          <div class="jc-job-bottom">
+            <span class="jc-job-salary${
+              job.salaryDisclosed ? "" : " is-missing"
+            }">${escapeHtml(salary)}</span>
+            <span class="jc-listing-tag">
+              Listing on ${escapeHtml(job.source || "Provider")}
+            </span>
+            ${job.demo ? '<span class="jc-demo-tag">Demo Preview</span>' : ""}
+          </div>
+        </div>
+        <div class="jc-job-actions">
+          <button class="jc-save-btn${saved ? " is-saved" : ""}"
+            type="button" data-save="${index}" ${saved ? "disabled" : ""}>
+            ${saved ? "✓ Saved" : "☆ Save"}
+          </button>
+          ${applyHtml}
+          <button class="jc-loop-btn" type="button" data-loop="${index}">
+            Career Loop →
+          </button>
+        </div>
+      </article>`;
+  }
+
+  function renderJobs() {
+    const list = document.getElementById("jobsList");
+    const jobs = visibleJobs();
+    const demo = api.isDemoMode();
+
+    if (!loadedJobs.length) {
+      setStatus("No listings right now");
+      renderEmpty(
+        "No real listings matched right now",
+        "Providers returned no listing for your target role with " +
+          "these filters. Try All locations, or open the official " +
+          "Rozee.pk / LinkedIn search links above.",
         "",
       );
-    } else {
-      html +=
-        '<p class="cl-improvement-empty">AI score was not available ' +
-        "for these sessions, so only measured values are shown.</p>";
-    }
-    html += metricHtml(
-      "Words spoken",
-      previousWords,
-      latestWords,
-      "",
-      Math.round((latestWords / maxWords) * 100),
-      "is-teal",
-    );
-    box.innerHTML = html;
-  }
-
-  function renderLoop() {
-    if (!currentLoop) return;
-    $("emptyState").hidden = true;
-    $("resultArea").hidden = false;
-
-    $("heroJobTitle").textContent = currentLoop.jobTitle || "Selected job";
-    $("heroJobMeta").textContent = currentLoop.jobMeta
-      ? `· ${currentLoop.jobMeta}`
-      : "";
-    const badge = $("sourceBadge");
-    if (currentLoop.source === "gemini") {
-      badge.textContent = "AI analysis";
-      badge.classList.remove("is-basic");
-    } else {
-      badge.textContent = "Basic matching — AI not connected";
-      badge.classList.add("is-basic");
-    }
-
-    const percent = currentLoop.matchPercent ?? 0;
-    $("matchRing").style.background =
-      `conic-gradient(var(--cl-indigo) ${percent * 3.6}deg, #d9d3f7 0deg)`;
-    $("matchPercent").textContent = `${percent}%`;
-    $("matchNote").textContent =
-      `${currentLoop.matchedSkills.length} of ` +
-      `${currentLoop.requiredSkills.length} skills match your CV`;
-
-    $("matchedChips").innerHTML = chipList(
-      currentLoop.matchedSkills,
-      "is-ok",
-      "No matched skills yet",
-    );
-    $("missingChips").innerHTML = chipList(
-      currentLoop.missingSkills,
-      "is-gap",
-      "Nothing missing",
-    );
-    $("whyBox").innerHTML =
-      `<strong>Why ${esc(percent)}%?</strong> ` +
-      `${esc(currentLoop.matchedSkills.length)} required skills found in ` +
-      `your CV, ${esc(currentLoop.missingSkills.length)} not found. ` +
-      "The percentage is calculated from that count, not guessed.";
-
-    $("roadmapSub").textContent =
-      currentLoop.source === "gemini"
-        ? "Missing skills became tasks automatically."
-        : "Study plan made on this device (basic matching — AI not connected).";
-    renderTasks();
-    renderImprovement();
-    renderSidebar();
-  }
-
-  /* 7. Analyse flow: backend Gemini, else labelled basic matching */
-  function localAnalysis(jobTitle, jobDescription, cvSkills) {
-    const required = scanRequiredSkills(jobTitle, jobDescription);
-    const match = calculateMatch(required, cvSkills);
-    return {
-      ...match,
-      tasks: buildBasicTasks(match.missingSkills),
-      source: "basic",
-    };
-  }
-
-  async function analyze() {
-    const jobTitle = $("jobTitleInput").value.trim().slice(0, 160);
-    const jobDescription = $("jobDescriptionInput").value.trim();
-    const cvSkills = parseSkillsInput();
-
-    if (jobDescription.length < 30) {
-      api.showToast(
-        "Please paste the full job description first — required skills are read from it.",
-        "warning",
-      );
-      $("jobDescriptionInput").focus();
       return;
     }
 
-    const button = $("analyzeBtn");
-    button.disabled = true;
-    button.textContent = "Analyzing…";
-    try {
-      let result = null;
-      if (!api.isDemoMode()) {
-        try {
-          const data = await api.apiRequest("/api/career-loop/analyze", {
-            method: "POST",
-            body: JSON.stringify({
-              jobTitle,
-              jobDescription,
-              cvSkills,
-              targetRole: state.profile?.targetRole || "",
-            }),
-          });
-          if (
-            Array.isArray(data?.requiredSkills) &&
-            data.requiredSkills.length
-          ) {
-            result = {
-              requiredSkills: data.requiredSkills,
-              matchedSkills: data.matchedSkills || [],
-              missingSkills: data.missingSkills || [],
-              matchPercent: data.matchPercent,
-              tasks: (data.tasks || []).map((task) => ({
-                ...task,
-                done: false,
-              })),
-              source: "gemini",
-            };
-          }
-        } catch {
-          result = null;
-        }
-      }
-      if (!result) result = localAnalysis(jobTitle, jobDescription, cvSkills);
+    if (!jobs.length) {
+      const sector = document.getElementById("filterSector").value;
+      const workMode = document.getElementById("filterWorkMode").value;
+      const parts = [sector, workMode].filter(Boolean).join(" + ");
+      setStatus("0 jobs after filters");
+      renderEmpty(
+        `No ${parts} listings in the current results`,
+        "Providers do not label sector or work mode, so these " +
+          "filters check the listing text. Show all to see every " +
+          "real listing again.",
+        `<button class="jc-empty-action" id="showAllFiltersBtn"
+           type="button">Show All Sectors &amp; Work Modes</button>`,
+      );
+      document
+        .getElementById("showAllFiltersBtn")
+        ?.addEventListener("click", () => {
+          document.getElementById("filterSector").value = "";
+          document.getElementById("filterWorkMode").value = "";
+          searchSector = "";
+          renderTargetStrip();
+          if (api.isDemoMode()) loadJobs();
+          else renderJobs();
+        });
+      return;
+    }
 
-      if (!result.requiredSkills.length || result.matchPercent === null) {
+    const sortLabel =
+      document.getElementById("filterSort").selectedOptions[0]?.textContent ||
+      "Best match";
+    setStatus(
+      demo
+        ? "Demo preview · sorted by match score"
+        : `${jobs.length} real listings · ${sortLabel.toLowerCase()}` +
+            (fetchedAt
+              ? ` · updated ${new Date(fetchedAt).toLocaleTimeString()}`
+              : ""),
+    );
+
+    list.innerHTML = jobs.map(jobCardHtml).join("");
+
+    list.querySelectorAll("[data-save]").forEach((btn) => {
+      btn.addEventListener("click", () =>
+        saveJob(jobs[Number(btn.dataset.save)]),
+      );
+    });
+    list.querySelectorAll("[data-loop]").forEach((btn) => {
+      btn.addEventListener("click", () =>
+        sendToCareerLoop(jobs[Number(btn.dataset.loop)]),
+      );
+    });
+    list.querySelectorAll("[data-demo-apply]").forEach((btn) => {
+      btn.addEventListener("click", () => {
         api.showToast(
-          "No known required skills were found in that text. Please paste the fuller requirements part of the listing.",
-          "warning",
+          "Demo preview card — sign in to apply on real listings.",
+          "info",
         );
-        return;
-      }
-
-      currentLoop = {
-        jobTitle: jobTitle || state.profile?.targetRole || "Selected job",
-        jobMeta: selectedJobMeta,
-        jobDescription,
-        cvSkills,
-        requiredSkills: result.requiredSkills,
-        matchedSkills: result.matchedSkills,
-        missingSkills: result.missingSkills,
-        matchPercent: result.matchPercent,
-        tasks: result.tasks,
-        source: result.source,
-        analyzedAt: new Date().toISOString(),
-        focus: currentLoop?.focus || null,
-      };
-      await persistLoop();
-      renderLoop();
-      api.showToast(
-        result.source === "gemini"
-          ? "Career Loop updated with AI analysis."
-          : "Career Loop updated with basic matching (AI not connected).",
-        "success",
-      );
-    } finally {
-      button.disabled = false;
-      button.textContent = "Analyze This Job";
-    }
+      });
+    });
   }
 
-  /* Start interview focused on this job (focus saved first) */
-  async function startInterview() {
-    if (!currentLoop) {
-      api.showToast(
-        "Analyze a job first, then start its interview.",
-        "warning",
-      );
+  // Send this listing to Career Loop (step 4) for automatic analysis
+  async function sendToCareerLoop(job) {
+    if (!job) return;
+    state.careerLoopSelectedJob = {
+      title: job.title || "",
+      company: job.company || "",
+      source: job.source || "",
+      location: job.location || "",
+      description: job.description || job.summary || "",
+      url: safeApplyUrl(job),
+      sentAt: new Date().toISOString(),
+    };
+    await api.saveAppState(state);
+    window.location.href = "/career-loop.html";
+  }
+
+  async function saveJob(job) {
+    if (!job || isAlreadySaved(job)) return;
+    state.savedJobs = [
+      {
+        title: job.title,
+        company: job.company,
+        source: job.source,
+        url: safeApplyUrl(job),
+        salaryLabel: salaryText(job),
+        description: job.description || job.summary || "",
+        status: "saved",
+      },
+      ...(state.savedJobs || []),
+    ];
+    await api.saveAppState(state);
+    renderSidebar();
+    renderJobs();
+    api.showToast("Job saved to tracker!", "success");
+  }
+
+  /* 7. Saved jobs view with stage tracking */
+  const STAGES = ["saved", "applied", "interview", "offer", "rejected"];
+
+  function showSavedView(show) {
+    document.getElementById("savedView").hidden = !show;
+    document.getElementById("jobsList").hidden = show;
+    document.getElementById("resultsHead").hidden = show;
+    if (show) renderSaved();
+  }
+
+  function renderSaved() {
+    const box = document.getElementById("savedJobsList");
+    const jobs = state.savedJobs || [];
+    if (!jobs.length) {
+      box.innerHTML = `
+        <div class="jc-jobs-empty">
+          <h4>No saved jobs yet</h4>
+          <p>Save a real listing from the matching jobs and it will
+             appear here for application tracking.</p>
+        </div>`;
       return;
     }
-    currentLoop.focus = {
-      jobTitle: currentLoop.jobTitle,
-      missingSkills: currentLoop.missingSkills,
-    };
-    await persistLoop();
-    window.location.href = "/interview.html";
+
+    box.innerHTML = jobs
+      .map((job, index) => {
+        const url = safeApplyUrl(job);
+        return `
+          <article class="jc-job-card">
+            <div class="jc-job-main">
+              <h4>${escapeHtml(job.title)}</h4>
+              <p class="jc-job-meta">
+                ${escapeHtml(job.company || "Company")}
+              </p>
+              <div class="jc-job-bottom">
+                <span class="jc-job-salary">
+                  ${escapeHtml(job.salaryLabel || "Salary not disclosed")}
+                </span>
+                <span class="jc-listing-tag">
+                  Listing on ${escapeHtml(job.source || "Provider")}
+                </span>
+              </div>
+            </div>
+            <div class="jc-job-actions">
+              <select class="jc-stage-select" data-stage="${index}"
+                aria-label="Application stage">
+                ${STAGES.map(
+                  (stage) =>
+                    `<option value="${stage}"${
+                      job.status === stage ? " selected" : ""
+                    }>${stage}</option>`,
+                ).join("")}
+              </select>
+              ${
+                url
+                  ? `<a class="jc-apply-btn" href="${escapeHtml(url)}"
+                       target="_blank" rel="noopener noreferrer">
+                       Apply ↗
+                     </a>`
+                  : ""
+              }
+              <button class="jc-remove-btn" type="button"
+                data-remove="${index}">Remove</button>
+            </div>
+          </article>`;
+      })
+      .join("");
+
+    box.querySelectorAll("[data-stage]").forEach((select) => {
+      select.addEventListener("change", async () => {
+        state.savedJobs[Number(select.dataset.stage)].status = select.value;
+        await api.saveAppState(state);
+        api.showToast("Application status updated.", "success");
+      });
+    });
+    box.querySelectorAll("[data-remove]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        state.savedJobs.splice(Number(btn.dataset.remove), 1);
+        await api.saveAppState(state);
+        renderSidebar();
+        renderSaved();
+      });
+    });
   }
 
-  /* 8. Demo example and page start-up */
-  const DEMO_JOB = {
-    title: "Frontend Developer",
-    meta: "Example job · Demo preview",
-    description:
-      "We are hiring a Frontend Developer. You will build interfaces " +
-      "with React, JavaScript, HTML and CSS, use Git every day, and " +
-      "call REST API endpoints. Experience with TypeScript, Jest " +
-      "testing and Next.js is required for this role.",
-  };
+  document
+    .getElementById("sideSavedLink")
+    ?.addEventListener("click", (event) => {
+      event.preventDefault();
+      history.replaceState(null, "", "#saved");
+      showSavedView(true);
+    });
+  document.getElementById("backToJobsBtn")?.addEventListener("click", () => {
+    history.replaceState(null, "", location.pathname);
+    showSavedView(false);
+  });
 
-  function restoreSavedLoop() {
-    const saved = state.careerLoop;
-    if (
-      !saved ||
-      !Array.isArray(saved.requiredSkills) ||
-      !saved.requiredSkills.length
-    ) {
-      return false;
-    }
-    currentLoop = saved;
-    selectedJobMeta = saved.jobMeta || "";
-    $("jobTitleInput").value = saved.jobTitle || "";
-    $("jobDescriptionInput").value = saved.jobDescription || "";
-    if (Array.isArray(saved.cvSkills) && saved.cvSkills.length) {
-      $("cvSkillsInput").value = saved.cvSkills.join(", ");
-    }
-    renderLoop();
-    return true;
+  /* 8. Sidebar, activity and user card */
+  function initialsFromName(name) {
+    return String(name || "JC")
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0].toUpperCase())
+      .join("");
   }
 
-  async function init() {
-    const user = await api.requireAuth();
-    if (!user) return;
-    state = await api.loadAppState();
-    if (!state || typeof state !== "object") state = {};
+  function renderActivities(activities) {
+    const list = document.getElementById("activityList");
+    if (!list) return;
 
-    $("demoPill").hidden = !api.isDemoMode();
-    $("analyzeBtn").addEventListener("click", analyze);
-    $("startInterviewBtn").addEventListener("click", startInterview);
-    $("savedJobSelect").addEventListener("change", onSavedJobChange);
+    const items = Array.isArray(activities) ? activities.slice(0, 5) : [];
+    const count = document.getElementById("activityCount");
+    if (count) count.textContent = String(items.length);
+    if (!items.length) {
+      list.innerHTML =
+        '<div class="jc-side-activity-empty">' +
+        "No activity recorded yet.</div>";
+      return;
+    }
+
+    list.innerHTML = "";
+    items.forEach((item) => {
+      const el = document.createElement("div");
+      el.className = "jc-activity-item";
+
+      const msg = document.createElement("div");
+      msg.textContent = item.text || "Workspace updated.";
+
+      const time = document.createElement("time");
+      if (item.createdAt) {
+        const date = new Date(item.createdAt);
+        time.textContent = Number.isNaN(date.getTime())
+          ? ""
+          : date.toLocaleString();
+      }
+
+      el.appendChild(msg);
+      if (time.textContent) el.appendChild(time);
+      list.appendChild(el);
+    });
+  }
+
+  function renderSidebar() {
+    const profile = state.profile || {};
+    const role = targetRole();
+    const cvPct = calculateCvCompletion();
+    const savedCount = Array.isArray(state.savedJobs)
+      ? state.savedJobs.length
+      : 0;
+
+    const roleStep = document.getElementById("sideStepRole");
+    const roleState = document.getElementById("sideRoleState");
+    if (role) {
+      roleStep?.classList.add("is-done");
+      const num = roleStep?.querySelector(".jc-step-num");
+      if (num) num.textContent = "✓";
+      if (roleState) roleState.textContent = "DONE";
+    }
+    document.getElementById("sideCvState").textContent =
+      cvPct >= 60 ? "DONE" : `${cvPct}%`;
+    document.getElementById("sideCvBar").style.width = `${cvPct}%`;
+    document.getElementById("sideSavedCount").textContent = String(savedCount);
+
+    if (currentUser) {
+      const displayName = currentUser.name || profile.name || "User";
+      document.getElementById("sideAvatar").textContent =
+        initialsFromName(displayName);
+      document.getElementById("sideUserName").textContent = displayName;
+      document.getElementById("sideUserMeta").textContent = role
+        ? `${role} · ${targetSector()}`
+        : currentUser.email || profile.email || "—";
+    }
+
+    renderActivities(state.activities);
+  }
+
+  /* 9. Page init */
+  async function initJobs() {
+    currentUser = await api.requireAuth();
+    if (!currentUser) return;
+
+    state = (await api.loadAppState()) || {};
+
+    const demo = api.isDemoMode();
+    const demoBanner = document.getElementById("demoBanner");
+    if (demoBanner) demoBanner.hidden = !demo;
+    const demoBadge = document.getElementById("demoBadge");
+    if (demoBadge) demoBadge.hidden = !demo;
+
+    const sectorSelect = document.getElementById("filterSector");
+    if (sectorSelect && targetRole()) {
+      sectorSelect.value = demo ? effectiveSector() : "";
+    }
+    const city = String(state.profile?.city || "").trim();
+    const locationSelect = document.getElementById("filterLocation");
+    if (locationSelect && city) {
+      const option = [...locationSelect.options].find(
+        (item) => item.value === `city:${city}`,
+      );
+      if (option && demo) locationSelect.value = option.value;
+    }
 
     renderSidebar();
-    renderSavedJobs();
-    prefillInputs();
-
-    if (restoreSavedLoop()) return;
-    if (api.isDemoMode()) {
-      $("jobTitleInput").value = DEMO_JOB.title;
-      $("jobDescriptionInput").value = DEMO_JOB.description;
-      selectedJobMeta = DEMO_JOB.meta;
-      await analyze();
-    }
+    renderTargetStrip();
+    bindFilters();
+    await loadJobs();
+    if (location.hash === "#saved") showSavedView(true);
+    api.initScrollReveal();
   }
 
-  init();
+  initJobs();
 })();
