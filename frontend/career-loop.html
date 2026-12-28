@@ -7,12 +7,10 @@
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
     <title>Career Loop — JobCracker</title>
-    <!-- Fonts: Sora for headings, Inter for body text (same as other panels) -->
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
-    <!-- Same shared sidebar styles as Dashboard, then this panel -->
     <link rel="stylesheet" href="/css/theme.css" />
     <link rel="stylesheet" href="/css/app-shell.css" />
     <link rel="stylesheet" href="/css/career-loop.css" />
@@ -20,7 +18,6 @@
   </head>
   <body class="jc-career-loop-page">
     <div class="jc-shell">
-      <!-- SIDEBAR: exactly the Dashboard sidebar, Career Loop is step 4 -->
       <aside class="jc-sidebar" id="sidebar" aria-label="Workspace navigation">
         <div class="jc-sidebar-head">
           <a href="/dashboard.html" class="jc-sidebar-brand">
@@ -168,7 +165,6 @@
 
         <div class="jc-side-spacer"></div>
 
-        <!-- Recent Activity (collapsible), filled by career-loop.js -->
         <div class="jc-side-activity jc-hide-collapsed" id="sideActivity">
           <button
             class="jc-activity-toggle"
@@ -200,9 +196,6 @@
         </div>
       </aside>
 
-      <!-- MAIN: loop result on top, one screen, no scroll on desktop.
-           The job comes from Find Jobs (Career Loop button on a card);
-           there is no find/saved/analyze section on this page. -->
       <div class="jc-main">
         <main class="jc-content cl-main">
           <header class="cl-header">
@@ -217,7 +210,7 @@
             </div>
           </header>
 
-          <!-- Empty state: no job sent from Find Jobs yet -->
+          <!-- Empty state: button inside this card only -->
           <section class="cl-empty" id="emptyState">
             <h2>Your path to interview-ready.</h2>
             <p>
@@ -226,22 +219,10 @@
               with your CV, turns the missing skills into a roadmap, and
               prepares your mock interview for this exact job.
             </p>
+            <a class="cl-empty-btn" href="/jobs.html">Go to Find Jobs →</a>
           </section>
 
-          <a
-            class="cl-start-btn"
-            href="/jobs.html"
-            style="
-              display: inline-block;
-              max-width: 280px;
-              margin-top: 16px;
-              text-decoration: none;
-            "
-          >
-            Go to Find Jobs →
-          </a>
-
-          <!-- Result: hero + 3 cards, shown after automatic analysis -->
+          <!-- Result area: hero + 3 cards -->
           <div id="resultArea" hidden>
             <section class="cl-hero" aria-label="Match summary">
               <div class="cl-hero-text">
@@ -317,7 +298,6 @@
             </section>
           </div>
 
-          <!-- Footer: Previous bottom-left, Next bottom-right, step dots -->
           <footer class="cl-footer">
             <a class="cl-prev" href="/jobs.html"
               >&larr; Previous &middot; Find Jobs</a
