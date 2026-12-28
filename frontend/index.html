@@ -13,12 +13,40 @@
   </head>
   <body>
     <div class="jc">
+      <!-- Inline icon set: all icons live in this file, no separate file needed -->
       <svg width="0" height="0" style="position: absolute" aria-hidden="true">
         <defs>
           <linearGradient id="jcRingGrad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stop-color="#9b7bff" />
             <stop offset="1" stop-color="#5ce6df" />
           </linearGradient>
+          <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1.4" fill="currentColor" />
+          </symbol>
+          <symbol id="i-cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2h8l5 5v15H6z" /><path d="M14 2v5h5" /><path d="M9 12h7M9 16h7M9 8h3" />
+          </symbol>
+          <symbol id="i-jobs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" /><path d="M2 13h20" />
+          </symbol>
+          <symbol id="i-roadmap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z" /><path d="M9 4v14M15 6v14" />
+          </symbol>
+          <symbol id="i-resume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2h8l5 5v15H6z" /><path d="M14 2v5h5" /><circle cx="12" cy="11" r="2.4" /><path d="M8.5 19c.8-2 2-3 3.5-3s2.7 1 3.5 3" />
+          </symbol>
+          <symbol id="i-ats" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 20V10M10 20V4M16 20v-8M22 20H2" />
+          </symbol>
+          <symbol id="i-match" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 12l3 3 5-6" /><circle cx="12" cy="12" r="9" />
+          </symbol>
+          <symbol id="i-voice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 10a7 7 0 0 0 14 0M12 19v3" />
+          </symbol>
+          <symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 15c-1.5 1.2-2 5-2 5s3.8-.5 5-2M14 4c3-2 7-2 7-2s0 4-2 7l-8 8H5v-6l9-7Z" /><circle cx="15" cy="9" r="2" />
+          </symbol>
         </defs>
       </svg>
       <div class="jc-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -211,34 +239,34 @@
             <div class="jc-journey">
               <article class="jc-step reveal" tabindex="0">
                 <span class="jc-step-num">1</span>
-                <div class="jc-art"><svg aria-hidden="true"><use href="assets/icons.svg#i-target" /></svg></div>
+                <div class="jc-art"><svg aria-hidden="true"><use href="#i-target" /></svg></div>
                 <h3>Choose Your Target Job</h3>
                 <p>Select your role and Private or Government sector to generate a detailed step-by-step roadmap.</p>
                 <span class="jc-arrow" aria-hidden="true">→</span>
               </article>
               <article class="jc-step reveal" tabindex="0" style="--reveal-delay: 80ms">
                 <span class="jc-step-num">2</span>
-                <div class="jc-art"><svg aria-hidden="true"><use href="assets/icons.svg#i-cv" /></svg></div>
+                <div class="jc-art"><svg aria-hidden="true"><use href="#i-cv" /></svg></div>
                 <h3>Create or Upload CV</h3>
                 <p>Build with live A4 preview and role-based suggestions, or upload PDF/DOCX for honest analysis.</p>
                 <span class="jc-arrow" aria-hidden="true">→</span>
               </article>
               <article class="jc-step reveal" tabindex="0" style="--reveal-delay: 160ms">
                 <span class="jc-step-num">3</span>
-                <div class="jc-art"><svg aria-hidden="true"><use href="assets/icons.svg#i-jobs" /></svg></div>
+                <div class="jc-art"><svg aria-hidden="true"><use href="#i-jobs" /></svg></div>
                 <h3>Find Real Jobs</h3>
                 <p>Browse verified listings from Arbeitnow, Remotive, RemoteOK, and WWR with explainable scores.</p>
                 <span class="jc-arrow" aria-hidden="true">→</span>
               </article>
               <article class="jc-step reveal" tabindex="0" style="--reveal-delay: 240ms">
                 <span class="jc-step-num">4</span>
-                <div class="jc-art"><svg aria-hidden="true"><use href="assets/icons.svg#i-target" /></svg></div>
+                <div class="jc-art"><svg aria-hidden="true"><use href="#i-target" /></svg></div>
                 <h3>Career Loop</h3>
                 <p>Pick a real job and see matched vs missing skills, a calculated match, and a roadmap for the gaps.</p>
                 <span class="jc-arrow" aria-hidden="true">→</span>
               </article>
               <aside class="jc-cta-card reveal" tabindex="0" style="--reveal-delay: 320ms">
-                <svg class="jc-rocket" aria-hidden="true"><use href="assets/icons.svg#i-rocket" /></svg>
+                <svg class="jc-rocket" aria-hidden="true"><use href="#i-rocket" /></svg>
                 <div>
                   <span class="jc-start">START NOW</span>
                   <h3 style="margin-top: 18px">Level Up Your Career</h3>
@@ -278,7 +306,7 @@
             <div class="jc-features">
               <article class="jc-feature reveal" tabindex="0">
                 <div class="jc-feature-top">
-                  <span class="jc-feature-art"><svg aria-hidden="true"><use href="assets/icons.svg#i-roadmap" /></svg></span>
+                  <span class="jc-feature-art"><svg aria-hidden="true"><use href="#i-roadmap" /></svg></span>
                   <span style="width: 42px"></span>
                 </div>
                 <h3>AI Career Roadmaps &amp; Skill Paths</h3>
@@ -293,7 +321,7 @@
 
               <article class="jc-feature reveal" tabindex="0" style="--reveal-delay: 80ms">
                 <div class="jc-feature-top">
-                  <span class="jc-feature-art"><svg aria-hidden="true"><use href="assets/icons.svg#i-resume" /></svg></span>
+                  <span class="jc-feature-art"><svg aria-hidden="true"><use href="#i-resume" /></svg></span>
                   <span style="width: 42px"></span>
                 </div>
                 <h3>AI Resume &amp; CV Architect</h3>
@@ -309,7 +337,7 @@
 
               <article class="jc-feature reveal" tabindex="0" style="--reveal-delay: 160ms">
                 <div class="jc-feature-top">
-                  <span class="jc-feature-art"><svg aria-hidden="true"><use href="assets/icons.svg#i-ats" /></svg></span>
+                  <span class="jc-feature-art"><svg aria-hidden="true"><use href="#i-ats" /></svg></span>
                   <span class="jc-chip">Score:<br />92%</span>
                 </div>
                 <h3>Smart ATS &amp; CV Analyzer</h3>
@@ -324,7 +352,7 @@
 
               <article class="jc-feature reveal" tabindex="0">
                 <div class="jc-feature-top">
-                  <span class="jc-feature-art"><svg aria-hidden="true"><use href="assets/icons.svg#i-match" /></svg></span>
+                  <span class="jc-feature-art"><svg aria-hidden="true"><use href="#i-match" /></svg></span>
                   <span class="jc-chip">98% Match</span>
                 </div>
                 <h3>Global Job Match Breakdown</h3>
@@ -340,7 +368,7 @@
 
               <article class="jc-feature reveal" tabindex="0" style="--reveal-delay: 80ms">
                 <div class="jc-feature-top">
-                  <span class="jc-feature-art"><svg aria-hidden="true"><use href="assets/icons.svg#i-target" /></svg></span>
+                  <span class="jc-feature-art"><svg aria-hidden="true"><use href="#i-target" /></svg></span>
                   <span class="jc-chip">Job-to-Interview<br />Loop</span>
                 </div>
                 <h3>Career Loop: Job to Interview</h3>
@@ -355,7 +383,7 @@
 
               <article class="jc-feature reveal" tabindex="0" style="--reveal-delay: 160ms">
                 <div class="jc-feature-top">
-                  <span class="jc-feature-art"><svg aria-hidden="true"><use href="assets/icons.svg#i-voice" /></svg></span>
+                  <span class="jc-feature-art"><svg aria-hidden="true"><use href="#i-voice" /></svg></span>
                   <span class="jc-chip">Confidence<br />Score</span>
                 </div>
                 <h3>AI Voice Mock Interview Simulator</h3>
