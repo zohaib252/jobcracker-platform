@@ -15,30 +15,18 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/css/responsive.css?v=2" />
 
-    <!--
-      Stylesheets:
-      theme.css     = shared colours and base styles for the whole app
-      app-shell.css = shared sidebar / topbar layout used by every panel
-      target-role.css = target-role-only design (this page only)
-    -->
+    <!-- Stylesheets: theme + app-shell + this panel + responsive last -->
     <link rel="stylesheet" href="/css/theme.css" />
     <link rel="stylesheet" href="/css/app-shell.css" />
     <link rel="stylesheet" href="/css/target-role.css" />
-    <link rel="stylesheet" href="/css/responsive.css?v=2" />
+    <link rel="stylesheet" href="/css/responsive.css?v=4" />
   </head>
 
   <body class="jc-role-page">
     <div class="jc-shell">
-      <!-- ================================================================
-           SIDEBAR
-           Velvet indigo panel in the landing-page theme.
-           Groups follow the real working order of the app:
-           Main Menu -> Career Journey (steps 1-5) -> Discover -> Account.
-           ================================================================ -->
+      <!-- SIDEBAR: velvet indigo, Career Journey 6 steps -->
       <aside class="jc-sidebar" id="sidebar" aria-label="Workspace navigation">
-        <!-- Brand row: cube logo + wordmark + collapse button -->
         <div class="jc-sidebar-head">
           <a href="/dashboard.html" class="jc-sidebar-brand">
             <span class="jc-cube-logo" aria-hidden="true">
@@ -73,7 +61,6 @@
           </button>
         </div>
 
-        <!-- Main Menu: the dashboard home -->
         <div class="jc-nav-group">
           <div class="jc-nav-group-label jc-hide-collapsed">Main Menu</div>
           <a href="/dashboard.html" class="jc-side-link">
@@ -95,11 +82,6 @@
           </a>
         </div>
 
-        <!--
-          Career Journey: the 5 working steps in order.
-          target-role.js marks each step done / current from real saved state
-          and fills the small status text on the right (DONE, 49%, ...).
-        -->
         <div class="jc-nav-group">
           <div class="jc-nav-group-label jc-hide-collapsed">Career Journey</div>
 
@@ -123,7 +105,6 @@
               id="sideCvState"
             ></span>
           </a>
-          <!-- Thin CV progress bar under step 2, filled by target-role.js -->
           <div class="jc-side-progress jc-hide-collapsed" aria-hidden="true">
             <div class="jc-side-progress-fill" id="sideCvBar"></div>
           </div>
@@ -133,18 +114,26 @@
             <span class="jc-hide-collapsed">Find Jobs</span>
           </a>
 
+          <a
+            href="/career-loop.html"
+            class="jc-side-link"
+            id="sideStepCareerLoop"
+          >
+            <span class="jc-step-num is-loop" aria-hidden="true">&#8635;</span>
+            <span class="jc-hide-collapsed">Career Loop</span>
+          </a>
+
           <a href="/interview.html" class="jc-side-link" id="sideStepInterview">
-            <span class="jc-step-num">4</span>
+            <span class="jc-step-num">5</span>
             <span class="jc-hide-collapsed">Mock Interview</span>
           </a>
 
           <a href="/reports.html" class="jc-side-link" id="sideStepReports">
-            <span class="jc-step-num">5</span>
+            <span class="jc-step-num">6</span>
             <span class="jc-hide-collapsed">Reports</span>
           </a>
         </div>
 
-        <!-- Discover: saved jobs tracker and salary data -->
         <div class="jc-nav-group">
           <div class="jc-nav-group-label jc-hide-collapsed">Discover</div>
           <a href="/jobs.html" class="jc-side-link">
@@ -166,7 +155,6 @@
           </a>
         </div>
 
-        <!-- Account: profile and settings -->
         <div class="jc-nav-group">
           <div class="jc-nav-group-label jc-hide-collapsed">Account</div>
           <a href="/profile.html" class="jc-side-link">
@@ -188,11 +176,7 @@
 
         <div class="jc-side-spacer"></div>
 
-        <!--
-          Recent Activity (collapsible): collapsed shows only the
-          latest entry as a clean one-line preview. Clicking the
-          header expands the full list inside the sidebar.
-        -->
+        <!-- Recent Activity (collapsible), filled by target-role.js -->
         <div class="jc-side-activity jc-hide-collapsed" id="sideActivity">
           <button
             class="jc-activity-toggle"
@@ -215,7 +199,6 @@
           </div>
         </div>
 
-        <!-- Signed-in user card at the bottom of the sidebar -->
         <div class="jc-side-user">
           <span class="jc-avatar" id="sideAvatar">JC</span>
           <div class="jc-side-user-meta jc-hide-collapsed">
@@ -225,14 +208,11 @@
         </div>
       </aside>
 
-      <!-- ================================================================
-           MAIN COLUMN (white area)
-           ================================================================ -->
+      <!-- MAIN COLUMN -->
       <div class="jc-main">
-        <!-- Top bar: page title on the left, Profile / Logout on the right -->
         <header class="jc-topbar">
           <div class="jc-breadcrumb">
-            <small>JobCracker › Career Journey · Step 1 of 5</small>
+            <small>JobCracker › Career Journey · Step 1 of 6</small>
             <h1>Target Role</h1>
           </div>
           <div class="jc-topbar-actions">
@@ -257,7 +237,6 @@
           </div>
         </header>
 
-        <!-- Demo banner: only visible in fictional demo mode -->
         <div class="jc-demo-banner" id="demoBanner" hidden>
           <span>
             Demo Mode Active — fictional local data (Ayesha Khan). Sign up for a
@@ -273,11 +252,7 @@
         </div>
 
         <main class="jc-content">
-          <!-- ============================================================
-               HERO HEADING
-               Big bold heading, small muted detail underneath -
-               varied typography so the screen reads in one glance.
-               ============================================================ -->
+          <!-- HERO HEADING -->
           <section class="jc-role-hero reveal">
             <p class="jc-eyebrow">Step 1 · Choose your direction</p>
             <h2>What job do you<br />want to <em>crack?</em></h2>
@@ -287,13 +262,7 @@
             </p>
           </section>
 
-          <!-- ============================================================
-               TARGET ROLE CARD
-               Prominent search box with a clear suggestions dropdown,
-               Private / Government sector cards, and the roadmap
-               button. The roadmap itself only opens as a diagram
-               modal, so it never crowds this screen.
-               ============================================================ -->
+          <!-- TARGET ROLE CARD -->
           <section class="jc-role-card reveal">
             <p class="jc-eyebrow">Job Title</p>
             <h3>Search your target job</h3>
@@ -302,7 +271,6 @@
               below.
             </p>
 
-            <!-- Search box + live suggestions dropdown -->
             <div class="jc-role-search">
               <div class="jc-searchbox">
                 <span class="jc-search-icon" aria-hidden="true">⌕</span>
@@ -321,11 +289,9 @@
                 </button>
               </div>
 
-              <!-- Filled by target-role.js from the suggestions API -->
               <div class="jc-dropdown" id="roleDropdown" hidden></div>
             </div>
 
-            <!-- Sector choice: Private or Government -->
             <p class="jc-eyebrow jc-sector-label">
               Which sector do you want to work in?
             </p>
@@ -358,7 +324,6 @@
               </button>
             </div>
 
-            <!-- Roadmap opens as a diagram modal, not on this screen -->
             <div class="jc-role-actions">
               <button class="jc-roadmap-btn" id="viewRoadmapBtn" type="button">
                 🗺️ View Roadmap
@@ -370,20 +335,14 @@
             </p>
           </section>
 
-          <!-- ============================================================
-               PANEL NAVIGATION
-               Previous (bottom-left) and Next (bottom-right) with
-               step dots in the middle. This same pattern is used on
-               every panel so moving through the journey is obvious.
-               Next saves the role + sector, then opens My CV.
-               ============================================================ -->
+          <!-- PANEL NAVIGATION -->
           <nav class="jc-panel-nav" aria-label="Panel navigation">
             <a class="jc-prev-btn" href="/dashboard.html">
               <span>← Previous</span>
               <small>Dashboard</small>
             </a>
             <div class="jc-step-dots" aria-hidden="true">
-              <i class="is-on"></i><i></i><i></i><i></i><i></i>
+              <i class="is-on"></i><i></i><i></i><i></i><i></i><i></i>
             </div>
             <button class="jc-next-btn" id="nextBtn" type="button">
               <span>Next</span>
@@ -407,19 +366,16 @@
         <a href="/jobs.html" class="jc-bottom-link">
           <span>💼</span><span>Jobs</span>
         </a>
+        <a href="/career-loop.html" class="jc-bottom-link">
+          <span>↻</span><span>Loop</span>
+        </a>
         <a href="/interview.html" class="jc-bottom-link">
           <span>🎙️</span><span>Mock</span>
         </a>
       </nav>
     </div>
 
-    <!-- ================================================================
-         ROADMAP DIAGRAM MODAL
-         Hidden until "View Roadmap" is clicked. target-role.js fills
-         the heading, salary note and the arrow diagram (snake layout:
-         left to right, down, then right to left) ending in the
-         highlighted "Job Achieved" node. English only.
-         ================================================================ -->
+    <!-- ROADMAP DIAGRAM MODAL -->
     <div class="jc-roadmap-backdrop" id="roadmapBackdrop" hidden>
       <section
         class="jc-roadmap-modal"
@@ -452,7 +408,6 @@
           </button>
         </div>
 
-        <!-- Arrow diagram, built by target-role.js -->
         <div class="jc-diagram" id="roadmapNodes"></div>
 
         <div class="jc-roadmap-foot">
@@ -473,7 +428,6 @@
       </section>
     </div>
 
-    <!-- api.js = shared auth/state helpers, target-role.js = this page -->
     <script src="/js/api.js"></script>
     <script src="/js/target-role.js"></script>
   </body>

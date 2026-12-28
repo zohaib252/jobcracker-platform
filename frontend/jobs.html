@@ -16,28 +16,17 @@
       rel="stylesheet"
     />
 
-    <!--
-      Stylesheets:
-      theme.css     = shared colours and base styles for the whole app
-      app-shell.css = shared sidebar / topbar layout used by every panel
-      jobs.css      = Find Jobs only design (this page only)
-    -->
+    <!-- Stylesheets: theme + app-shell + this panel + responsive last -->
     <link rel="stylesheet" href="/css/theme.css" />
     <link rel="stylesheet" href="/css/app-shell.css" />
     <link rel="stylesheet" href="/css/jobs.css" />
-    <link rel="stylesheet" href="/css/responsive.css?v=2" />
+    <link rel="stylesheet" href="/css/responsive.css?v=4" />
   </head>
 
   <body class="jc-jobs-page">
     <div class="jc-shell">
-      <!-- ================================================================
-           SIDEBAR
-           Velvet indigo panel in the landing-page theme.
-           Groups follow the real working order of the app:
-           Main Menu -> Career Journey (steps 1-5) -> Discover -> Account.
-           ================================================================ -->
+      <!-- SIDEBAR: velvet indigo, Career Journey 6 steps -->
       <aside class="jc-sidebar" id="sidebar" aria-label="Workspace navigation">
-        <!-- Brand row: cube logo + wordmark + collapse button -->
         <div class="jc-sidebar-head">
           <a href="/dashboard.html" class="jc-sidebar-brand">
             <span class="jc-cube-logo" aria-hidden="true">
@@ -72,7 +61,6 @@
           </button>
         </div>
 
-        <!-- Main Menu: the dashboard home -->
         <div class="jc-nav-group">
           <div class="jc-nav-group-label jc-hide-collapsed">Main Menu</div>
           <a href="/dashboard.html" class="jc-side-link">
@@ -94,11 +82,6 @@
           </a>
         </div>
 
-        <!--
-          Career Journey: the 5 working steps in order.
-          jobs.js marks each step done / current from real saved state
-          and fills the small status text on the right (DONE, 49%, ...).
-        -->
         <div class="jc-nav-group">
           <div class="jc-nav-group-label jc-hide-collapsed">Career Journey</div>
 
@@ -119,7 +102,6 @@
               id="sideCvState"
             ></span>
           </a>
-          <!-- Thin CV progress bar under step 2, filled by jobs.js -->
           <div class="jc-side-progress jc-hide-collapsed" aria-hidden="true">
             <div class="jc-side-progress-fill" id="sideCvBar"></div>
           </div>
@@ -130,18 +112,26 @@
             <span class="jc-step-state jc-hide-collapsed">NOW</span>
           </a>
 
+          <a
+            href="/career-loop.html"
+            class="jc-side-link"
+            id="sideStepCareerLoop"
+          >
+            <span class="jc-step-num is-loop" aria-hidden="true">&#8635;</span>
+            <span class="jc-hide-collapsed">Career Loop</span>
+          </a>
+
           <a href="/interview.html" class="jc-side-link" id="sideStepInterview">
-            <span class="jc-step-num">4</span>
+            <span class="jc-step-num">5</span>
             <span class="jc-hide-collapsed">Mock Interview</span>
           </a>
 
           <a href="/reports.html" class="jc-side-link" id="sideStepReports">
-            <span class="jc-step-num">5</span>
+            <span class="jc-step-num">6</span>
             <span class="jc-hide-collapsed">Reports</span>
           </a>
         </div>
 
-        <!-- Discover: saved jobs tracker and salary data -->
         <div class="jc-nav-group">
           <div class="jc-nav-group-label jc-hide-collapsed">Discover</div>
           <a href="/jobs.html#saved" class="jc-side-link" id="sideSavedLink">
@@ -163,7 +153,6 @@
           </a>
         </div>
 
-        <!-- Account: profile and settings -->
         <div class="jc-nav-group">
           <div class="jc-nav-group-label jc-hide-collapsed">Account</div>
           <a href="/profile.html" class="jc-side-link">
@@ -185,11 +174,7 @@
 
         <div class="jc-side-spacer"></div>
 
-        <!--
-          Recent Activity (collapsible): collapsed shows only the
-          latest entry as a clean one-line preview. Clicking the
-          header expands the full list inside the sidebar.
-        -->
+        <!-- Recent Activity (collapsible), filled by jobs.js -->
         <div class="jc-side-activity jc-hide-collapsed" id="sideActivity">
           <button
             class="jc-activity-toggle"
@@ -212,7 +197,6 @@
           </div>
         </div>
 
-        <!-- Signed-in user card at the bottom of the sidebar -->
         <div class="jc-side-user">
           <span class="jc-avatar" id="sideAvatar">JC</span>
           <div class="jc-side-user-meta jc-hide-collapsed">
@@ -222,17 +206,11 @@
         </div>
       </aside>
 
-      <!-- ================================================================
-           MAIN COLUMN (white area)
-           No job-title search box here: the target role is already
-           selected in Target Role, so this panel only confirms it and
-           shows real listings matched to that role and the saved CV.
-           ================================================================ -->
+      <!-- MAIN COLUMN -->
       <div class="jc-main">
-        <!-- Top bar: page title left, Profile / Logout right -->
         <header class="jc-topbar">
           <div class="jc-breadcrumb">
-            <small>JobCracker › Career Journey · Step 3 of 5</small>
+            <small>JobCracker › Career Journey · Step 3 of 6</small>
             <h1>Find Jobs</h1>
           </div>
           <div class="jc-topbar-actions">
@@ -257,7 +235,6 @@
           </div>
         </header>
 
-        <!-- Demo banner: only visible in fictional demo mode -->
         <div class="jc-demo-banner" id="demoBanner" hidden>
           <span>
             Demo Mode Active — fictional local data (Ayesha Khan). Job cards
@@ -273,7 +250,6 @@
         </div>
 
         <main class="jc-content">
-          <!-- Hero: eyebrow, big bold heading, small muted detail -->
           <section class="jc-jobs-hero reveal">
             <div>
               <p class="jc-eyebrow jc-eyebrow-indigo">
@@ -285,19 +261,13 @@
                 match your CV.
               </p>
             </div>
-            <!-- Shown only in demo mode, so sample cards are never
-                 mistaken for real live listings -->
             <div class="jc-demo-badge" id="demoBadge" hidden>
               <strong>Demo Preview</strong>
               <span>Sample cards only — real listings load after sign in</span>
             </div>
           </section>
 
-          <!--
-            Target strip + filters card.
-            The strip confirms the role selected in Target Role;
-            there is deliberately no search box on this panel.
-          -->
+          <!-- Target strip + filters card -->
           <section class="jc-filter-card reveal" aria-label="Job filters">
             <div class="jc-target-strip" id="targetStrip">
               <span class="jc-target-tick" id="targetTick" aria-hidden="true"
@@ -307,8 +277,6 @@
                 <small id="targetStripLabel">Target Role</small>
                 <strong id="targetRoleText">Loading your target…</strong>
               </div>
-              <!-- Temporary sector toggle: changes only this screen,
-                   the saved sector in Target Role stays the same -->
               <div
                 class="jc-sector-toggle"
                 role="group"
@@ -340,12 +308,7 @@
               </button>
             </div>
 
-            <!--
-              Inline role search: opens inside this screen, never
-              navigates back. Searching a different role here is
-              temporary only — the saved target role, CV and the
-              Target Role panel stay exactly the same.
-            -->
+            <!-- Inline temporary role search, stays on this screen -->
             <div class="jc-role-search" id="roleSearchPanel" hidden>
               <div class="jc-role-search-row">
                 <div class="jc-role-input-wrap">
@@ -374,7 +337,7 @@
               </p>
             </div>
 
-            <!-- One clean filter row: refinement only -->
+            <!-- Filter row -->
             <div class="jc-filter-row">
               <div class="jc-filter">
                 <label for="filterLocation">Location</label>
@@ -427,12 +390,7 @@
               </div>
             </div>
 
-            <!--
-              Honesty line: integrated live providers are labelled
-              separately from official external search links.
-              External link URLs are filled by jobs.js from the API
-              response (or built for the saved role in demo mode).
-            -->
+            <!-- Live providers vs official external search links -->
             <div class="jc-sources-line">
               <span class="jc-live-dot" aria-hidden="true"></span>
               <span class="jc-sources-label">Live listings</span>
@@ -452,17 +410,11 @@
             </p>
           </section>
 
-          <!-- Results heading: medium title + small status detail -->
           <section class="jc-results-head reveal" id="resultsHead">
             <h3 id="resultsTitle">Matching jobs</h3>
             <p id="resultsStatus">Loading…</p>
           </section>
 
-          <!--
-            Job cards area. Cards stay clean: match ring, title,
-            company · location, salary, listing source, Save + Apply.
-            This area scrolls inside itself when there are many jobs.
-          -->
           <section
             class="jc-jobs-list"
             id="jobsList"
@@ -470,7 +422,7 @@
             aria-label="Matching job listings"
           ></section>
 
-          <!-- Saved jobs view, opened from the sidebar Saved Jobs link -->
+          <!-- Saved jobs view -->
           <section class="jc-saved-view" id="savedView" hidden>
             <div class="jc-results-head">
               <h3>Saved jobs</h3>
@@ -484,18 +436,18 @@
             <div class="jc-jobs-list jc-saved-list" id="savedJobsList"></div>
           </section>
 
-          <!-- Panel navigation: Previous left, step dots, Next right -->
+          <!-- Panel navigation: Previous left, dots, Next right -->
           <nav class="jc-panel-nav" aria-label="Panel navigation">
             <a class="jc-prev-btn" href="/cv.html">
               <span>← Previous</span>
               <small>My CV</small>
             </a>
             <div class="jc-step-dots" aria-hidden="true">
-              <i></i><i></i><i class="is-on"></i><i></i><i></i>
+              <i></i><i></i><i class="is-on"></i><i></i><i></i><i></i>
             </div>
-            <a class="jc-next-btn" href="/interview.html">
+            <a class="jc-next-btn" href="/career-loop.html">
               <span>Next</span>
-              <small>Mock Interview →</small>
+              <small>Career Loop →</small>
             </a>
           </nav>
         </main>

@@ -7,21 +7,25 @@
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
     <title>Profile &amp; Settings — JobCracker</title>
+
+    <!-- Fonts: Sora for headings, Inter for body text -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Stylesheets: theme + app-shell + this panel + responsive last -->
     <link rel="stylesheet" href="/css/theme.css" />
     <link rel="stylesheet" href="/css/app-shell.css" />
     <link rel="stylesheet" href="/css/profile.css" />
-    <link rel="stylesheet" href="/css/responsive.css?v=2" />
+    <link rel="stylesheet" href="/css/responsive.css?v=4" />
   </head>
 
   <body class="jc-profile-page">
     <div class="jc-shell">
-      <!-- Sidebar: velvet indigo, Salary Insights nahi hai -->
+      <!-- SIDEBAR: velvet indigo, Career Journey 6 steps -->
       <aside class="jc-sidebar" id="sidebar" aria-label="Workspace navigation">
         <div class="jc-sidebar-head">
           <a href="/dashboard.html" class="jc-sidebar-brand">
@@ -111,8 +115,17 @@
             ></span>
           </a>
 
+          <a
+            href="/career-loop.html"
+            class="jc-side-link"
+            id="sideStepCareerLoop"
+          >
+            <span class="jc-step-num is-loop" aria-hidden="true">&#8635;</span>
+            <span class="jc-hide-collapsed">Career Loop</span>
+          </a>
+
           <a href="/interview.html" class="jc-side-link" id="sideStepInterview">
-            <span class="jc-step-num">4</span>
+            <span class="jc-step-num">5</span>
             <span class="jc-hide-collapsed">Mock Interview</span>
             <span
               class="jc-step-state jc-hide-collapsed"
@@ -121,7 +134,7 @@
           </a>
 
           <a href="/reports.html" class="jc-side-link" id="sideStepReports">
-            <span class="jc-step-num">5</span>
+            <span class="jc-step-num">6</span>
             <span class="jc-hide-collapsed">Reports</span>
             <span
               class="jc-step-state jc-hide-collapsed"
@@ -173,6 +186,7 @@
 
         <div class="jc-side-spacer"></div>
 
+        <!-- Recent Activity (collapsible), filled by profile.js -->
         <div class="jc-side-activity jc-hide-collapsed" id="sideActivity">
           <button
             class="jc-activity-toggle"
@@ -204,7 +218,7 @@
         </div>
       </aside>
 
-      <!-- Main column: koi topbar / moon icon nahi -->
+      <!-- MAIN COLUMN: identity card left, settings right -->
       <div class="jc-main">
         <main class="jc-content">
           <div class="jc-profile-head">
@@ -238,7 +252,7 @@
               <div class="jc-journey-box">
                 <div class="jc-journey-row">
                   <span>Career Journey</span>
-                  <strong id="journeyStepText">Step 1 of 5</strong>
+                  <strong id="journeyStepText">Step 1 of 6</strong>
                 </div>
                 <div class="jc-journey-bar" aria-hidden="true">
                   <div class="jc-journey-fill" id="journeyFill"></div>
@@ -395,13 +409,14 @@
             </div>
           </div>
 
+          <!-- Panel navigation: Previous, dots, Exit -->
           <nav class="jc-panel-nav" aria-label="Panel navigation">
             <a class="jc-prev-btn" href="/reports.html">
               <span>← Previous</span>
               <small>Reports</small>
             </a>
             <div class="jc-step-dots" aria-hidden="true">
-              <i></i><i></i><i></i><i></i><i class="is-on"></i>
+              <i></i><i></i><i></i><i></i><i></i><i class="is-on"></i>
             </div>
             <a class="jc-next-btn" href="/dashboard.html">
               <span>Exit</span>
@@ -411,6 +426,7 @@
         </main>
       </div>
 
+      <!-- Mobile bottom navigation, filled by profile.js -->
       <nav class="jc-bottom-nav" aria-label="Mobile navigation"></nav>
     </div>
 

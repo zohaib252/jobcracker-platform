@@ -21,11 +21,12 @@
       theme.css     = shared colours and base styles for the whole app
       app-shell.css = shared sidebar / topbar layout used by every panel
       dashboard.css = dashboard-only design (this page only)
+      responsive.css = mobile/tablet rules, always last
     -->
     <link rel="stylesheet" href="/css/theme.css" />
     <link rel="stylesheet" href="/css/app-shell.css" />
     <link rel="stylesheet" href="/css/dashboard.css" />
-    <link rel="stylesheet" href="/css/responsive.css?v=2" />
+    <link rel="stylesheet" href="/css/responsive.css?v=4" />
   </head>
 
   <body class="jc-dash-page">
@@ -34,7 +35,7 @@
            SIDEBAR
            Velvet indigo panel in the landing-page theme.
            Groups follow the real working order of the app:
-           Main Menu -> Career Journey (steps 1-5) -> Discover -> Account.
+           Main Menu -> Career Journey (6 steps) -> Discover -> Account.
            ================================================================ -->
       <aside class="jc-sidebar" id="sidebar" aria-label="Workspace navigation">
         <!-- Brand row: cube logo + wordmark + collapse button -->
@@ -95,9 +96,8 @@
         </div>
 
         <!--
-          Career Journey: the 5 working steps in order.
-          dashboard.js marks each step done / current from real saved state
-          and fills the small status text on the right (DONE, 49%, ...).
+          Career Journey: the 6 working steps in order.
+          dashboard.js marks each step done / current from real saved state.
         -->
         <div class="jc-nav-group">
           <div class="jc-nav-group-label jc-hide-collapsed">Career Journey</div>
@@ -129,13 +129,22 @@
             <span class="jc-hide-collapsed">Find Jobs</span>
           </a>
 
+          <a
+            href="/career-loop.html"
+            class="jc-side-link"
+            id="sideStepCareerLoop"
+          >
+            <span class="jc-step-num is-loop" aria-hidden="true">&#8635;</span>
+            <span class="jc-hide-collapsed">Career Loop</span>
+          </a>
+
           <a href="/interview.html" class="jc-side-link" id="sideStepInterview">
-            <span class="jc-step-num">4</span>
+            <span class="jc-step-num">5</span>
             <span class="jc-hide-collapsed">Mock Interview</span>
           </a>
 
           <a href="/reports.html" class="jc-side-link" id="sideStepReports">
-            <span class="jc-step-num">5</span>
+            <span class="jc-step-num">6</span>
             <span class="jc-hide-collapsed">Reports</span>
           </a>
         </div>
@@ -184,11 +193,7 @@
 
         <div class="jc-side-spacer"></div>
 
-        <!--
-          Recent Activity (collapsible): collapsed shows only the
-          latest entry as a clean one-line preview. Clicking the
-          header expands the full list inside the sidebar.
-        -->
+        <!-- Recent Activity (collapsible), filled by dashboard.js -->
         <div class="jc-side-activity jc-hide-collapsed" id="sideActivity">
           <button
             class="jc-activity-toggle"
@@ -225,15 +230,13 @@
            MAIN COLUMN (white area)
            ================================================================ -->
       <div class="jc-main">
-        <!-- Top bar: title left, Profile icon + Logout right.
-             No dark/light icon and no Profile text button. -->
+        <!-- Top bar: page title, Profile icon and Logout -->
         <header class="jc-topbar">
           <div class="jc-breadcrumb">
             <small>JobCracker › Overview</small>
             <h1>Dashboard</h1>
           </div>
           <div class="jc-topbar-actions">
-            <!-- Profile icon: opens Profile & Settings -->
             <a
               class="jc-tool-btn jc-profile-icon-btn"
               href="/profile.html"
@@ -265,7 +268,7 @@
           </div>
         </header>
 
-        <!-- Demo banner: only visible in fictional demo mode -->
+        <!-- Demo banner: only visible in demo mode -->
         <div class="jc-demo-banner" id="demoBanner" hidden>
           <span>
             Demo Mode Active — fictional local data (Ayesha Khan). Sign up for a
@@ -281,16 +284,18 @@
         </div>
 
         <main class="jc-content">
-          <!-- NEXT-ACTION HERO: greeting + CV ring from real state -->
+          <!-- NEXT-ACTION HERO: greeting + CV ring, filled by dashboard.js -->
           <section class="jc-next-hero reveal">
             <div class="jc-next-copy">
-              <p class="jc-eyebrow" id="heroEyebrow">Step 2 of 5</p>
+              <p class="jc-eyebrow" id="heroEyebrow">Step 2 of 6</p>
               <h2 id="welcomeHeading">Welcome</h2>
               <p id="welcomeSub">
                 Your target role is set. Finish your CV so real job matching and
                 mock interviews use your actual skills.
               </p>
             </div>
+
+            <!-- CV completion ring, percentage filled by dashboard.js -->
             <div class="jc-ring" aria-label="CV completion">
               <svg viewBox="0 0 120 120" aria-hidden="true">
                 <circle class="jc-ring-track" cx="60" cy="60" r="52" />
@@ -306,7 +311,7 @@
             </div>
           </section>
 
-          <!-- CAREER JOURNEY TRACKER: every step is a clickable link -->
+          <!-- CAREER JOURNEY TRACKER: same 6 steps, horizontal -->
           <section class="jc-card jc-journey reveal">
             <p class="jc-eyebrow">Career Journey</p>
             <ol class="jc-journey-track">
@@ -331,16 +336,23 @@
                   <small>Next</small>
                 </a>
               </li>
+              <li id="journeyCareerLoop">
+                <a class="jc-journey-link" href="/career-loop.html">
+                  <span class="jc-journey-dot">&#8635;</span>
+                  <strong>Career Loop</strong>
+                  <small>Later</small>
+                </a>
+              </li>
               <li id="journeyInterview">
                 <a class="jc-journey-link" href="/interview.html">
-                  <span class="jc-journey-dot">4</span>
+                  <span class="jc-journey-dot">5</span>
                   <strong>Mock Interview</strong>
                   <small>Later</small>
                 </a>
               </li>
               <li id="journeyReports">
                 <a class="jc-journey-link" href="/reports.html">
-                  <span class="jc-journey-dot">5</span>
+                  <span class="jc-journey-dot">6</span>
                   <strong>Reports</strong>
                   <small>Later</small>
                 </a>
@@ -365,7 +377,7 @@
             >
               <span class="jc-kpi-label">CV Completion</span>
               <strong class="jc-kpi-value" id="kpiCvPct">0%</strong>
-              <span class="jc-kpi-sub">Step 2 of 5 in your journey</span>
+              <span class="jc-kpi-sub">Step 2 of 6 in your journey</span>
               <a class="jc-kpi-link" href="/cv.html">Complete CV →</a>
             </article>
 
@@ -422,12 +434,16 @@
         <a href="/jobs.html" class="jc-bottom-link">
           <span>💼</span><span>Jobs</span>
         </a>
+        <a href="/career-loop.html" class="jc-bottom-link">
+          <span>↻</span><span>Loop</span>
+        </a>
         <a href="/interview.html" class="jc-bottom-link">
           <span>🎙️</span><span>Mock</span>
         </a>
       </nav>
     </div>
 
+    <!-- api.js = shared helpers, dashboard.js = this page -->
     <script src="/js/api.js"></script>
     <script src="/js/dashboard.js"></script>
   </body>

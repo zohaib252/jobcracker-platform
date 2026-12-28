@@ -1444,3 +1444,10 @@ body.jc-dash-page .jc-sidebar {
   border-color: #b9b0f2;
   background: #f1efff;
 }
+/* Career Loop sidebar badge: amber loop symbol, same as its own panel */
+.jc-side-link .jc-step-num.is-loop {
+  background: #f2a93b;
+  border-color: #f2a93b;
+  color: #2b2460;
+  font-size: 14px;
+}
